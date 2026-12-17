@@ -1,11 +1,13 @@
-# Tiệm Công Cụ
+# Tiệm Công Cụ / TiemTool
 
-Bộ công cụ web miễn phí, giao diện tiếng Việt. Mọi công cụ chạy trên trình duyệt, không cần máy chủ.
+Bộ công cụ web miễn phí, tiếng Việt (`/`) và tiếng Anh (`/en/`). Mọi công cụ, kể cả chuyển đổi PDF, chạy trên trình duyệt, không cần máy chủ.
 
 ## Cấu trúc
 
 - `src/app.js`: định nghĩa từng công cụ (giao diện + xử lý), mẫu trang và tìm kiếm.
 - `src/app.css`: giao diện.
+- `src/vendor/`: thư viện tự lưu trữ (pdf.js, SheetJS, jsPDF, jsPDF-AutoTable, qrcode-generator) và font Be Vietnam Pro (OFL) để PDF có tiếng Việt.
+- Chữ hiển thị viết dạng `L('tiếng Việt','English')`; mỗi công cụ có slug tiếng Việt (id) và slug tiếng Anh.
 - `scripts/build.js`: tạo trang tĩnh vào `public/`, mỗi công cụ một trang riêng (`/dem-tu/`, `/tao-mat-khau/`…) kèm title, description, canonical, Open Graph, `sitemap.xml` và `robots.txt`.
 - `site.config.json`: tên miền và tên trang. Đổi `siteUrl` khi có tên miền thật.
 - `public/`: kết quả build, đã được commit sẵn để đưa lên hosting không cần build.
@@ -24,8 +26,14 @@ npm run dev      # cần Node 18+, mở http://localhost:3000
 
 **GitHub Pages**: Settings → Pages, chọn GitHub Actions hoặc trỏ tới thư mục `public`.
 
+## Chặn / mở cho Google lập chỉ mục
+
+Đang **chặn**: `"noindex": true` trong `site.config.json` (tạo `robots.txt` Disallow và thẻ `noindex`) và header `X-Robots-Tag` trong `vercel.json`.
+
+Để mở: đặt `"noindex": false`, xóa khối header `X-Robots-Tag` trong `vercel.json`, rồi đẩy lên.
+
 ## Thêm công cụ mới
 
-Gọi `tool(id, nhóm, tên, mô tả, từ khóa, html, bind, các bước)` trong `src/app.js`, rồi chạy `npm run build`.
+Gọi `tool(id, slugTiengAnh, nhóm, tên, mô tả, từ khóa, html, bind, các bước)` trong `src/app.js`, rồi chạy `npm run build`.
 
-Nhóm: `web`, `txt`, `dev`, `calc`.
+Nhóm: `pdf`, `web`, `txt`, `dev`, `calc`.
