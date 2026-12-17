@@ -1,3 +1,3 @@
 User-agent: *
 Allow: /
-Sitemap: https://tiemtool.com/sitemap.xml
+Sitemap: https://www.tiemtool.com/sitemap.xml
