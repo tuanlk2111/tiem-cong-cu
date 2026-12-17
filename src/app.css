@@ -123,3 +123,5 @@ footer a:hover{color:#fff}
 .mono{font-family:"Red Hat Mono",monospace}
 #now{font-family:"Red Hat Mono",monospace;font-size:24px}
 .h3{font-size:17px;margin:20px 0 0}
+.doc-pv:not(:empty){margin-top:16px;border:1px solid var(--line);border-radius:12px;padding:24px 28px;max-height:520px;overflow:auto;background:#fff;color:#111}
+.doc-pv p{margin:0 0 8px}.doc-pv hr{border:0;border-top:2px dashed #ccd;margin:20px 0}

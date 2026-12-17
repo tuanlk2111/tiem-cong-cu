@@ -28,7 +28,7 @@ dev:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
 calc:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 12h2M14 12h2M8 16h2M14 16h2"/></svg>',
 pdf:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2h9l5 5v15H6z"/><path d="M14 2v6h6M9 13h7M9 17h5"/></svg>'};
 const CATS=[
-{id:'pdf',slug:L('pdf','pdf'),name:L('Công cụ PDF','PDF tools'),k:'#ff8a3d',desc:L('Chuyển PDF sang văn bản, bảng tính và ngược lại','Convert PDF to text, spreadsheets and back')},
+{id:'pdf',slug:L('pdf','pdf'),name:L('Công cụ PDF','PDF tools'),k:'#ff8a3d',desc:L('Chuyển PDF sang Word, Excel và ngược lại','Convert PDF to Word, Excel and back')},
 {id:'web',slug:L('web-seo','web-seo'),name:'Web & SEO',k:'#3b4fd8',desc:L('Kiểm tra thẻ meta, xem trước chia sẻ, mật độ từ khóa','Check meta tags, preview shares, keyword density')},
 {id:'txt',slug:L('van-ban','text'),name:L('Văn bản','Text'),k:'#4fc1c6',desc:L('Đếm từ, đổi kiểu chữ, đọc thành tiếng','Count words, change case, read aloud')},
 {id:'dev',slug:L('lap-trinh','developer'),name:L('Lập trình & bảo mật','Developer & security'),k:'#f7e463',desc:L('Mã băm, mật khẩu, Base64, JSON','Hashes, passwords, Base64, JSON')},
@@ -45,11 +45,15 @@ const bindDrop=(el,id,cb)=>{const i=el.querySelector('#'+id),z=el.querySelector(
 const status=(el,m,bad)=>{const s=el.querySelector('#st');s.textContent=m;s.style.color=bad?'var(--calc)':''};
 
 /* ----- PDF helpers ----- */
-async function pdfPages(file,progress){
+async function pdfPages(file,progress,fonts){
  await load(V+'pdf.min.js');pdfjsLib.GlobalWorkerOptions.workerSrc=V+'pdf.worker.min.js';
  let doc;try{doc=await pdfjsLib.getDocument({data:new Uint8Array(await file.arrayBuffer())}).promise}catch(e){throw new Error(e.name=='PasswordException'?L('PDF có mật khẩu, hãy mở khóa trước.','This PDF is password protected. Unlock it first.'):L('Không đọc được tệp PDF này.','Could not read this PDF.'))}
- const pages=[];
- for(let i=1;i<=doc.numPages;i++){const tc=await(await doc.getPage(i)).getTextContent();pages.push(tc.items.filter(it=>typeof it.str=='string'&&it.str.trim()).map(it=>({s:it.str,x:it.transform[4],y:it.transform[5],w:it.width,h:Math.abs(it.transform[3])||it.height||10})));progress&&progress(i,doc.numPages)}
+ const pages=[];pages.sizes=[];
+ for(let i=1;i<=doc.numPages;i++){const pg=await doc.getPage(i),vp=pg.getViewport({scale:1}),tc=await pg.getTextContent();pages.sizes.push([vp.width,vp.height]);
+  if(fonts){try{await pg.getOperatorList()}catch(e){}}
+  const fi=n=>{if(!fonts)return{};try{const f=pg.commonObjs.get(n),nm=(f&&f.name)||'';return{b:!!(f&&(f.bold||f.black))||/bold|black|heavy|semibold|demi/i.test(nm),i:!!(f&&f.italic)||/italic|oblique/i.test(nm)}}catch(e){return{}}};
+  pages.push(tc.items.filter(it=>typeof it.str=='string'&&it.str.trim()).map(it=>({s:it.str,x:it.transform[4],y:it.transform[5],w:it.width,h:Math.abs(it.transform[3])||it.height||10,...fi(it.fontName)})));progress&&progress(i,doc.numPages)}
+ [pages.w,pages.h]=pages.sizes[0]||[595,842];
  return pages;
 }
 function pdfRows(items){
@@ -69,14 +73,86 @@ function pdfTable(items,nums){
 let FONT=null;
 async function pdfDoc(opts){
  await load(V+'jspdf.umd.min.js');
- if(!FONT){const b64=async f=>{const b=new Uint8Array(await(await fetch(V+f)).arrayBuffer());let s='';for(let i=0;i<b.length;i+=8192)s+=String.fromCharCode.apply(null,b.subarray(i,i+8192));return btoa(s)};FONT=await Promise.all([b64('BeVietnamPro-Regular.ttf'),b64('BeVietnamPro-Bold.ttf')])}
+ if(!FONT){const b64=async f=>{const b=new Uint8Array(await(await fetch(V+f)).arrayBuffer());let s='';for(let i=0;i<b.length;i+=8192)s+=String.fromCharCode.apply(null,b.subarray(i,i+8192));return btoa(s)};FONT=await Promise.all(['Regular','Bold','Italic','BoldItalic'].map(n=>b64(`BeVietnamPro-${n}.ttf`)))}
  const doc=new jspdf.jsPDF({unit:'pt',...opts});
- doc.addFileToVFS('bvp-r.ttf',FONT[0]);doc.addFont('bvp-r.ttf','bvp','normal');doc.addFileToVFS('bvp-b.ttf',FONT[1]);doc.addFont('bvp-b.ttf','bvp','bold');doc.setFont('bvp','normal');
+ ['normal','bold','italic','bolditalic'].forEach((st,k)=>{doc.addFileToVFS(`bvp-${st}.ttf`,FONT[k]);doc.addFont(`bvp-${st}.ttf`,'bvp',st)});doc.setFont('bvp','normal');
  return doc;
 }
 const pageNums=doc=>{const n=doc.getNumberOfPages(),W=doc.internal.pageSize.getWidth(),H=doc.internal.pageSize.getHeight();doc.setFont('bvp','normal');doc.setFontSize(9);doc.setTextColor(120);for(let i=1;i<=n;i++){doc.setPage(i);doc.text(`${i} / ${n}`,W/2,H-20,{align:'center'})}doc.setTextColor(0)};
 const preview=(el,doc,name)=>{const blob=doc.output('blob'),u=URL.createObjectURL(blob);el.querySelector('#pv').innerHTML=`<iframe title="${L('Xem trước PDF','PDF preview')}" src="${u}"></iframe>`;el.querySelector('#dl').disabled=false;el.querySelector('#dl').onclick=()=>dl(blob,name)};
 const tableHTML=(rows,max=50)=>`<div class="scroll tbl"><table>${rows.slice(0,max).map(r=>`<tr>${r.map(c=>`<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</table></div>${rows.length>max?`<p class="note">${L(`Đang hiện ${max} trên ${rows.length} dòng.`,`Showing ${max} of ${rows.length} rows.`)}</p>`:''}`;
+
+/* PDF lines -> Word paragraphs with runs */
+function pdfParagraphs(pages){
+ const out=[];
+ pages.forEach((items,pi)=>{
+  const W=pages.sizes[pi][0];let para=null,prev=null;
+  const flush=()=>{if(para&&para.runs.length)out.push(para);para=null};
+  pdfRows(items).forEach(r=>{
+   const first=r.items[0],last=r.items[r.items.length-1],left=first.x,right=last.x+last.w,h=Math.max(...r.items.map(i=>i.h));
+   const center=Math.abs((left+right)/2-W/2)<W*0.04&&(right-left)<W*0.7&&left>W*0.15;
+   const split=!para||!prev||prev.y-r.y>Math.max(h,prev.h)*1.75||Math.abs(h-prev.h)>1.2||center!==para.center||left-prev.left>h*1.2;
+   if(split){flush();para={center,runs:[]}}
+   else{const lr=para.runs[para.runs.length-1];if(/[-‐]$/.test(lr.text))lr.text=lr.text.slice(0,-1);else if(!/\s$/.test(lr.text))lr.text+=' '}
+   let end=null;
+   r.items.forEach(it=>{let t=it.s;if(end!==null&&it.x-end>it.h*0.15&&!/^\s/.test(t))t=' '+t;end=it.x+it.w;const st={size:Math.max(8,Math.round(it.h*2)),bold:!!it.b,italics:!!it.i};const lr=para.runs[para.runs.length-1];if(lr&&lr.size==st.size&&lr.bold==st.bold&&lr.italics==st.italics)lr.text+=t;else para.runs.push({text:t,...st})});
+   prev={y:r.y,h,left};
+  });
+  flush();if(pi<pages.length-1)out.push({br:1});
+ });
+ return out;
+}
+/* Simple HTML (from mammoth) -> PDF layout with word wrap, mixed bold/italic, lists, tables, images */
+async function zipText(buf,name){const u=new Uint8Array(buf),dv=new DataView(buf),dec=new TextDecoder();let e=u.length-22;while(e>=0&&dv.getUint32(e,true)!==0x06054b50)e--;if(e<0)return'';let p=dv.getUint32(e+16,true);for(let i=dv.getUint16(e+10,true);i>0;i--){const m=dv.getUint16(p+10,true),cs=dv.getUint32(p+20,true),nl=dv.getUint16(p+28,true),xl=dv.getUint16(p+30,true),cl=dv.getUint16(p+32,true),off=dv.getUint32(p+42,true),fn=dec.decode(u.subarray(p+46,p+46+nl));p+=46+nl+xl+cl;if(fn!==name)continue;const st=off+30+dv.getUint16(off+26,true)+dv.getUint16(off+28,true),data=u.slice(st,st+cs);if(m===0)return dec.decode(data);if(typeof DecompressionStream=='undefined')return'';return await new Response(new Blob([data]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).text()}return''}
+async function htmlToPdf(html,format,fs,sizes=[]){sizes=[...sizes];
+ await load(V+'jspdf.umd.min.js');await load(V+'jspdf.plugin.autotable.min.js');
+ const doc=await pdfDoc({format}),W=doc.internal.pageSize.getWidth(),H=doc.internal.pageSize.getHeight(),m=56;let y=m;
+ const body=new DOMParser().parseFromString(html,'text/html').body;
+ const ensure=h=>{if(y+h>H-m){doc.addPage();y=m}};
+ const runsOf=(node,st={})=>{const r=[];node.childNodes.forEach(n=>{if(n.nodeType==3)r.push({t:n.textContent,b:st.b,i:st.i});else if(n.nodeType==1){const tg=n.tagName;if(tg=='BR')r.push({br:1});else if(tg=='IMG')r.push({img:n.getAttribute('src')});else if(!/^(UL|OL|TABLE)$/.test(tg))r.push(...runsOf(n,{b:st.b||tg=='STRONG'||tg=='B',i:st.i||tg=='EM'||tg=='I'}))}});return r};
+ const face=r=>r.b&&r.i?'bolditalic':r.b?'bold':r.i?'italic':'normal';
+ const image=async(src,x,width)=>{const img=await new Promise(ok=>{const i=new Image();i.onload=()=>ok(i);i.onerror=()=>ok(null);i.src=src});const sz=sizes.shift();if(!img||!img.naturalWidth)return;let w=sz?sz[0]:img.naturalWidth*0.75,h=sz?sz[1]:w*img.naturalHeight/img.naturalWidth;if(w>width){h=h*width/w;w=width}if(h>H-2*m){h=H-2*m;w=h*img.naturalWidth/img.naturalHeight}ensure(h);try{const c=document.createElement('canvas');c.width=img.naturalWidth;c.height=img.naturalHeight;const x2=c.getContext('2d');x2.fillStyle='#fff';x2.fillRect(0,0,c.width,c.height);x2.drawImage(img,0,0);doc.addImage(c.toDataURL('image/jpeg',0.9),'JPEG',x,y,w,h);y+=h+6}catch(e){}};
+ const flow=async(runs,x,width,size)=>{const lh=size*1.4;let line=[],lw=0;
+  const put=()=>{while(line.length&&line[line.length-1].t==' ')lw-=line.pop().w;ensure(lh);let cx=x;line.forEach(w=>{doc.setFont('bvp',w.f);doc.setFontSize(size);doc.text(w.t,cx,y+size*1.05);cx+=w.w});y+=lh;line=[];lw=0};
+  for(const r of runs){if(r.br){put();continue}if(r.img){if(line.length)put();await image(r.img,x,width);continue}
+   const f=face(r);doc.setFont('bvp',f);doc.setFontSize(size);
+   for(const p of r.t.split(/(\s+)/)){if(!p)continue;if(/^\s+$/.test(p)){if(line.length){const w=doc.getTextWidth(' ');line.push({t:' ',w,f});lw+=w}continue}
+    let t=p,w=doc.getTextWidth(t);if(lw+w>width&&line.length)put();
+    while(w>width){let k=t.length;while(k>1&&doc.getTextWidth(t.slice(0,k))>width)k--;line.push({t:t.slice(0,k),w:doc.getTextWidth(t.slice(0,k)),f});put();t=t.slice(k);w=doc.getTextWidth(t)}
+    line.push({t,w,f});lw+=w}}
+  if(line.length)put()};
+ const block=async(n,ind=0)=>{const tg=n.tagName,x=m+ind,width=W-2*m-ind;
+  if(/^H[1-6]$/.test(tg)){const s=[fs*1.9,fs*1.55,fs*1.3,fs*1.15,fs*1.05,fs][tg[1]-1];y+=s*0.5;ensure(s*2.4);await flow(runsOf(n,{b:true}),x,width,s);y+=s*0.25}
+  else if(tg=='P'){if(!n.textContent.trim()&&!n.querySelector('img')){y+=fs*0.8;return}await flow(runsOf(n),x,width,fs);y+=fs*0.55}
+  else if(tg=='UL'||tg=='OL'){let k=1;for(const li of n.children){const mark=tg=='OL'?(k++)+'.':'•';ensure(fs*1.4);doc.setFont('bvp','normal');doc.setFontSize(fs);doc.text(mark,x+4,y+fs*1.05);await flow(runsOf(li),x+20,width-20,fs);for(const s of li.querySelectorAll(':scope > ul, :scope > ol'))await block(s,ind+20)}y+=fs*0.4}
+  else if(tg=='TABLE'){const rows=[...n.querySelectorAll('tr')].map(tr=>[...tr.children].map(td=>td.textContent.trim()));if(rows.length){doc.autoTable({startY:y,body:rows,margin:{left:x,right:m,top:m,bottom:m},theme:'grid',styles:{font:'bvp',fontStyle:'normal',fontSize:fs-1,cellPadding:4,lineColor:[200,205,220],lineWidth:0.5,textColor:20}});y=doc.lastAutoTable.finalY+fs}}
+  else if(n.children.length)for(const c of n.children)await block(c,ind);
+  else if(n.textContent.trim()){await flow(runsOf(n),x,width,fs);y+=fs*0.55}};
+ for(const c of body.children)await block(c);
+ return doc;
+}
+const PDF_FIRST=['pdf-sang-word','pdf-sang-excel','word-sang-pdf','excel-sang-pdf'];
+
+tool('pdf-sang-word','pdf-to-word','pdf',L('PDF sang Word','PDF to Word'),L('Chuyển tệp PDF thành tài liệu Word (.docx) chỉnh sửa được, giữ đoạn văn, cỡ chữ, chữ đậm, nghiêng và ngắt trang.','Convert a PDF into an editable Word document (.docx), keeping paragraphs, font sizes, bold, italics and page breaks.'),'pdf to word docx doc chuyen pdf sang word convert',
+drop('f','application/pdf,.pdf',L('tệp PDF','PDF file'))+`<p class="note" id="st">${L('Tệp được xử lý ngay trên máy bạn, không tải lên đâu cả.','Your file is processed on your device and never uploaded.')}</p><div class="btns"><button class="pri" id="dl" disabled>${L('Tải Word (.docx)','Download Word (.docx)')}</button></div><div class="doc-pv" id="pv"></div>`,
+el=>{const g=i=>el.querySelector(i);
+ bindDrop(el,'f',async f=>{g('#dl').disabled=true;g('#pv').innerHTML='';status(el,L('Đang đọc…','Reading…'));try{const [pages]=await Promise.all([pdfPages(f,(i,n)=>status(el,L(`Đang đọc trang ${i}/${n}…`,`Reading page ${i}/${n}…`)),true),load(V+'docx.umd.js')]);const paras=pdfParagraphs(pages);
+  if(!paras.some(p=>p.runs&&p.runs.length)){status(el,L('Không tìm thấy chữ. Có thể đây là PDF ảnh scan, cần công cụ nhận dạng chữ (OCR).','No text found. This may be a scanned PDF that needs OCR.'),1);return}
+  const {Document,Packer,Paragraph,TextRun,AlignmentType,PageBreak}=docx;
+  const kids=paras.map(p=>p.br?new Paragraph({children:[new PageBreak()]}):new Paragraph({alignment:p.center?AlignmentType.CENTER:AlignmentType.LEFT,spacing:{after:120},children:p.runs.map(r=>new TextRun({text:r.text,size:r.size,...(r.bold?{bold:true}:{}),...(r.italics?{italics:true}:{})}))}));
+  const d=new Document({styles:{default:{document:{run:{font:'Arial'}}}},sections:[{properties:{page:{size:{width:Math.round(pages.w*20),height:Math.round(pages.h*20)},margin:{top:1000,bottom:1000,left:1100,right:1100}}},children:kids}]});
+  const blob=await Packer.toBlob(d);g('#dl').disabled=false;g('#dl').onclick=()=>dl(blob,baseName(f)+'.docx');
+  g('#pv').innerHTML=paras.slice(0,60).map(p=>p.br?'<hr>':`<p style="${p.center?'text-align:center;':''}">${p.runs.map(r=>`<span style="font-size:${Math.min(28,Math.max(12,r.size/2*1.1))}px;${r.bold?'font-weight:700;':''}${r.italics?'font-style:italic;':''}">${esc(r.text)}</span>`).join('')}</p>`).join('');
+  status(el,L(`Xong: ${pages.length} trang, ${paras.filter(p=>!p.br).length} đoạn. Xem trước nội dung bên dưới.`,`Done: ${pages.length} page${pages.length>1?'s':''}, ${paras.filter(p=>!p.br).length} paragraphs. Preview below.`))}catch(e){status(el,e.message,1)}})},
+[L('Chọn hoặc kéo thả tệp PDF.','Choose or drop a PDF file.'),L('Đợi vài giây để chuyển đổi, xem trước nội dung.','Wait a few seconds and check the preview.'),L('Bấm Tải Word để lấy tệp .docx.','Press Download Word to get the .docx file.'),L('Hình ảnh và bảng phức tạp chưa được giữ nguyên; PDF ảnh scan cần OCR.','Images and complex tables are not kept yet; scanned PDFs need OCR.')]);
+
+tool('word-sang-pdf','word-to-pdf','pdf',L('Word sang PDF','Word to PDF'),L('Chuyển tài liệu Word (.docx) thành PDF, giữ tiêu đề, chữ đậm, nghiêng, danh sách, bảng và hình ảnh, hỗ trợ đầy đủ tiếng Việt.','Convert a Word document (.docx) to PDF, keeping headings, bold, italics, lists, tables and images, with full Vietnamese support.'),'word to pdf docx to pdf doc chuyen word sang pdf convert',
+drop('f','.docx,application/vnd.openxmlformats-officedocument.wordprocessingml.document',L('tệp Word .docx','Word .docx file'))+`<p class="note" id="st">${L('Tệp được xử lý ngay trên máy bạn, không tải lên đâu cả.','Your file is processed on your device and never uploaded.')}</p><div class="row" style="margin-top:12px"><div><label for="ps">${L('Khổ giấy','Page size')}</label><select id="ps"><option value="a4">A4</option><option value="letter">Letter</option></select></div><div><label for="fs">${L('Cỡ chữ','Font size')}</label><select id="fs"><option>10</option><option selected>11</option><option>12</option><option>13</option></select></div></div><div class="btns"><button class="pri" id="g" disabled>${L('Tạo PDF','Create PDF')}</button><button id="dl" disabled>${L('Tải PDF','Download PDF')}</button></div><div id="pv"></div>`,
+el=>{let html='',name='tai-lieu',sizes=[];const g=i=>el.querySelector(i);
+ bindDrop(el,'f',async f=>{name=baseName(f);status(el,L('Đang đọc…','Reading…'));try{if(!/\.docx$/i.test(f.name))throw new Error(L('Chỉ hỗ trợ tệp .docx. Tệp .doc cũ hãy mở bằng Word và lưu lại dạng .docx.','Only .docx is supported. Open old .doc files in Word and save as .docx.'));await load(V+'mammoth.browser.min.js');const buf=await f.arrayBuffer();html=(await mammoth.convertToHtml({arrayBuffer:buf})).value;try{sizes=[...(await zipText(buf,'word/document.xml')).matchAll(/<wp:extent cx="(\d+)" cy="(\d+)"/g)].map(m=>[m[1]/12700,m[2]/12700])}catch(e){sizes=[]}g('#g').disabled=false;g('#g').click()}catch(e){status(el,e.message||L('Không đọc được tệp này.','Could not read this file.'),1)}});
+ const rerun=()=>{if(html)g('#g').click()};g('#ps').onchange=rerun;g('#fs').onchange=rerun;
+ g('#g').onclick=async()=>{status(el,L('Đang tạo…','Creating…'));try{const doc=await htmlToPdf(html,g('#ps').value,+g('#fs').value,sizes);pageNums(doc);preview(el,doc,name+'.pdf');status(el,L(`Xong: ${doc.getNumberOfPages()} trang.`,`Done: ${doc.getNumberOfPages()} page${doc.getNumberOfPages()>1?'s':''}.`))}catch(e){status(el,e.message,1)}}},
+[L('Chọn hoặc kéo thả tệp Word (.docx).','Choose or drop a Word (.docx) file.'),L('PDF được tạo ngay, xem trước bên dưới.','The PDF is created right away; check the preview.'),L('Đổi khổ giấy hoặc cỡ chữ nếu cần, rồi bấm Tải PDF.','Change page size or font size if needed, then Download PDF.'),L('Font, màu chữ và căn lề của Word được chuẩn hóa theo mẫu của trang.','Word fonts, colours and alignment are normalised to a clean layout.')]);
 
 tool('pdf-sang-van-ban','pdf-to-text','pdf',L('PDF sang văn bản','PDF to text'),L('Lấy toàn bộ chữ trong tệp PDF, giữ xuống dòng và đoạn văn, tải về dạng .txt.','Extract all the text from a PDF, keeping line and paragraph breaks, and download it as .txt.'),'pdf to text extract chuyen pdf sang word van ban txt',
 drop('f','application/pdf,.pdf',L('tệp PDF','PDF file'))+`<p class="note" id="st">${L('Tệp được xử lý ngay trên máy bạn, không tải lên đâu cả.','Your file is processed on your device and never uploaded.')}</p><div class="check"><label><input type="checkbox" id="pb" checked> ${L('Ghi số trang','Mark page numbers')}</label></div><textarea id="o" placeholder="${L('Văn bản sẽ hiện ở đây','The text will appear here')}"></textarea><div class="btns"><button class="pri" id="c">${L('Sao chép','Copy')}</button><button id="d">${L('Tải .txt','Download .txt')}</button></div>`,
@@ -86,7 +162,7 @@ el=>{let pages=null,name='van-ban';const o=el.querySelector('#o');
  el.querySelector('#pb').onchange=render;el.querySelector('#c').onclick=()=>copy(o.value);el.querySelector('#d').onclick=()=>dl(new Blob(['\ufeff'+o.value],{type:'text/plain;charset=utf-8'}),name+'.txt')},
 [L('Chọn hoặc kéo thả tệp PDF.','Choose or drop a PDF file.'),L('Chữ được lấy ra ngay trên trình duyệt.','The text is extracted right in your browser.'),L('Sao chép hoặc tải về tệp .txt.','Copy it or download a .txt file.'),L('PDF dạng ảnh scan không có chữ để lấy, cần OCR.','Scanned image PDFs contain no text and need OCR.')]);
 
-tool('pdf-sang-excel','pdf-to-excel','pdf',L('PDF sang bảng tính','PDF to spreadsheet'),L('Nhận diện bảng trong PDF và chuyển thành tệp Excel (.xlsx) hoặc CSV.','Detect tables in a PDF and turn them into an Excel (.xlsx) or CSV file.'),'pdf to excel xlsx csv bang tinh table spreadsheet',
+tool('pdf-sang-excel','pdf-to-excel','pdf',L('PDF sang Excel','PDF to Excel'),L('Nhận diện bảng trong PDF và chuyển thành tệp Excel (.xlsx) hoặc CSV.','Detect tables in a PDF and turn them into an Excel (.xlsx) or CSV file.'),'pdf to excel xlsx csv bang tinh table spreadsheet',
 drop('f','application/pdf,.pdf',L('tệp PDF','PDF file'))+`<p class="note" id="st">${L('Tệp được xử lý ngay trên máy bạn, không tải lên đâu cả.','Your file is processed on your device and never uploaded.')}</p><div class="check"><label><input type="checkbox" id="sp" checked> ${L('Mỗi trang PDF một trang tính','One sheet per PDF page')}</label><label><input type="checkbox" id="nm" checked> ${L('Chuyển chữ số thành số','Convert numbers')}</label></div><div id="pv"></div><div class="btns"><button class="pri" id="x" disabled>${L('Tải Excel (.xlsx)','Download Excel (.xlsx)')}</button><button id="cv" disabled>${L('Tải CSV','Download CSV')}</button></div>`,
 el=>{let pages=null,name='bang-tinh',sheets=[];const g=i=>el.querySelector(i);
  const render=()=>{if(!pages)return;const nm=g('#nm').checked;sheets=g('#sp').checked?pages.map((p,i)=>[`${L('Trang','Page')} ${i+1}`,pdfTable(p,nm)]):[[L('Trang tính','Sheet')+' 1',pages.flatMap(p=>pdfTable(p,nm))]];const rows=sheets.reduce((a,s)=>a+s[1].length,0);status(el,rows?L(`Tìm thấy ${rows.toLocaleString(NUM)} dòng trên ${pages.length} trang. Xem trước trang đầu:`,`Found ${rows.toLocaleString(NUM)} rows on ${pages.length} pages. Preview of the first sheet:`):L('Không tìm thấy chữ. Có thể đây là PDF ảnh scan.','No text found. This may be a scanned PDF.'),!rows);g('#pv').innerHTML=rows?tableHTML(sheets.find(s=>s[1].length)[1]):'';g('#x').disabled=g('#cv').disabled=!rows};
@@ -106,7 +182,7 @@ el=>{const g=i=>el.querySelector(i);
   pageNums(doc);preview(el,doc,(noAccent(ti).replace(/[^a-z0-9]+/gi,'-').replace(/^-|-$/g,'').toLowerCase()||'van-ban')+'.pdf');status(el,L(`Xong: ${doc.getNumberOfPages()} trang.`,`Done: ${doc.getNumberOfPages()} page${doc.getNumberOfPages()>1?'s':''}.`))}catch(e){status(el,e.message,1)}}},
 [L('Dán văn bản hoặc mở tệp .txt.','Paste text or open a .txt file.'),L('Chọn khổ giấy, cỡ chữ và lề.','Pick the page size, font size and margins.'),L('Bấm Tạo PDF, xem trước rồi tải về.','Press Create PDF, check the preview, then download.')]);
 
-tool('excel-sang-pdf','excel-to-pdf','pdf',L('Bảng tính sang PDF','Spreadsheet to PDF'),L('Chuyển tệp Excel (.xlsx, .xls), CSV hoặc ODS thành PDF dạng bảng, hỗ trợ tiếng Việt.','Turn an Excel (.xlsx, .xls), CSV or ODS file into a tidy PDF table, with Vietnamese support.'),'excel to pdf xlsx csv to pdf bang tinh spreadsheet',
+tool('excel-sang-pdf','excel-to-pdf','pdf',L('Excel sang PDF','Excel to PDF'),L('Chuyển tệp Excel (.xlsx, .xls), CSV hoặc ODS thành PDF dạng bảng, hỗ trợ tiếng Việt.','Turn an Excel (.xlsx, .xls), CSV or ODS file into a tidy PDF table, with Vietnamese support.'),'excel to pdf xlsx csv to pdf bang tinh spreadsheet',
 drop('f','.xlsx,.xls,.csv,.ods',L('Excel, CSV hoặc ODS','Excel, CSV or ODS'))+`<p class="note" id="st">${L('Tệp được xử lý ngay trên máy bạn, không tải lên đâu cả.','Your file is processed on your device and never uploaded.')}</p><div class="row" style="margin-top:12px"><div><label for="sh">${L('Trang tính','Sheet')}</label><select id="sh"></select></div><div><label for="or">${L('Hướng giấy','Orientation')}</label><select id="or"><option value="landscape">${L('Ngang','Landscape')}</option><option value="portrait">${L('Dọc','Portrait')}</option></select></div><div><label for="fz">${L('Cỡ chữ','Font size')}</label><select id="fz"><option>7</option><option>8</option><option selected>9</option><option>10</option><option>11</option></select></div></div><div class="check"><label><input type="checkbox" id="hd" checked> ${L('Dòng đầu là tiêu đề cột','First row is a header')}</label></div><div id="tb"></div><div class="btns"><button class="pri" id="g" disabled>${L('Tạo PDF','Create PDF')}</button><button id="dl" disabled>${L('Tải PDF','Download PDF')}</button></div><div id="pv"></div>`,
 el=>{let wb=null,name='bang-tinh';const g=i=>el.querySelector(i);
  const rows=()=>{const r=XLSX.utils.sheet_to_json(wb.Sheets[g('#sh').value],{header:1,raw:false,defval:'',blankrows:false});const w=Math.max(0,...r.map(x=>x.length));return r.map(x=>{const y=[...x];while(y.length<w)y.push('');return y})};
@@ -226,11 +302,12 @@ tool('tinh-phan-tram','percentage-calculator','calc',L('Tính phần trăm','Per
 el=>{const g=i=>+el.querySelector(i).value,n=v=>isFinite(v)?(+v.toFixed(4)).toLocaleString(NUM):'—';const f=()=>{el.querySelector('#r1').textContent=n(g('#a1')*g('#b1')/100);el.querySelector('#r2').textContent=n(g('#a2')/g('#b2')*100)+'%';const d=(g('#b3')-g('#a3'))/g('#a3')*100;el.querySelector('#r3').textContent=(d>0?'+':'')+n(d)+'%'};el.oninput=f;f()},
 [L('Điền vào dòng phép tính bạn cần.','Fill in the row you need.'),L('Kết quả hiện ngay bên phải.','The result shows on the right.')]);
 
+T.sort((a,b)=>(PDF_FIRST.indexOf(a.id)+1||99)-(PDF_FIRST.indexOf(b.id)+1||99));
 /* ---------- views (pure: also used by scripts/build.js) ---------- */
 const byId=Object.fromEntries(T.map(t=>[t.id,t]));
 const catOf=id=>CATS.find(c=>c.id==id);
 const catUrl=c=>`${P}/${c.slug}/`;
-const POPULAR=['pdf-sang-van-ban','pdf-sang-excel','dem-tu','tao-mat-khau','tao-ma-qr'];
+const POPULAR=['pdf-sang-word','pdf-sang-excel','word-sang-pdf','excel-sang-pdf','dem-tu'];
 const card=t=>`<a class="card" href="${url(t)}"><span class="ic c-${t.cat}">${ICON[t.cat]}</span><span><b>${t.name}</b><span>${t.desc}</span></span></a>`;
 const header=(active,alt)=>`<header class="top"><div class="wrap bar">
 <a class="logo" href="${P}/"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="2" y="2" width="17" height="17" rx="4" fill="#3b4fd8"/><rect x="21" y="2" width="17" height="17" rx="4" fill="#4fc1c6"/><rect x="2" y="21" width="17" height="17" rx="4" fill="#f7e463"/><rect x="21" y="21" width="17" height="17" rx="4" fill="#e8452c"/><path d="M10.5 7v7M7 10.5h7" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></svg>${BRAND}</a>
@@ -246,7 +323,7 @@ const footer=()=>`<footer><div class="wrap">
 function homeHTML(cat){
  const list=cat?CATS.filter(c=>c.id==cat):CATS;
  const tiles=T.filter(t=>!cat||t.cat==cat).slice(0,16);
- return `<section class="hero"><div class="wrap"><div><h1>${cat?catOf(cat).name:L('Công cụ web miễn phí, mở là dùng','Free online tools that just work')}</h1><p>${cat?catOf(cat).desc+'.':L(`${T.length} công cụ cho người làm văn phòng, viết nội dung, làm SEO và lập trình. Chạy ngay trong trình duyệt, không cần đăng ký, tệp không tải lên đâu cả.`,`${T.length} tools for office work, writing, SEO and development. They run in your browser, need no sign-up, and your files are never uploaded.`)}</p><div class="big"><input id="q2" type="text" placeholder="${L('Bạn cần làm gì? Ví dụ: PDF sang Excel, đếm từ, mật khẩu…','What do you need? e.g. PDF to Excel, word count, password…')}" aria-label="${L('Tìm công cụ','Search tools')}"></div></div><div class="mosaic">${tiles.map(t=>`<a class="c-${t.cat}" href="${url(t)}">${ICON[t.cat]}<span>${t.name}</span></a>`).join('')}</div></div></section>
+ return `<section class="hero"><div class="wrap"><div><h1>${cat?catOf(cat).name:L('Công cụ web miễn phí, mở là dùng','Free online tools that just work')}</h1><p>${cat?catOf(cat).desc+'.':L(`${T.length} công cụ cho người làm văn phòng, viết nội dung, làm SEO và lập trình. Chạy ngay trong trình duyệt, không cần đăng ký, tệp không tải lên đâu cả.`,`${T.length} tools for office work, writing, SEO and development. They run in your browser, need no sign-up, and your files are never uploaded.`)}</p><div class="big"><input id="q2" type="text" placeholder="${L('Bạn cần làm gì? Ví dụ: PDF sang Word, PDF sang Excel, mật khẩu…','What do you need? e.g. PDF to Word, PDF to Excel, password…')}" aria-label="${L('Tìm công cụ','Search tools')}"></div></div><div class="mosaic">${tiles.map(t=>`<a class="c-${t.cat}" href="${url(t)}">${ICON[t.cat]}<span>${t.name}</span></a>`).join('')}</div></div></section>
  <div id="recent"></div>
  ${list.map(c=>`<section class="sec"><div class="wrap"><h2>${cat?L('Tất cả công cụ','All tools'):c.name}</h2><p class="lead">${c.desc}.</p><div class="grid">${T.filter(t=>t.cat==c.id).map(card).join('')}</div></div></section>`).join('')}`;
 }
