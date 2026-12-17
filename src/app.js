@@ -312,11 +312,13 @@ const FMT={'pdf-sang-word':['PDF','DOCX'],'pdf-sang-excel':['PDF','XLSX'],'word-
 const fmt=t=>FMT[t.id]?`<span class="fmt"><i class="f-${FMT[t.id][0]}">${FMT[t.id][0]}</i><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><i class="f-${FMT[t.id][1]}">${FMT[t.id][1]}</i></span>`:'';
 const card=t=>`<a class="card k-${t.cat}" href="${url(t)}"><span class="ic">${ICON[t.cat]}</span><span class="cb"><b>${t.name}</b><span>${t.desc}</span></span>${fmt(t)}</a>`;
 const LOGO=`<svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#14161f"/><rect x="8" y="8" width="11" height="11" rx="3.5" fill="#c6f432"/><rect x="21" y="8" width="11" height="11" rx="5.5" fill="#ff5a5f"/><rect x="8" y="21" width="11" height="11" rx="5.5" fill="#3d5afe"/><rect x="21" y="21" width="11" height="11" rx="3.5" fill="#ffd23f"/></svg>`;
-const header=(active,alt)=>`<header class="top"><div class="wrap bar">
+const GLOBE=`<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.8 2.6 15.2 0 18M12 3c-2.6 2.8-2.6 15.2 0 18"/></svg>`;
+// langs: [{lang,label,url}] for this page in every language
+const header=(active,langs)=>`<header class="top"><div class="wrap bar">
 <a class="logo" href="${P}/">${LOGO}<span>${BRAND}</span></a>
 <div class="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><input id="q" type="text" placeholder="${L('Tìm công cụ…','Search tools…')}" autocomplete="off" aria-label="${L('Tìm công cụ','Search tools')}"><div class="sugg" id="sugg"></div></div>
 <nav class="cats">${CATS.map(c=>`<a href="${catUrl(c)}" class="k-${c.id} ${c.id==active?'on':''}"><i></i>${c.name}</a>`).join('')}</nav>
-<a class="lang" href="${alt}" hreflang="${EN?'vi':'en'}" lang="${EN?'vi':'en'}">${EN?'VI':'EN'}</a>
+<details class="lang"><summary aria-label="${L('Đổi ngôn ngữ','Change language')}" title="${L('Ngôn ngữ','Language')}">${GLOBE}<span>${LANG.toUpperCase()}</span></summary><div class="menu">${langs.map(x=>`<a href="${x.url}" hreflang="${x.lang}" lang="${x.lang}" class="${x.lang==LANG?'on':''}"${x.lang==LANG?' aria-current="true"':''}><b>${x.lang.toUpperCase()}</b>${x.label}</a>`).join('')}</div></details>
 </div></header>`;
 const footer=()=>`<footer><div class="wrap">
 <div class="fbrand"><a class="logo" href="${P}/">${LOGO}<span>${BRAND}</span></a><p>${L('Công cụ web miễn phí, chạy ngay trong trình duyệt của bạn. Tệp và dữ liệu bạn nhập không rời khỏi máy.','Free web tools that run right in your browser. Your files and what you type never leave your device.')}</p></div>
@@ -351,7 +353,8 @@ if(typeof document!=='undefined'){
  const score=(t,s)=>{const hay=noAccent((t.name+' '+t.desc+' '+t.kw).toLowerCase());return s.split(/\s+/).filter(Boolean).every(w=>hay.includes(w))?(noAccent(t.name.toLowerCase()).includes(s)?2:1):0};
  q.oninput=()=>{const s=noAccent(q.value.trim().toLowerCase());if(!s){sg.style.display='none';return}hits=T.map(t=>[t,score(t,s)]).filter(x=>x[1]).sort((a,b)=>b[1]-a[1]).map(x=>x[0]).slice(0,7);sel=0;sg.innerHTML=hits.length?hits.map((t,i)=>`<a href="${url(t)}" class="${i?'':'sel'}">${t.name}<small>${catOf(t.cat).name}</small></a>`).join(''):`<a>${L('Không tìm thấy công cụ phù hợp','No matching tool')}</a>`;sg.style.display='block'};
  q.onkeydown=e=>{if(!hits.length)return;if(e.key=='ArrowDown'||e.key=='ArrowUp'){e.preventDefault();sel=(sel+(e.key=='ArrowDown'?1:hits.length-1))%hits.length;[...sg.children].forEach((a,i)=>a.classList.toggle('sel',i==sel))}if(e.key=='Enter')location.href=url(hits[sel]);if(e.key=='Escape')sg.style.display='none'};
- document.addEventListener('click',e=>{if(!e.target.closest('.search'))sg.style.display='none'});
+ document.addEventListener('click',e=>{if(!e.target.closest('.search'))sg.style.display='none';document.querySelectorAll('details.lang[open]').forEach(d=>{if(!d.contains(e.target))d.open=false})});
+ document.addEventListener('keydown',e=>{if(e.key=='Escape')document.querySelectorAll('details.lang[open]').forEach(d=>{d.open=false;d.querySelector('summary').focus()})});
  const q2=$('#q2');if(q2)q2.oninput=()=>{q.value=q2.value;q.dispatchEvent(new Event('input'));q.focus()};
 }
 if(typeof module!=='undefined')module.exports={LANG,BRAND,T,CATS,byId,catOf,url,catUrl,header,footer,homeHTML,aboutHTML,toolHTML,esc};

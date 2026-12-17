@@ -37,3 +37,9 @@ npm run dev      # cần Node 18+, mở http://localhost:3000
 Gọi `tool(id, slugTiengAnh, nhóm, tên, mô tả, từ khóa, html, bind, các bước)` trong `src/app.js`, rồi chạy `npm run build`.
 
 Nhóm: `pdf`, `web`, `txt`, `dev`, `calc`.
+
+## Thêm ngôn ngữ mới
+
+1. Thêm mã ngôn ngữ vào `LANGS` và tên hiển thị vào `LANG_NAMES` trong `scripts/build.js`.
+2. Trong `src/app.js`, mở rộng hàm `L()` cho ngôn ngữ mới và thêm slug cho từng công cụ.
+3. Trình đơn địa cầu ở đầu trang tự liệt kê mọi ngôn ngữ trong `LANGS`.

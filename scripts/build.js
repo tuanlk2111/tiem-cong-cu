@@ -5,6 +5,8 @@ const cfg = JSON.parse(fs.readFileSync(path.join(root, 'site.config.json'), 'utf
 const site = (process.env.SITE_URL || cfg.siteUrl).replace(/\/$/, '');
 const noindex = process.env.NOINDEX ? process.env.NOINDEX === '1' : !!cfg.noindex;
 const LANGS = ['vi', 'en'];
+// Tên hiển thị của từng ngôn ngữ trong trình đơn (thêm ngôn ngữ mới ở đây và trong src/app.js)
+const LANG_NAMES = { vi: 'Tiếng Việt', en: 'English' };
 const prefix = l => (l === 'vi' ? '' : '/' + l);
 
 const out = path.join(root, 'public');
@@ -41,7 +43,7 @@ for (const lang of LANGS) {
 }
 
 const render = (lang, p, alts) => {
-  const A = apps[lang], e = A.esc, other = LANGS.find(l => l !== lang);
+  const A = apps[lang], e = A.esc;
   return `<!DOCTYPE html>
 <html lang="${lang}">
 <head>
@@ -65,7 +67,7 @@ ${alts.vi ? `<link rel="alternate" hreflang="x-default" href="${site}${alts.vi.u
 <link rel="stylesheet" href="/assets/app.css?v=${v}">
 </head>
 <body data-page="${p.pageId}">
-${A.header(p.active, (alts[other] || pages.home[other]).url)}
+${A.header(p.active, LANGS.map(l => ({ lang: l, label: LANG_NAMES[l], url: (alts[l] || pages.home[l]).url })))}
 <main>${p.body}</main>
 ${A.footer()}
 <script src="/assets/app.js?v=${v}"></script>
