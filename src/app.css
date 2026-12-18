@@ -226,3 +226,4 @@ footer .fine{display:block;margin-top:32px;padding-top:20px;border-top:1px solid
 .seo article a{color:var(--web);font-weight:600;text-underline-offset:3px}
 .seo article strong{font-weight:700}
 @media(max-width:900px){.seo-grid{grid-template-columns:minmax(0,1fr)}.toc{position:static}}
+@media(max-width:700px){.bar{gap:10px}.lang{order:2;margin-left:auto}.search{order:3;flex:1 1 100%}.lang .menu{max-width:calc(100vw - 32px)}}
