@@ -30,7 +30,7 @@ const apps = Object.fromEntries(LANGS.map(l => [l, appFor(l)]));
 
 // ---- SEO articles: src/content/<lang>/<key>.md (key = tool id, home, cat-<id>) ----
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-const inline = s => esc(s).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>').replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, '<a href="$2">$1</a>');
+const inline = s => esc(s).replace(/`([^`]+)`/g, '<code>$1</code>').replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>').replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, '<a href="$2">$1</a>');
 const slugify = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd').replace(/Đ/g, 'D').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 const FAQ_RE = /^(câu hỏi thường gặp|frequently asked questions|faq)/i;
 function article(lang, key) {
@@ -57,7 +57,7 @@ function article(lang, key) {
   const words = (plain.match(/\S+/g) || []).length;
   const tocTitle = lang === 'vi' ? 'Nội dung bài viết' : 'In this article';
   const body = `<section class="seo"><div class="wrap"><div class="seo-grid"><nav class="toc" aria-label="${tocTitle}"><b>${tocTitle}</b>${toc.map(([id, t]) => `<a href="#${id}">${esc(t)}</a>`).join('')}</nav><article>${html.join('\n')}</article></div></div></section>`;
-  const faqLd = faq.length ? { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(x => ({ '@type': 'Question', name: x.q.replace(/\*\*/g, ''), acceptedAnswer: { '@type': 'Answer', text: x.a.join(' ').replace(/\*\*/g, '').replace(/\[([^\]]+)\]\([^)]+\)/g, '$1') } })) } : null;
+  const faqLd = faq.length ? { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(x => ({ '@type': 'Question', name: x.q.replace(/\*\*|`/g, ''), acceptedAnswer: { '@type': 'Answer', text: x.a.join(' ').replace(/\*\*|`/g, '').replace(/\[([^\]]+)\]\([^)]+\)/g, '$1') } })) } : null;
   return { body, meta, words, faqLd };
 }
 const wordReport = [];
@@ -146,4 +146,4 @@ fs.writeFileSync(path.join(out, 'robots.txt'), noindex
   ? `# Tạm thời chặn lập chỉ mục. Đổi "noindex" thành false trong site.config.json để mở.\nUser-agent: *\nDisallow: /\n`
   : `User-agent: *\nAllow: /\nSitemap: ${site}/sitemap.xml\n`);
 if (process.env.WORDS) console.log(wordReport.join('\n'));
-console.log(`Bài viết: ${wordReport.length} | Đã tạo ${urls.length} trang (${LANGS.join(', ')}) vào public/ · site: ${site} · noindex: ${noindex}`);
+console.log(`Bài viết: ${wordReport.length} | Đã tạo ${urls.length} trang (${LANGS.join(', ')}) vào public/ | site: ${site} | noindex: ${noindex}`);

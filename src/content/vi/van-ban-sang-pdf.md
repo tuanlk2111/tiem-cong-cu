@@ -39,6 +39,16 @@ Bạn có một đoạn ghi chú, biên bản họp, danh sách việc cần là
 - Cỡ chữ 12 trên khổ A4 với lề vừa là lựa chọn quen thuộc cho văn bản hành chính. Với A5, cỡ 10–11 sẽ cân đối hơn.
 - Nếu nội dung của bạn đã nằm trong tệp Word với nhiều định dạng như chữ đậm, bảng, hình ảnh, hãy dùng [Word sang PDF](/word-sang-pdf/). Với bảng số liệu, dùng [Excel sang PDF](/excel-sang-pdf/).
 
+## Chuẩn bị nội dung trước khi tạo PDF
+
+Một tệp PDF đẹp bắt đầu từ nội dung gọn gàng. Trước khi bấm tạo, bạn nên dành một phút cho những việc sau:
+
+- **Dọn chữ dán từ web hoặc PDF khác.** Nếu nội dung lấy từ trang web, hãy làm sạch thẻ bằng [HTML sang văn bản](/html-sang-van-ban/); nếu lấy từ PDF, dùng [PDF sang văn bản](/pdf-sang-van-ban/) để có chữ thuần.
+- **Chia đoạn rõ ràng.** Để một dòng trống giữa các đoạn và các mục, PDF sẽ dễ đọc hơn hẳn so với một khối chữ dày đặc.
+- **Kiểm tra độ dài** bằng công cụ [đếm từ](/dem-tu/) nếu tài liệu có giới hạn số trang hoặc số chữ.
+- **Đặt tiêu đề ngắn gọn**, vì tiêu đề cũng được dùng làm tên tệp khi tải về.
+- **Cần bảng hoặc định dạng phức tạp?** Hãy soạn trong Word rồi dùng [Word sang PDF](/word-sang-pdf/), hoặc soạn bảng trong Excel rồi dùng [Excel sang PDF](/excel-sang-pdf/).
+
 ## Giới hạn
 
 Công cụ tạo PDF từ **văn bản thuần**, nên không hỗ trợ chữ đậm, nghiêng, màu chữ, bảng hay chèn ảnh bên trong nội dung. Chữ được căn trái. Nếu bạn cần một tài liệu có định dạng phong phú hơn, hãy soạn trong Word rồi chuyển bằng công cụ Word sang PDF.

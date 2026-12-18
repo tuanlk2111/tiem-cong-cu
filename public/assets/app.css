@@ -218,6 +218,7 @@ footer .fine{display:block;margin-top:32px;padding-top:20px;border-top:1px solid
 .seo article{background:var(--card);border:1px solid var(--line);border-radius:28px;padding:clamp(22px,4vw,44px);font-size:17px;line-height:1.75;max-width:820px}
 .seo article h2{font-size:clamp(22px,2.6vw,28px);margin:40px 0 12px;scroll-margin-top:90px}
 .seo article h2:first-child{margin-top:0}
+.seo article code{font-family:"JetBrains Mono",monospace;font-size:.86em;background:var(--soft,rgba(0,0,0,.05));border:1px solid var(--line);border-radius:6px;padding:1px 6px;white-space:nowrap}
 .seo article h3{font-size:18.5px;margin:24px 0 6px;letter-spacing:-.01em}
 .seo article p{margin:0 0 14px}
 .seo article ul,.seo article ol{margin:0 0 16px;padding-left:22px}

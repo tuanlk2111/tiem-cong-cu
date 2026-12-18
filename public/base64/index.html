@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mã hóa Base64 trực tuyến miễn phí | Tiệm Công Cụ</title>
-<meta name="description" content="Chuyển văn bản (hỗ trợ tiếng Việt) hoặc tệp sang Base64 và giải mã ngược lại.">
+<meta name="description" content="Mã hóa và giải mã Base64 miễn phí, hỗ trợ tiếng Việt (UTF-8). Chuyển tệp hoặc ảnh sang chuỗi Base64 dạng data URL, chạy trên trình duyệt, không tải tệp lên.">
 <meta name="robots" content="noindex, nofollow">
 <link rel="canonical" href="https://tiemtool.com/base64/">
 <link rel="alternate" hreflang="vi" href="https://tiemtool.com/base64/">
@@ -15,13 +15,14 @@
 <meta property="og:locale" content="vi_VN">
 <meta property="og:url" content="https://tiemtool.com/base64/">
 <meta property="og:title" content="Mã hóa Base64 trực tuyến miễn phí | Tiệm Công Cụ">
-<meta property="og:description" content="Chuyển văn bản (hỗ trợ tiếng Việt) hoặc tệp sang Base64 và giải mã ngược lại.">
+<meta property="og:description" content="Mã hóa và giải mã Base64 miễn phí, hỗ trợ tiếng Việt (UTF-8). Chuyển tệp hoặc ảnh sang chuỗi Base64 dạng data URL, chạy trên trình duyệt, không tải tệp lên.">
 <meta name="twitter:card" content="summary">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/app.css?v=cf95ed76">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Mã hóa Base64","url":"https://tiemtool.com/base64/","description":"Chuyển văn bản (hỗ trợ tiếng Việt) hoặc tệp sang Base64 và giải mã ngược lại.","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","inLanguage":"vi","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"VND"}}</script>
+<link rel="stylesheet" href="/assets/app.css?v=ca82497a">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Vì sao giải mã báo \"Chuỗi Base64 không hợp lệ\"?","acceptedAnswer":{"@type":"Answer","text":"Chuỗi có thể chứa ký tự ngoài bảng Base64, bị cắt mất phần cuối, có xuống dòng ở giữa, hoặc là dạng an toàn cho URL dùng - và _. Hãy kiểm tra và sửa các điểm này rồi thử lại."}},{"@type":"Question","name":"Giải mã ra ký tự lạ là sao?","acceptedAnswer":{"@type":"Answer","text":"Dữ liệu gốc có thể không phải văn bản mà là ảnh hay tệp nhị phân, hoặc văn bản gốc dùng bảng mã khác UTF-8. Công cụ hiển thị kết quả dưới dạng văn bản UTF-8."}},{"@type":"Question","name":"Tệp tôi chọn có bị tải lên không?","acceptedAnswer":{"@type":"Answer","text":"Không. Trình duyệt đọc tệp ngay trên máy bạn và tạo chuỗi Base64 tại chỗ."}},{"@type":"Question","name":"Tôi có thể chuyển chuỗi Base64 ngược thành tệp ảnh không?","acceptedAnswer":{"@type":"Answer","text":"Bạn có thể dán data URL đầy đủ vào thanh địa chỉ trình duyệt để xem ảnh rồi lưu lại. Chức năng tải tệp trực tiếp từ Base64 sẽ được bổ sung sau."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Mã hóa Base64","url":"https://tiemtool.com/base64/","description":"Mã hóa và giải mã Base64 miễn phí, hỗ trợ tiếng Việt (UTF-8). Chuyển tệp hoặc ảnh sang chuỗi Base64 dạng data URL, chạy trên trình duyệt, không tải tệp lên.","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","inLanguage":"vi","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"VND"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Tiệm Công Cụ","item":"https://tiemtool.com/"},{"@type":"ListItem","position":2,"name":"Lập trình & bảo mật","item":"https://tiemtool.com/lap-trinh/"},{"@type":"ListItem","position":3,"name":"Mã hóa Base64","item":"https://tiemtool.com/base64/"}]}</script>
 </head>
 <body data-page="base64">
@@ -31,13 +32,64 @@
 <nav class="cats"><a href="/pdf/" class="k-pdf "><i></i>Công cụ PDF</a><a href="/web-seo/" class="k-web "><i></i>Web & SEO</a><a href="/van-ban/" class="k-txt "><i></i>Văn bản</a><a href="/lap-trinh/" class="k-dev on"><i></i>Lập trình & bảo mật</a><a href="/tinh-toan/" class="k-calc "><i></i>Tính toán & tiện ích</a></nav>
 <details class="lang"><summary aria-label="Đổi ngôn ngữ" title="Ngôn ngữ"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.8 2.6 15.2 0 18M12 3c-2.6 2.8-2.6 15.2 0 18"/></svg><span>VI</span></summary><div class="menu"><a href="/base64/" hreflang="vi" lang="vi" class="on" aria-current="true"><b>VI</b>Tiếng Việt</a><a href="/en/base64/" hreflang="en" lang="en" class=""><b>EN</b>English</a></div></details>
 </div></header>
-<main><section class="hero tool k-dev"><div class="wrap"><div class="crumb"><a href="/">Trang chủ</a><span>/</span><a href="/lap-trinh/">Lập trình & bảo mật</a></div><div class="th"><span class="ic big"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/></svg></span><div><h1>Mã hóa Base64</h1><p class="sub">Chuyển văn bản (hỗ trợ tiếng Việt) hoặc tệp sang Base64 và giải mã ngược lại.</p></div></div></div></section><div class="wrap"><div class="panel k-dev" id="tool"><label for="t">Đầu vào</label><textarea id="t" class="code" style="min-height:110px">Xin chào Việt Nam</textarea><div class="btns"><button class="pri" id="e">Mã hóa</button><button id="d">Giải mã</button><button id="c">Sao chép kết quả</button><label class="btn up">Chọn tệp<input type="file" id="fl" hidden></label></div><div class="out" id="o"></div></div><div class="how"><div class="steps"><h2>Cách dùng</h2><ol><li>Dán văn bản hoặc chọn tệp.</li><li>Bấm Mã hóa hoặc Giải mã.</li></ol></div><div><h2>Công cụ liên quan</h2><div class="side"><a class="card k-dev" href="/tao-ma-bam/"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/></svg></span><span class="cb"><b>Tạo mã băm MD5, SHA</b><span>Tạo mã băm MD5, SHA-1, SHA-256 và SHA-512 từ văn bản.</span></span></a><a class="card k-dev" href="/tao-mat-khau/"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/></svg></span><span class="cb"><b>Tạo mật khẩu</b><span>Tạo mật khẩu ngẫu nhiên mạnh bằng bộ sinh số ngẫu nhiên an toàn của trình duyệt.</span></span></a><a class="card k-dev" href="/dinh-dang-json/"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/></svg></span><span class="cb"><b>Định dạng JSON</b><span>Làm đẹp, thu gọn và kiểm tra lỗi cú pháp JSON.</span></span></a><a class="card k-dev" href="/dau-thoi-gian/"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/></svg></span><span class="cb"><b>Dấu thời gian Unix</b><span>Xem dấu thời gian hiện tại và chuyển đổi qua lại giữa Unix timestamp và ngày giờ.</span></span></a></div></div></div></div></main>
+<main><section class="hero tool k-dev"><div class="wrap"><div class="crumb"><a href="/">Trang chủ</a><span>/</span><a href="/lap-trinh/">Lập trình & bảo mật</a></div><div class="th"><span class="ic big"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/></svg></span><div><h1>Mã hóa Base64</h1><p class="sub">Chuyển văn bản (hỗ trợ tiếng Việt) hoặc tệp sang Base64 và giải mã ngược lại.</p></div></div></div></section><div class="wrap"><div class="panel k-dev" id="tool"><label for="t">Đầu vào</label><textarea id="t" class="code" style="min-height:110px">Xin chào Việt Nam</textarea><div class="btns"><button class="pri" id="e">Mã hóa</button><button id="d">Giải mã</button><button id="c">Sao chép kết quả</button><label class="btn up">Chọn tệp<input type="file" id="fl" hidden></label></div><div class="out" id="o"></div></div><div class="how"><div class="steps"><h2>Cách dùng</h2><ol><li>Dán văn bản hoặc chọn tệp.</li><li>Bấm Mã hóa hoặc Giải mã.</li></ol></div><div><h2>Công cụ liên quan</h2><div class="side"><a class="card k-dev" href="/tao-ma-bam/"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/></svg></span><span class="cb"><b>Tạo mã băm MD5, SHA</b><span>Tạo mã băm MD5, SHA-1, SHA-256 và SHA-512 từ văn bản.</span></span></a><a class="card k-dev" href="/tao-mat-khau/"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/></svg></span><span class="cb"><b>Tạo mật khẩu</b><span>Tạo mật khẩu ngẫu nhiên mạnh bằng bộ sinh số ngẫu nhiên an toàn của trình duyệt.</span></span></a><a class="card k-dev" href="/dinh-dang-json/"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/></svg></span><span class="cb"><b>Định dạng JSON</b><span>Làm đẹp, thu gọn và kiểm tra lỗi cú pháp JSON.</span></span></a><a class="card k-dev" href="/dau-thoi-gian/"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/></svg></span><span class="cb"><b>Dấu thời gian Unix</b><span>Xem dấu thời gian hiện tại và chuyển đổi qua lại giữa Unix timestamp và ngày giờ.</span></span></a></div></div></div></div><section class="seo"><div class="wrap"><div class="seo-grid"><nav class="toc" aria-label="Nội dung bài viết"><b>Nội dung bài viết</b><a href="#base64-la-gi">Base64 là gì?</a><a href="#cach-su-dung">Cách sử dụng</a><a href="#ho-tro-tieng-viet-dung-chuan">Hỗ trợ tiếng Việt đúng chuẩn</a><a href="#base64-duoc-dung-o-dau">Base64 được dùng ở đâu?</a><a href="#base64-khong-phai-la-bao-mat">Base64 không phải là bảo mật</a><a href="#meo-va-luu-y">Mẹo và lưu ý</a><a href="#cau-hoi-thuong-gap">Câu hỏi thường gặp</a></nav><article><h2 id="base64-la-gi">Base64 là gì?</h2>
+<p><strong>Base64</strong> là cách biểu diễn dữ liệu nhị phân (như ảnh, tệp, hay chữ đã mã hóa thành byte) bằng 64 ký tự an toàn: chữ hoa A–Z, chữ thường a–z, chữ số 0–9 và hai ký hiệu <code>+</code>, <code>/</code>, cùng dấu <code>=</code> để đệm ở cuối. Nhờ chỉ dùng những ký tự &quot;lành&quot;, dữ liệu Base64 có thể đi qua email, đường dẫn, tệp JSON, mã HTML hay CSS mà không bị hỏng.</p>
+<p>Đổi lại, dữ liệu sau khi mã hóa Base64 dài hơn bản gốc khoảng <strong>33%</strong>: cứ 3 byte dữ liệu thành 4 ký tự.</p>
+<p>Công cụ <strong>Base64</strong> của Tiệm Công Cụ giúp bạn mã hóa văn bản sang Base64, giải mã Base64 về văn bản, và chuyển cả tệp, hình ảnh thành chuỗi Base64, tất cả ngay trên trình duyệt.</p>
+<h2 id="cach-su-dung">Cách sử dụng</h2>
+<p><strong>Mã hóa văn bản:</strong></p>
+<ol>
+<li>Gõ hoặc dán văn bản vào ô <strong>Đầu vào</strong>.</li>
+<li>Bấm <strong>Mã hóa</strong>. Chuỗi Base64 hiện ở khung kết quả.</li>
+<li>Bấm <strong>Sao chép kết quả</strong>.</li>
+</ol>
+<p><strong>Giải mã:</strong></p>
+<ol>
+<li>Dán chuỗi Base64 vào ô <strong>Đầu vào</strong>.</li>
+<li>Bấm <strong>Giải mã</strong> để xem văn bản gốc.</li>
+</ol>
+<p><strong>Chuyển tệp sang Base64:</strong></p>
+<ol>
+<li>Bấm <strong>Chọn tệp</strong> và chọn ảnh, tài liệu hoặc tệp bất kỳ.</li>
+<li>Kết quả là một <strong>data URL</strong> dạng <code>data:image/png;base64,…</code>, có thể dán thẳng vào thuộc tính <code>src</code> của thẻ ảnh hoặc vào CSS.</li>
+</ol>
+<p>Tệp được trình duyệt đọc trực tiếp trên máy bạn, không tải lên máy chủ nào.</p>
+<h2 id="ho-tro-tieng-viet-dung-chuan">Hỗ trợ tiếng Việt đúng chuẩn</h2>
+<p>Hàm Base64 có sẵn trong trình duyệt chỉ xử lý được ký tự Latinh cơ bản, gặp chữ &quot;ệ&quot; hay &quot;ữ&quot; là báo lỗi. Nhiều công cụ trực tuyến vì thế cho ra kết quả sai với tiếng Việt. Công cụ của chúng tôi chuyển văn bản sang <strong>byte UTF-8</strong> trước khi mã hóa và giải mã ngược lại theo UTF-8, nên &quot;Xin chào Việt Nam&quot; được mã hóa thành chuỗi khớp với kết quả của PHP, Python, Java hay Node.js.</p>
+<h2 id="base64-duoc-dung-o-dau">Base64 được dùng ở đâu?</h2>
+<ul>
+<li><strong>Nhúng ảnh nhỏ vào HTML, CSS, email</strong>: biểu tượng, logo nhỏ được nhúng dạng data URL để giảm số lần tải tệp. Phù hợp với ảnh vài kilobyte; ảnh lớn nên để tệp riêng.</li>
+<li><strong>Gửi tệp qua API</strong>: nhiều dịch vụ web nhận tệp đính kèm dưới dạng chuỗi Base64 nằm trong dữ liệu JSON.</li>
+<li><strong>Xác thực HTTP Basic</strong>: tên đăng nhập và mật khẩu được ghép lại và mã hóa Base64 trong tiêu đề yêu cầu.</li>
+<li><strong>Mã thông báo JWT</strong>: phần đầu và phần nội dung của JWT là JSON được mã hóa Base64 dạng an toàn cho URL. Giải mã giúp xem nội dung mã thông báo khi gỡ lỗi. (Lưu ý dạng này thay <code>+</code> và <code>/</code> bằng <code>-</code> và <code>_</code>, có thể cần đổi lại trước khi giải mã.)</li>
+<li><strong>Email</strong>: tệp đính kèm trong email được mã hóa Base64 bên trong thư.</li>
+<li><strong>Lưu dữ liệu nhị phân</strong> trong tệp cấu hình, cơ sở dữ liệu dạng văn bản.</li>
+</ul>
+<h2 id="base64-khong-phai-la-bao-mat">Base64 không phải là bảo mật</h2>
+<p>Đây là điểm rất nhiều người hiểu lầm. Base64 <strong>chỉ là cách viết lại dữ liệu</strong>, không có khóa bí mật nào cả. Bất kỳ ai có chuỗi Base64 đều có thể giải mã trong một giây. Đừng bao giờ dùng Base64 để &quot;giấu&quot; mật khẩu, khóa API hay thông tin cá nhân.</p>
+<p>Nếu bạn cần kiểm tra tính toàn vẹn dữ liệu, hãy dùng mã băm ở công cụ <a href="/tao-ma-bam/">tạo mã băm</a>. Nếu cần mật khẩu mạnh, dùng <a href="/tao-mat-khau/">tạo mật khẩu</a>. Nếu chỉ cần đưa ký tự đặc biệt vào đường dẫn, <a href="/ma-hoa-url/">mã hóa URL</a> là lựa chọn gọn hơn Base64.</p>
+<h2 id="meo-va-luu-y">Mẹo và lưu ý</h2>
+<ul>
+<li><strong>Khoảng trắng và xuống dòng</strong>: một số hệ thống ngắt chuỗi Base64 thành nhiều dòng 76 ký tự. Công cụ bỏ khoảng trắng ở đầu và cuối, nhưng nếu chuỗi có xuống dòng ở giữa mà giải mã lỗi, hãy xóa các dấu xuống dòng đó.</li>
+<li><strong>Dấu <code>=</code> ở cuối</strong> là phần đệm, đừng xóa đi.</li>
+<li><strong>Data URL khi giải mã</strong>: nếu bạn dán cả chuỗi <code>data:…;base64,</code> vào để giải mã, hãy xóa phần đầu trước dấu phẩy, chỉ giữ lại phần Base64.</li>
+<li><strong>Tệp lớn</strong>: chuỗi Base64 của tệp vài chục megabyte rất dài, có thể làm trình duyệt chậm khi hiển thị. Base64 phù hợp nhất với tệp nhỏ.</li>
+</ul>
+<h2 id="cau-hoi-thuong-gap">Câu hỏi thường gặp</h2>
+<h3>Vì sao giải mã báo &quot;Chuỗi Base64 không hợp lệ&quot;?</h3>
+<p>Chuỗi có thể chứa ký tự ngoài bảng Base64, bị cắt mất phần cuối, có xuống dòng ở giữa, hoặc là dạng an toàn cho URL dùng <code>-</code> và <code>_</code>. Hãy kiểm tra và sửa các điểm này rồi thử lại.</p>
+<h3>Giải mã ra ký tự lạ là sao?</h3>
+<p>Dữ liệu gốc có thể không phải văn bản mà là ảnh hay tệp nhị phân, hoặc văn bản gốc dùng bảng mã khác UTF-8. Công cụ hiển thị kết quả dưới dạng văn bản UTF-8.</p>
+<h3>Tệp tôi chọn có bị tải lên không?</h3>
+<p>Không. Trình duyệt đọc tệp ngay trên máy bạn và tạo chuỗi Base64 tại chỗ.</p>
+<h3>Tôi có thể chuyển chuỗi Base64 ngược thành tệp ảnh không?</h3>
+<p>Bạn có thể dán data URL đầy đủ vào thanh địa chỉ trình duyệt để xem ảnh rồi lưu lại. Chức năng tải tệp trực tiếp từ Base64 sẽ được bổ sung sau.</p></article></div></div></section></main>
 <footer><div class="wrap">
 <div class="fbrand"><a class="logo" href="/"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#14161f"/><rect x="8" y="8" width="11" height="11" rx="3.5" fill="#c6f432"/><rect x="21" y="8" width="11" height="11" rx="5.5" fill="#ff5a5f"/><rect x="8" y="21" width="11" height="11" rx="5.5" fill="#3d5afe"/><rect x="21" y="21" width="11" height="11" rx="3.5" fill="#ffd23f"/></svg><span>Tiệm Công Cụ</span></a><p>Công cụ web miễn phí, chạy ngay trong trình duyệt của bạn. Tệp và dữ liệu bạn nhập không rời khỏi máy.</p></div>
 <div><b>Nhóm công cụ</b><a href="/pdf/">Công cụ PDF</a><a href="/web-seo/">Web & SEO</a><a href="/van-ban/">Văn bản</a><a href="/lap-trinh/">Lập trình & bảo mật</a><a href="/tinh-toan/">Tính toán & tiện ích</a></div>
 <div><b>Dùng nhiều</b><a href="/pdf-sang-word/">PDF sang Word</a><a href="/pdf-sang-excel/">PDF sang Excel</a><a href="/word-sang-pdf/">Word sang PDF</a><a href="/excel-sang-pdf/">Excel sang PDF</a><a href="/dem-tu/">Đếm từ</a></div>
 <div><b>Về trang</b><a href="/gioi-thieu/">Giới thiệu</a><a href="/gioi-thieu/#privacy">Quyền riêng tư</a><a href="/gioi-thieu/#feedback">Góp ý</a></div>
 </div><div class="wrap fine">© Tiệm Công Cụ | Làm tại Việt Nam</div></footer><div class="toast" id="toast" role="status"></div>
-<script src="/assets/app.js?v=cf95ed76"></script>
+<script src="/assets/app.js?v=ca82497a"></script>
 </body>
 </html>

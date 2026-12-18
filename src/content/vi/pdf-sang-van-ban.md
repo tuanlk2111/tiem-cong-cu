@@ -37,6 +37,16 @@ Toàn bộ quá trình chạy trên trình duyệt của bạn, tệp PDF không
 - Nếu tài liệu chủ yếu là **bảng số liệu**, [PDF sang Excel](/pdf-sang-excel/) sẽ đặt dữ liệu vào đúng hàng, đúng cột.
 - Nếu PDF là **ảnh scan**, công cụ sẽ báo không tìm thấy chữ. Bạn cần nhận dạng chữ (OCR) trước.
 
+## Mẹo xử lý văn bản sau khi trích xuất
+
+Chữ lấy từ PDF đôi khi cần dọn thêm một chút trước khi dùng. Vài việc nhỏ giúp kết quả gọn gàng hơn:
+
+- **Nối các dòng bị ngắt giữa câu.** PDF lưu chữ theo từng dòng hiển thị; công cụ đã cố ghép thành đoạn, nhưng với bố cục nhiều cột hoặc chữ nhỏ, bạn có thể cần nối lại vài chỗ.
+- **Xóa số trang, tiêu đề đầu trang và chân trang** lặp lại ở mỗi trang nếu bạn cần văn bản liền mạch.
+- **Kiểm tra độ dài** bằng công cụ [đếm từ](/dem-tu/) khi cần báo giá dịch thuật hay biết thời gian đọc.
+- **Chuẩn hóa chữ hoa, chữ thường** bằng công cụ [đổi kiểu chữ](/doi-kieu-chu/) nếu tài liệu gốc viết hoa toàn bộ tiêu đề.
+- **Nghe lại nội dung** bằng công cụ [đọc văn bản thành tiếng](/doc-van-ban/) khi muốn rà soát mà không phải nhìn màn hình.
+
 ## Giới hạn
 
 - Tài liệu **trình bày nhiều cột** như báo, tạp chí có thể bị đọc ngang qua các cột ở một số dòng. Hãy kiểm tra lại đoạn văn sau khi trích xuất.

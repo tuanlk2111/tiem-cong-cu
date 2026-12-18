@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Dấu thời gian Unix trực tuyến miễn phí | Tiệm Công Cụ</title>
-<meta name="description" content="Xem dấu thời gian hiện tại và chuyển đổi qua lại giữa Unix timestamp và ngày giờ.">
+<meta name="description" content="Chuyển đổi dấu thời gian Unix (epoch) sang ngày giờ và ngược lại, xem timestamp hiện tại theo giây, hiển thị giờ Việt Nam, UTC, ISO 8601. Tự nhận giây hoặc mili giây.">
 <meta name="robots" content="noindex, nofollow">
 <link rel="canonical" href="https://tiemtool.com/dau-thoi-gian/">
 <link rel="alternate" hreflang="vi" href="https://tiemtool.com/dau-thoi-gian/">
@@ -15,13 +15,14 @@
 <meta property="og:locale" content="vi_VN">
 <meta property="og:url" content="https://tiemtool.com/dau-thoi-gian/">
 <meta property="og:title" content="Dấu thời gian Unix trực tuyến miễn phí | Tiệm Công Cụ">
-<meta property="og:description" content="Xem dấu thời gian hiện tại và chuyển đổi qua lại giữa Unix timestamp và ngày giờ.">
+<meta property="og:description" content="Chuyển đổi dấu thời gian Unix (epoch) sang ngày giờ và ngược lại, xem timestamp hiện tại theo giây, hiển thị giờ Việt Nam, UTC, ISO 8601. Tự nhận giây hoặc mili giây.">
 <meta name="twitter:card" content="summary">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/app.css?v=cf95ed76">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Dấu thời gian Unix","url":"https://tiemtool.com/dau-thoi-gian/","description":"Xem dấu thời gian hiện tại và chuyển đổi qua lại giữa Unix timestamp và ngày giờ.","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","inLanguage":"vi","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"VND"}}</script>
+<link rel="stylesheet" href="/assets/app.css?v=ca82497a">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Timestamp có tính giây nhuận không?","acceptedAnswer":{"@type":"Answer","text":"Không. Thời gian Unix bỏ qua giây nhuận, mỗi ngày luôn được tính đúng 86.400 giây."}},{"@type":"Question","name":"Timestamp âm có ý nghĩa gì?","acceptedAnswer":{"@type":"Answer","text":"Timestamp âm biểu diễn thời điểm trước năm 1970. Ví dụ -86400 là ngày 31 tháng 12 năm 1969 theo giờ UTC."}},{"@type":"Question","name":"Vì sao kết quả giờ địa phương khác với giờ đồng nghiệp ở nước ngoài?","acceptedAnswer":{"@type":"Answer","text":"Vì công cụ hiển thị theo múi giờ của từng máy. Hãy so sánh dòng UTC hoặc ISO 8601, hai dòng này giống nhau ở mọi nơi."}},{"@type":"Question","name":"Đồng hồ trên công cụ có chính xác không?","acceptedAnswer":{"@type":"Answer","text":"Công cụ dùng đồng hồ của máy bạn. Nếu đồng hồ máy chạy sai, timestamp hiện tại cũng sai theo. Hầu hết thiết bị tự đồng bộ giờ qua Internet nên sai số rất nhỏ."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Dấu thời gian Unix","url":"https://tiemtool.com/dau-thoi-gian/","description":"Chuyển đổi dấu thời gian Unix (epoch) sang ngày giờ và ngược lại, xem timestamp hiện tại theo giây, hiển thị giờ Việt Nam, UTC, ISO 8601. Tự nhận giây hoặc mili giây.","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","inLanguage":"vi","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"VND"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Tiệm Công Cụ","item":"https://tiemtool.com/"},{"@type":"ListItem","position":2,"name":"Lập trình & bảo mật","item":"https://tiemtool.com/lap-trinh/"},{"@type":"ListItem","position":3,"name":"Dấu thời gian Unix","item":"https://tiemtool.com/dau-thoi-gian/"}]}</script>
 </head>
 <body data-page="dau-thoi-gian">
@@ -31,13 +32,61 @@
 <nav class="cats"><a href="/pdf/" class="k-pdf "><i></i>Công cụ PDF</a><a href="/web-seo/" class="k-web "><i></i>Web & SEO</a><a href="/van-ban/" class="k-txt "><i></i>Văn bản</a><a href="/lap-trinh/" class="k-dev on"><i></i>Lập trình & bảo mật</a><a href="/tinh-toan/" class="k-calc "><i></i>Tính toán & tiện ích</a></nav>
 <details class="lang"><summary aria-label="Đổi ngôn ngữ" title="Ngôn ngữ"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.8 2.6 15.2 0 18M12 3c-2.6 2.8-2.6 15.2 0 18"/></svg><span>VI</span></summary><div class="menu"><a href="/dau-thoi-gian/" hreflang="vi" lang="vi" class="on" aria-current="true"><b>VI</b>Tiếng Việt</a><a href="/en/unix-timestamp/" hreflang="en" lang="en" class=""><b>EN</b>English</a></div></details>
 </div></header>
-<main><section class="hero tool k-dev"><div class="wrap"><div class="crumb"><a href="/">Trang chủ</a><span>/</span><a href="/lap-trinh/">Lập trình & bảo mật</a></div><div class="th"><span class="ic big"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/></svg></span><div><h1>Dấu thời gian Unix</h1><p class="sub">Xem dấu thời gian hiện tại và chuyển đổi qua lại giữa Unix timestamp và ngày giờ.</p></div></div></div></section><div class="wrap"><div class="panel k-dev" id="tool"><div class="stats"><div><b id="now" class="mono"></b><span>Giây, tính từ 1/1/1970</span></div><div><b id="nowd" style="font-size:20px"></b><span>Giờ địa phương</span></div></div><div class="btns"><button id="cn">Sao chép timestamp</button></div><div class="row" style="margin-top:20px"><div><label for="ts">Timestamp sang ngày giờ</label><input id="ts" type="text" class="mono"></div><div><label for="dt">Ngày giờ sang timestamp</label><input id="dt" type="datetime-local"></div></div><div class="kv" id="o"></div></div><div class="how"><div class="steps"><h2>Cách dùng</h2><ol><li>Xem timestamp hiện tại cập nhật từng giây.</li><li>Dán timestamp (giây hoặc mili giây) để đổi ra ngày giờ.</li><li>Hoặc chọn ngày giờ để lấy timestamp.</li></ol></div><div><h2>Công cụ liên quan</h2><div class="side"><a class="card k-dev" href="/tao-ma-bam/"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/></svg></span><span class="cb"><b>Tạo mã băm MD5, SHA</b><span>Tạo mã băm MD5, SHA-1, SHA-256 và SHA-512 từ văn bản.</span></span></a><a class="card k-dev" href="/tao-mat-khau/"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/></svg></span><span class="cb"><b>Tạo mật khẩu</b><span>Tạo mật khẩu ngẫu nhiên mạnh bằng bộ sinh số ngẫu nhiên an toàn của trình duyệt.</span></span></a><a class="card k-dev" href="/base64/"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/></svg></span><span class="cb"><b>Mã hóa Base64</b><span>Chuyển văn bản (hỗ trợ tiếng Việt) hoặc tệp sang Base64 và giải mã ngược lại.</span></span></a><a class="card k-dev" href="/dinh-dang-json/"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/></svg></span><span class="cb"><b>Định dạng JSON</b><span>Làm đẹp, thu gọn và kiểm tra lỗi cú pháp JSON.</span></span></a></div></div></div></div></main>
+<main><section class="hero tool k-dev"><div class="wrap"><div class="crumb"><a href="/">Trang chủ</a><span>/</span><a href="/lap-trinh/">Lập trình & bảo mật</a></div><div class="th"><span class="ic big"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/></svg></span><div><h1>Dấu thời gian Unix</h1><p class="sub">Xem dấu thời gian hiện tại và chuyển đổi qua lại giữa Unix timestamp và ngày giờ.</p></div></div></div></section><div class="wrap"><div class="panel k-dev" id="tool"><div class="stats"><div><b id="now" class="mono"></b><span>Giây, tính từ 1/1/1970</span></div><div><b id="nowd" style="font-size:20px"></b><span>Giờ địa phương</span></div></div><div class="btns"><button id="cn">Sao chép timestamp</button></div><div class="row" style="margin-top:20px"><div><label for="ts">Timestamp sang ngày giờ</label><input id="ts" type="text" class="mono"></div><div><label for="dt">Ngày giờ sang timestamp</label><input id="dt" type="datetime-local"></div></div><div class="kv" id="o"></div></div><div class="how"><div class="steps"><h2>Cách dùng</h2><ol><li>Xem timestamp hiện tại cập nhật từng giây.</li><li>Dán timestamp (giây hoặc mili giây) để đổi ra ngày giờ.</li><li>Hoặc chọn ngày giờ để lấy timestamp.</li></ol></div><div><h2>Công cụ liên quan</h2><div class="side"><a class="card k-dev" href="/tao-ma-bam/"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/></svg></span><span class="cb"><b>Tạo mã băm MD5, SHA</b><span>Tạo mã băm MD5, SHA-1, SHA-256 và SHA-512 từ văn bản.</span></span></a><a class="card k-dev" href="/tao-mat-khau/"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/></svg></span><span class="cb"><b>Tạo mật khẩu</b><span>Tạo mật khẩu ngẫu nhiên mạnh bằng bộ sinh số ngẫu nhiên an toàn của trình duyệt.</span></span></a><a class="card k-dev" href="/base64/"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/></svg></span><span class="cb"><b>Mã hóa Base64</b><span>Chuyển văn bản (hỗ trợ tiếng Việt) hoặc tệp sang Base64 và giải mã ngược lại.</span></span></a><a class="card k-dev" href="/dinh-dang-json/"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/></svg></span><span class="cb"><b>Định dạng JSON</b><span>Làm đẹp, thu gọn và kiểm tra lỗi cú pháp JSON.</span></span></a></div></div></div></div><section class="seo"><div class="wrap"><div class="seo-grid"><nav class="toc" aria-label="Nội dung bài viết"><b>Nội dung bài viết</b><a href="#dau-thoi-gian-unix-la-gi">Dấu thời gian Unix là gì?</a><a href="#cach-su-dung">Cách sử dụng</a><a href="#giay-hay-mili-giay">Giây hay mili giây?</a><a href="#mui-gio-va-dau-thoi-gian">Múi giờ và dấu thời gian</a><a href="#dinh-dang-iso-8601">Định dạng ISO 8601</a><a href="#ung-dung-thuc-te">Ứng dụng thực tế</a><a href="#su-co-nam-2038">Sự cố năm 2038</a><a href="#cau-hoi-thuong-gap">Câu hỏi thường gặp</a></nav><article><h2 id="dau-thoi-gian-unix-la-gi">Dấu thời gian Unix là gì?</h2>
+<p><strong>Dấu thời gian Unix</strong> (Unix timestamp, còn gọi là epoch time) là số giây đã trôi qua kể từ <strong>0 giờ 0 phút 0 giây ngày 1 tháng 1 năm 1970 theo giờ UTC</strong>. Ví dụ, con số <code>1767225600</code> tương ứng với 0 giờ ngày 1 tháng 1 năm 2026 theo giờ UTC, tức 7 giờ sáng cùng ngày theo giờ Việt Nam.</p>
+<p>Cách biểu diễn thời gian bằng một con số duy nhất rất tiện cho máy tính: dễ lưu trữ, dễ so sánh trước sau, dễ tính khoảng cách giữa hai thời điểm, và không phụ thuộc múi giờ hay định dạng ngày tháng của từng quốc gia. Vì vậy timestamp có mặt ở khắp nơi: cơ sở dữ liệu, nhật ký máy chủ, API, mã thông báo đăng nhập, tệp tin.</p>
+<p>Công cụ <strong>dấu thời gian Unix</strong> của Tiệm Công Cụ giúp bạn xem timestamp hiện tại và chuyển đổi qua lại giữa timestamp và ngày giờ dễ đọc.</p>
+<h2 id="cach-su-dung">Cách sử dụng</h2>
+<p><strong>Xem timestamp hiện tại:</strong> ô trên cùng hiển thị số giây hiện tại, tự cập nhật mỗi giây, kèm giờ địa phương. Bấm <strong>Sao chép timestamp</strong> để lấy con số.</p>
+<p><strong>Chuyển timestamp sang ngày giờ:</strong></p>
+<ol>
+<li>Dán con số vào ô <strong>Timestamp sang ngày giờ</strong>.</li>
+<li>Kết quả hiện ngay bên dưới với năm dạng: giờ địa phương, giờ UTC, chuẩn ISO 8601, số giây và số mili giây.</li>
+</ol>
+<p>Công cụ tự nhận biết đơn vị: con số nhỏ hơn 100 tỉ được hiểu là <strong>giây</strong>, lớn hơn được hiểu là <strong>mili giây</strong>. Nhờ vậy bạn dán timestamp 10 chữ số từ PHP, Python hay timestamp 13 chữ số từ JavaScript, Java đều ra kết quả đúng.</p>
+<p><strong>Chuyển ngày giờ sang timestamp:</strong></p>
+<ol>
+<li>Chọn ngày và giờ ở ô <strong>Ngày giờ sang timestamp</strong>.</li>
+<li>Kết quả hiện đủ các dạng, trong đó dòng <strong>Giây</strong> là timestamp Unix bạn cần.</li>
+</ol>
+<p>Ngày giờ bạn chọn được hiểu theo <strong>múi giờ của máy bạn</strong>. Nếu máy đặt giờ Việt Nam, đó là giờ UTC+7.</p>
+<h2 id="giay-hay-mili-giay">Giây hay mili giây?</h2>
+<p>Đây là nguồn gây nhầm lẫn phổ biến nhất khi làm việc với timestamp:</p>
+<ul>
+<li><strong>Giây (10 chữ số)</strong>: dùng trong Unix, Linux, PHP (<code>time()</code>), Python (<code>time.time()</code> lấy phần nguyên), MySQL (<code>UNIX_TIMESTAMP()</code>), nhiều API web.</li>
+<li><strong>Mili giây (13 chữ số)</strong>: dùng trong JavaScript (<code>Date.now()</code>), Java (<code>System.currentTimeMillis()</code>), nhiều hệ thống ghi nhật ký.</li>
+</ul>
+<p>Nếu bạn đưa timestamp mili giây vào hàm chờ giây, ngày tháng sẽ rơi vào hàng chục nghìn năm sau; ngược lại thì ra một ngày tháng 1 năm 1970. Thấy kết quả kỳ lạ như vậy, hãy kiểm tra lại đơn vị.</p>
+<h2 id="mui-gio-va-dau-thoi-gian">Múi giờ và dấu thời gian</h2>
+<p>Một timestamp luôn chỉ <strong>một thời điểm duy nhất trên toàn thế giới</strong>. Cùng con số đó, ở Hà Nội hiển thị 14 giờ thì ở Luân Đôn mùa đông là 7 giờ sáng. Múi giờ chỉ ảnh hưởng đến cách hiển thị, không làm thay đổi con số. Đây là lý do các hệ thống nên lưu thời gian dạng timestamp hoặc UTC, và chỉ đổi sang giờ địa phương khi hiển thị cho người dùng.</p>
+<p>Việt Nam dùng múi giờ <strong>UTC+7</strong> quanh năm, không có giờ mùa hè, nên việc quy đổi khá đơn giản: lấy giờ UTC cộng thêm 7 tiếng.</p>
+<h2 id="dinh-dang-iso-8601">Định dạng ISO 8601</h2>
+<p>Bên cạnh timestamp, ISO 8601 là chuẩn quốc tế để viết ngày giờ dạng chữ, ví dụ <code>2026-01-01T00:00:00.000Z</code>. Chữ <code>T</code> ngăn cách ngày và giờ, chữ <code>Z</code> cho biết giờ UTC. Định dạng này được dùng rộng rãi trong JSON, API, sơ đồ trang web (sitemap) và dữ liệu có cấu trúc. Công cụ hiển thị sẵn dạng ISO để bạn sao chép.</p>
+<h2 id="ung-dung-thuc-te">Ứng dụng thực tế</h2>
+<ul>
+<li><strong>Gỡ lỗi</strong>: đọc cột thời gian trong cơ sở dữ liệu, nhật ký lỗi, dữ liệu JSON từ API. Nếu dữ liệu JSON khó đọc, hãy làm đẹp trước bằng công cụ <a href="/dinh-dang-json/">định dạng JSON</a>.</li>
+<li><strong>Kiểm tra hạn dùng</strong>: mã thông báo đăng nhập (JWT) có trường <code>exp</code> là timestamp hết hạn. Đổi sang ngày giờ để biết còn hiệu lực không.</li>
+<li><strong>Lên lịch</strong>: tạo timestamp cho một thời điểm trong tương lai để đặt lịch gửi thông báo, mở bán, hẹn giờ.</li>
+<li><strong>Tính khoảng thời gian</strong>: trừ hai timestamp cho nhau rồi chia cho 86.400 để ra số ngày.</li>
+<li><strong>Đặt tên tệp duy nhất</strong>: thêm timestamp vào tên tệp sao lưu để không bị trùng.</li>
+</ul>
+<h2 id="su-co-nam-2038">Sự cố năm 2038</h2>
+<p>Nhiều hệ thống cũ lưu timestamp dưới dạng số nguyên có dấu 32 bit, giá trị tối đa là 2.147.483.647, tương ứng với ngày 19 tháng 1 năm 2038. Sau thời điểm đó, con số sẽ tràn và quay về năm 1901. Hầu hết hệ thống hiện đại đã chuyển sang số 64 bit, nhưng đây vẫn là điểm cần lưu ý với thiết bị nhúng và phần mềm cũ.</p>
+<h2 id="cau-hoi-thuong-gap">Câu hỏi thường gặp</h2>
+<h3>Timestamp có tính giây nhuận không?</h3>
+<p>Không. Thời gian Unix bỏ qua giây nhuận, mỗi ngày luôn được tính đúng 86.400 giây.</p>
+<h3>Timestamp âm có ý nghĩa gì?</h3>
+<p>Timestamp âm biểu diễn thời điểm trước năm 1970. Ví dụ <code>-86400</code> là ngày 31 tháng 12 năm 1969 theo giờ UTC.</p>
+<h3>Vì sao kết quả giờ địa phương khác với giờ đồng nghiệp ở nước ngoài?</h3>
+<p>Vì công cụ hiển thị theo múi giờ của từng máy. Hãy so sánh dòng UTC hoặc ISO 8601, hai dòng này giống nhau ở mọi nơi.</p>
+<h3>Đồng hồ trên công cụ có chính xác không?</h3>
+<p>Công cụ dùng đồng hồ của máy bạn. Nếu đồng hồ máy chạy sai, timestamp hiện tại cũng sai theo. Hầu hết thiết bị tự đồng bộ giờ qua Internet nên sai số rất nhỏ.</p></article></div></div></section></main>
 <footer><div class="wrap">
 <div class="fbrand"><a class="logo" href="/"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#14161f"/><rect x="8" y="8" width="11" height="11" rx="3.5" fill="#c6f432"/><rect x="21" y="8" width="11" height="11" rx="5.5" fill="#ff5a5f"/><rect x="8" y="21" width="11" height="11" rx="5.5" fill="#3d5afe"/><rect x="21" y="21" width="11" height="11" rx="3.5" fill="#ffd23f"/></svg><span>Tiệm Công Cụ</span></a><p>Công cụ web miễn phí, chạy ngay trong trình duyệt của bạn. Tệp và dữ liệu bạn nhập không rời khỏi máy.</p></div>
 <div><b>Nhóm công cụ</b><a href="/pdf/">Công cụ PDF</a><a href="/web-seo/">Web & SEO</a><a href="/van-ban/">Văn bản</a><a href="/lap-trinh/">Lập trình & bảo mật</a><a href="/tinh-toan/">Tính toán & tiện ích</a></div>
 <div><b>Dùng nhiều</b><a href="/pdf-sang-word/">PDF sang Word</a><a href="/pdf-sang-excel/">PDF sang Excel</a><a href="/word-sang-pdf/">Word sang PDF</a><a href="/excel-sang-pdf/">Excel sang PDF</a><a href="/dem-tu/">Đếm từ</a></div>
 <div><b>Về trang</b><a href="/gioi-thieu/">Giới thiệu</a><a href="/gioi-thieu/#privacy">Quyền riêng tư</a><a href="/gioi-thieu/#feedback">Góp ý</a></div>
 </div><div class="wrap fine">© Tiệm Công Cụ | Làm tại Việt Nam</div></footer><div class="toast" id="toast" role="status"></div>
-<script src="/assets/app.js?v=cf95ed76"></script>
+<script src="/assets/app.js?v=ca82497a"></script>
 </body>
 </html>

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Lập trình &amp; bảo mật | Tiệm Công Cụ</title>
-<meta name="description" content="Mã băm, mật khẩu, Base64, JSON.">
+<meta name="description" content="Công cụ lập trình và bảo mật miễn phí: tạo mã băm MD5, SHA-256, tạo mật khẩu mạnh, mã hóa Base64, định dạng JSON, chuyển đổi Unix timestamp. Chạy trên trình duyệt, dữ liệu không gửi đi.">
 <meta name="robots" content="noindex, nofollow">
 <link rel="canonical" href="https://tiemtool.com/lap-trinh/">
 <link rel="alternate" hreflang="vi" href="https://tiemtool.com/lap-trinh/">
@@ -15,12 +15,13 @@
 <meta property="og:locale" content="vi_VN">
 <meta property="og:url" content="https://tiemtool.com/lap-trinh/">
 <meta property="og:title" content="Lập trình &amp; bảo mật | Tiệm Công Cụ">
-<meta property="og:description" content="Mã băm, mật khẩu, Base64, JSON.">
+<meta property="og:description" content="Công cụ lập trình và bảo mật miễn phí: tạo mã băm MD5, SHA-256, tạo mật khẩu mạnh, mã hóa Base64, định dạng JSON, chuyển đổi Unix timestamp. Chạy trên trình duyệt, dữ liệu không gửi đi.">
 <meta name="twitter:card" content="summary">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/app.css?v=cf95ed76">
+<link rel="stylesheet" href="/assets/app.css?v=ca82497a">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Các công cụ có dùng được khi không có mạng không?","acceptedAnswer":{"@type":"Answer","text":"Sau khi trang đã tải xong, các công cụ tiếp tục hoạt động kể cả khi bạn ngắt mạng, vì không cần máy chủ."}},{"@type":"Question","name":"Mật khẩu tạo ra có đủ ngẫu nhiên không?","acceptedAnswer":{"@type":"Answer","text":"Có. Công cụ dùng crypto.getRandomValues, nguồn ngẫu nhiên an toàn mà các ứng dụng bảo mật dùng để tạo khóa."}},{"@type":"Question","name":"Kết quả mã băm có khớp với lệnh trên máy tôi không?","acceptedAnswer":{"@type":"Answer","text":"Có, miễn là đầu vào giống hệt nhau và dùng UTF-8. Lưu ý lệnh echo thường thêm dấu xuống dòng ở cuối, làm mã băm khác đi."}},{"@type":"Question","name":"Tôi có thể đề xuất thêm công cụ cho lập trình viên không?","acceptedAnswer":{"@type":"Answer","text":"Chúng tôi liên tục bổ sung công cụ mới dựa trên nhu cầu thực tế. Các tiện ích như giải mã JWT, tạo UUID, chuyển đổi màu đang nằm trong danh sách cân nhắc."}}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Tiệm Công Cụ","item":"https://tiemtool.com/"},{"@type":"ListItem","position":2,"name":"Lập trình & bảo mật","item":"https://tiemtool.com/lap-trinh/"}]}</script>
 </head>
 <body data-page="cat-dev">
@@ -32,13 +33,51 @@
 </div></header>
 <main><section class="hero cat k-dev"><div class="wrap"><div class="crumb"><a href="/">Trang chủ</a></div><h1>Lập trình & bảo mật</h1><p class="sub">Mã băm, mật khẩu, Base64, JSON. 5 công cụ.</p></div></section><div id="recent"></div>
  <section class="sec"><div class="wrap"><div class="sh"><h2><i class="dot k-dev"></i>Tất cả công cụ</h2></div><div class="grid"><a class="card k-dev" href="/tao-ma-bam/"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/></svg></span><span class="cb"><b>Tạo mã băm MD5, SHA</b><span>Tạo mã băm MD5, SHA-1, SHA-256 và SHA-512 từ văn bản.</span></span></a><a class="card k-dev" href="/tao-mat-khau/"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/></svg></span><span class="cb"><b>Tạo mật khẩu</b><span>Tạo mật khẩu ngẫu nhiên mạnh bằng bộ sinh số ngẫu nhiên an toàn của trình duyệt.</span></span></a><a class="card k-dev" href="/base64/"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/></svg></span><span class="cb"><b>Mã hóa Base64</b><span>Chuyển văn bản (hỗ trợ tiếng Việt) hoặc tệp sang Base64 và giải mã ngược lại.</span></span></a><a class="card k-dev" href="/dinh-dang-json/"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/></svg></span><span class="cb"><b>Định dạng JSON</b><span>Làm đẹp, thu gọn và kiểm tra lỗi cú pháp JSON.</span></span></a><a class="card k-dev" href="/dau-thoi-gian/"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/></svg></span><span class="cb"><b>Dấu thời gian Unix</b><span>Xem dấu thời gian hiện tại và chuyển đổi qua lại giữa Unix timestamp và ngày giờ.</span></span></a></div></div></section>
- </main>
+ <section class="seo"><div class="wrap"><div class="seo-grid"><nav class="toc" aria-label="Nội dung bài viết"><b>Nội dung bài viết</b><a href="#cong-cu-cho-lap-trinh-vien-va-nguoi-quan-tam-bao-mat">Công cụ cho lập trình viên và người quan tâm bảo mật</a><a href="#cac-cong-cu-trong-nhom">Các công cụ trong nhóm</a><a href="#nhung-tinh-huong-hay-gap">Những tình huống hay gặp</a><a href="#ma-hoa-bam-va-mat-khau-phan-biet-cho-dung">Mã hóa, băm và mật khẩu: phân biệt cho đúng</a><a href="#vi-sao-chay-tren-trinh-duyet-lai-quan-trong-voi-lap-trinh-vien">Vì sao chạy trên trình duyệt lại quan trọng với lập trình viên?</a><a href="#cau-hoi-thuong-gap">Câu hỏi thường gặp</a></nav><article><h2 id="cong-cu-cho-lap-trinh-vien-va-nguoi-quan-tam-bao-mat">Công cụ cho lập trình viên và người quan tâm bảo mật</h2>
+<p>Trong một ngày làm việc, lập trình viên thường xuyên cần những thao tác nhỏ: làm đẹp một chuỗi JSON để đọc, xem một timestamp là ngày giờ nào, giải mã một chuỗi Base64, tính mã băm để so sánh, tạo một mật khẩu ngẫu nhiên cho tài khoản thử nghiệm. Mở trình soạn mã hay gõ lệnh cho mỗi việc này đôi khi lâu hơn cả bản thân việc đó.</p>
+<p>Nhóm <strong>lập trình và bảo mật</strong> của Tiệm Công Cụ gom các tiện ích đó vào một chỗ, mở là dùng. Quan trọng hơn, mọi xử lý diễn ra <strong>ngay trên trình duyệt</strong>: mã thông báo, khóa cấu hình, dữ liệu khách hàng nằm trong JSON không bị gửi lên máy chủ nào. Đây là điều bạn nên đòi hỏi ở bất kỳ công cụ trực tuyến nào khi làm việc với dữ liệu thật.</p>
+<h2 id="cac-cong-cu-trong-nhom">Các công cụ trong nhóm</h2>
+<h3>Tạo mã băm MD5, SHA</h3>
+<p><a href="/tao-ma-bam/">Tạo mã băm</a> tính cùng lúc MD5, SHA-1, SHA-256 và SHA-512 cho văn bản, mã hóa UTF-8 nên kết quả khớp với các ngôn ngữ lập trình phổ biến. Có tùy chọn chữ hoa và nút sao chép cho từng loại.</p>
+<h3>Tạo mật khẩu</h3>
+<p><a href="/tao-mat-khau/">Tạo mật khẩu</a> sinh mật khẩu ngẫu nhiên bằng bộ sinh số ngẫu nhiên an toàn về mật mã của trình duyệt. Chọn độ dài 6 đến 64, nhóm ký tự, bỏ ký tự dễ nhầm, tạo tới 20 mật khẩu một lần và xem độ mạnh ước tính.</p>
+<h3>Mã hóa Base64</h3>
+<p><a href="/base64/">Base64</a> mã hóa và giải mã văn bản theo UTF-8, hỗ trợ đúng tiếng Việt, và chuyển tệp hoặc ảnh thành data URL để nhúng vào HTML, CSS.</p>
+<h3>Định dạng JSON</h3>
+<p><a href="/dinh-dang-json/">Định dạng JSON</a> làm đẹp với thụt lề 2, 4 dấu cách hoặc tab, thu gọn về một dòng và báo lỗi cú pháp kèm vị trí sai.</p>
+<h3>Dấu thời gian Unix</h3>
+<p><a href="/dau-thoi-gian/">Dấu thời gian Unix</a> hiển thị timestamp hiện tại, chuyển timestamp (giây hoặc mili giây) sang giờ địa phương, UTC, ISO 8601 và ngược lại.</p>
+<h2 id="nhung-tinh-huong-hay-gap">Những tình huống hay gặp</h2>
+<p><strong>Gỡ lỗi API.</strong> Phản hồi trả về là một dòng JSON dài: dán vào công cụ định dạng để đọc. Thấy trường <code>created_at</code> là con số: chuyển bằng công cụ timestamp. Trường dữ liệu bị mã hóa Base64: giải mã để xem nội dung.</p>
+<p><strong>Kiểm tra mã thông báo JWT.</strong> Phần giữa của JWT là JSON mã hóa Base64 dạng an toàn cho URL. Giải mã rồi định dạng để xem các trường, và đổi trường <code>exp</code> sang ngày giờ để biết khi nào hết hạn.</p>
+<p><strong>Kiểm tra tính toàn vẹn.</strong> So sánh mã SHA-256 của một chuỗi cấu hình giữa hai môi trường để chắc chắn chúng giống nhau.</p>
+<p><strong>Chuẩn bị dữ liệu thử nghiệm.</strong> Tạo mật khẩu cho tài khoản thử, tạo timestamp cho một thời điểm trong tương lai, thu gọn JSON để dán vào biến môi trường.</p>
+<p><strong>Làm việc với web.</strong> Mã hóa tham số đường dẫn bằng <a href="/ma-hoa-url/">mã hóa URL</a>, tạo đường dẫn tĩnh bằng <a href="/tao-slug/">tạo slug</a>, kiểm tra thẻ trang bằng <a href="/kiem-tra-the-meta/">kiểm tra thẻ meta</a>.</p>
+<h2 id="ma-hoa-bam-va-mat-khau-phan-biet-cho-dung">Mã hóa, băm và mật khẩu: phân biệt cho đúng</h2>
+<p>Ba khái niệm này hay bị dùng lẫn lộn, dẫn tới những lỗi bảo mật đáng tiếc:</p>
+<ul>
+<li><strong>Base64 là mã hóa biểu diễn</strong>, không có khóa, ai cũng giải được. Dùng để vận chuyển dữ liệu, không dùng để giấu thông tin.</li>
+<li><strong>Hàm băm là một chiều</strong>, không thể khôi phục dữ liệu gốc. Dùng để kiểm tra toàn vẹn, tạo định danh. MD5 và SHA-1 đã không còn an toàn cho mục đích bảo mật; hãy dùng SHA-256 trở lên.</li>
+<li><strong>Lưu mật khẩu</strong> trong hệ thống cần thuật toán băm chậm có muối chuyên dụng như bcrypt, scrypt hay Argon2, không dùng MD5 hay SHA trực tiếp.</li>
+<li><strong>Mật khẩu người dùng</strong> nên dài, ngẫu nhiên, khác nhau cho mỗi dịch vụ, lưu trong trình quản lý mật khẩu và đi kèm xác thực hai lớp.</li>
+</ul>
+<h2 id="vi-sao-chay-tren-trinh-duyet-lai-quan-trong-voi-lap-trinh-vien">Vì sao chạy trên trình duyệt lại quan trọng với lập trình viên?</h2>
+<p>Rất nhiều sự cố lộ dữ liệu bắt nguồn từ việc ai đó dán khóa API hay dữ liệu khách hàng vào một công cụ trực tuyến tiện tay. Các công cụ ở đây dùng API có sẵn của trình duyệt như Web Crypto, JSON, TextEncoder và FileReader để xử lý cục bộ. Bạn có thể tự kiểm chứng bằng tab Mạng trong công cụ dành cho nhà phát triển: khi bạn nhập dữ liệu, không có yêu cầu nào được gửi đi.</p>
+<h2 id="cau-hoi-thuong-gap">Câu hỏi thường gặp</h2>
+<h3>Các công cụ có dùng được khi không có mạng không?</h3>
+<p>Sau khi trang đã tải xong, các công cụ tiếp tục hoạt động kể cả khi bạn ngắt mạng, vì không cần máy chủ.</p>
+<h3>Mật khẩu tạo ra có đủ ngẫu nhiên không?</h3>
+<p>Có. Công cụ dùng <code>crypto.getRandomValues</code>, nguồn ngẫu nhiên an toàn mà các ứng dụng bảo mật dùng để tạo khóa.</p>
+<h3>Kết quả mã băm có khớp với lệnh trên máy tôi không?</h3>
+<p>Có, miễn là đầu vào giống hệt nhau và dùng UTF-8. Lưu ý lệnh <code>echo</code> thường thêm dấu xuống dòng ở cuối, làm mã băm khác đi.</p>
+<h3>Tôi có thể đề xuất thêm công cụ cho lập trình viên không?</h3>
+<p>Chúng tôi liên tục bổ sung công cụ mới dựa trên nhu cầu thực tế. Các tiện ích như giải mã JWT, tạo UUID, chuyển đổi màu đang nằm trong danh sách cân nhắc.</p></article></div></div></section></main>
 <footer><div class="wrap">
 <div class="fbrand"><a class="logo" href="/"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#14161f"/><rect x="8" y="8" width="11" height="11" rx="3.5" fill="#c6f432"/><rect x="21" y="8" width="11" height="11" rx="5.5" fill="#ff5a5f"/><rect x="8" y="21" width="11" height="11" rx="5.5" fill="#3d5afe"/><rect x="21" y="21" width="11" height="11" rx="3.5" fill="#ffd23f"/></svg><span>Tiệm Công Cụ</span></a><p>Công cụ web miễn phí, chạy ngay trong trình duyệt của bạn. Tệp và dữ liệu bạn nhập không rời khỏi máy.</p></div>
 <div><b>Nhóm công cụ</b><a href="/pdf/">Công cụ PDF</a><a href="/web-seo/">Web & SEO</a><a href="/van-ban/">Văn bản</a><a href="/lap-trinh/">Lập trình & bảo mật</a><a href="/tinh-toan/">Tính toán & tiện ích</a></div>
 <div><b>Dùng nhiều</b><a href="/pdf-sang-word/">PDF sang Word</a><a href="/pdf-sang-excel/">PDF sang Excel</a><a href="/word-sang-pdf/">Word sang PDF</a><a href="/excel-sang-pdf/">Excel sang PDF</a><a href="/dem-tu/">Đếm từ</a></div>
 <div><b>Về trang</b><a href="/gioi-thieu/">Giới thiệu</a><a href="/gioi-thieu/#privacy">Quyền riêng tư</a><a href="/gioi-thieu/#feedback">Góp ý</a></div>
 </div><div class="wrap fine">© Tiệm Công Cụ | Làm tại Việt Nam</div></footer><div class="toast" id="toast" role="status"></div>
-<script src="/assets/app.js?v=cf95ed76"></script>
+<script src="/assets/app.js?v=ca82497a"></script>
 </body>
 </html>
