@@ -28,9 +28,8 @@ npm run dev      # cần Node 18+, mở http://localhost:3000
 
 ## Chặn / mở cho Google lập chỉ mục
 
-Đang **chặn**: `"noindex": true` trong `site.config.json` (tạo `robots.txt` Disallow và thẻ `noindex`) và header `X-Robots-Tag` trong `vercel.json`.
+Đang **mở** cho Google lập chỉ mục từ 2026-12-18 (`"noindex": false`). Muốn chặn lại: đặt `"noindex": true` (tạo `robots.txt` Disallow và thẻ `noindex`), có thể thêm header `X-Robots-Tag: noindex, nofollow` trong `vercel.json`.
 
-Để mở: đặt `"noindex": false`, xóa khối header `X-Robots-Tag` trong `vercel.json`, rồi đẩy lên.
 
 ## Thêm công cụ mới
 
