@@ -99,7 +99,7 @@ const render = (lang, p, alts) => {
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${e(p.title)}</title>
 <meta name="description" content="${e(p.desc)}">
-${noindex ? '<meta name="robots" content="noindex, nofollow">\n' : ''}<link rel="canonical" href="${site}${p.url}">
+<meta name="robots" content="${noindex ? 'noindex, nofollow' : 'index, follow, max-image-preview:large, max-snippet:-1'}">\n<link rel="canonical" href="${site}${p.url}">
 ${Object.entries(alts).map(([l, a]) => `<link rel="alternate" hreflang="${l}" href="${site}${a.url}">`).join('\n')}
 ${alts.vi ? `<link rel="alternate" hreflang="x-default" href="${site}${alts.vi.url}">` : ''}
 <meta property="og:type" content="website">
