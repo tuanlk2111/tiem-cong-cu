@@ -28,18 +28,66 @@ const appFor = lang => {
 };
 const apps = Object.fromEntries(LANGS.map(l => [l, appFor(l)]));
 
+// ---- SEO articles: src/content/<lang>/<key>.md (key = tool id, home, cat-<id>) ----
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const inline = s => esc(s).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>').replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, '<a href="$2">$1</a>');
+const slugify = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd').replace(/Đ/g, 'D').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+const FAQ_RE = /^(câu hỏi thường gặp|frequently asked questions|faq)/i;
+function article(lang, key) {
+  const f = path.join(root, 'src/content', lang, key + '.md');
+  if (!fs.existsSync(f)) return null;
+  let src = fs.readFileSync(f, 'utf8').replace(/\r/g, '');
+  const meta = {};
+  src = src.replace(/^---\n([\s\S]*?)\n---\n/, (_, m) => { m.split('\n').forEach(l => { const i = l.indexOf(':'); if (i > 0) meta[l.slice(0, i).trim()] = l.slice(i + 1).trim(); }); return ''; });
+  const html = [], toc = [], faq = [];
+  let list = null, inFaq = false, q = null;
+  const close = () => { if (list) { html.push(`</${list}>`); list = null; } };
+  for (const raw of src.split('\n')) {
+    const l = raw.trim();
+    if (!l) { close(); continue; }
+    let m;
+    if ((m = l.match(/^## (.+)/))) { close(); const id = slugify(m[1]); toc.push([id, m[1]]); inFaq = FAQ_RE.test(m[1]); q = null; html.push(`<h2 id="${id}">${inline(m[1])}</h2>`); }
+    else if ((m = l.match(/^### (.+)/))) { close(); if (inFaq) { q = { q: m[1], a: [] }; faq.push(q); } html.push(`<h3>${inline(m[1])}</h3>`); }
+    else if ((m = l.match(/^- (.+)/))) { if (list !== 'ul') { close(); html.push('<ul>'); list = 'ul'; } html.push(`<li>${inline(m[1])}</li>`); if (q) q.a.push(m[1]); }
+    else if ((m = l.match(/^(\d+)\. (.+)/))) { m = [m[0], m[2], m[1]]; if (list !== 'ol') { close(); html.push(m[2] === '1' ? '<ol>' : `<ol start="${m[2]}">`); list = 'ol'; } html.push(`<li>${inline(m[1])}</li>`); if (q) q.a.push(m[1]); }
+    else { close(); html.push(`<p>${inline(l)}</p>`); if (q) q.a.push(l); }
+  }
+  close();
+  const plain = src.replace(/[#*\-\[\]()]/g, ' ');
+  const words = (plain.match(/\S+/g) || []).length;
+  const tocTitle = lang === 'vi' ? 'Nội dung bài viết' : 'In this article';
+  const body = `<section class="seo"><div class="wrap"><div class="seo-grid"><nav class="toc" aria-label="${tocTitle}"><b>${tocTitle}</b>${toc.map(([id, t]) => `<a href="#${id}">${esc(t)}</a>`).join('')}</nav><article>${html.join('\n')}</article></div></div></section>`;
+  const faqLd = faq.length ? { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(x => ({ '@type': 'Question', name: x.q.replace(/\*\*/g, ''), acceptedAnswer: { '@type': 'Answer', text: x.a.join(' ').replace(/\*\*/g, '').replace(/\[([^\]]+)\]\([^)]+\)/g, '$1') } })) } : null;
+  return { body, meta, words, faqLd };
+}
+const wordReport = [];
+
 // Every page, keyed so that the same page in each language can be linked (hreflang, language switch).
 const pages = {}; // key -> {lang -> {url, title, desc, active, body, pageId}}
 const put = (key, lang, p) => ((pages[key] ??= {})[lang] = p);
 for (const lang of LANGS) {
   const A = apps[lang], P = prefix(lang), en = lang === 'en';
-  put('home', lang, { url: `${P}/`, pageId: '', title: en ? `${A.BRAND}: free online tools` : `${A.BRAND}: công cụ web miễn phí trực tuyến`,
+  put('home', lang, { url: `${P}/`, pageId: '', title: en ? `${A.BRAND} | Free Online Tools for PDF, Text and More` : `${A.BRAND} | Công cụ web miễn phí trực tuyến`,
     desc: en ? `${A.T.length} free tools that run in your browser: PDF to text and Excel, word counter, password generator, QR codes, MD5 and more.`
              : `${A.T.length} công cụ web miễn phí chạy ngay trên trình duyệt: PDF sang văn bản và Excel, đếm từ, tạo mật khẩu, mã QR, MD5 và nhiều hơn nữa.`,
     body: A.homeHTML(null) });
   for (const c of A.CATS) put('cat-' + c.id, lang, { url: A.catUrl(c), pageId: 'cat-' + c.id, active: c.id, title: `${c.name} | ${A.BRAND}`, desc: c.desc + '.', body: A.homeHTML(c.id) });
-  for (const t of A.T) put(t.id, lang, { url: A.url(t), pageId: t.id, active: t.cat, title: en ? `${t.name}: free online | ${A.BRAND}` : `${t.name} trực tuyến miễn phí | ${A.BRAND}`, desc: t.desc, body: A.toolHTML(t) });
+  for (const t of A.T) put(t.id, lang, { url: A.url(t), pageId: t.id, active: t.cat, title: en ? `${t.name} Online Free | ${A.BRAND}` : `${t.name} trực tuyến miễn phí | ${A.BRAND}`, desc: t.desc, body: A.toolHTML(t) });
   put('about', lang, { url: `${P}/${en ? 'about' : 'gioi-thieu'}/`, pageId: 'about', title: `${en ? 'About' : 'Giới thiệu'} | ${A.BRAND}`, desc: en ? `About ${A.BRAND} and privacy.` : `Về ${A.BRAND} và quyền riêng tư.`, body: A.aboutHTML() });
+}
+
+for (const key in pages) for (const lang in pages[key]) {
+  const p = pages[key][lang], a = article(lang, key);
+  if (a) { p.body += a.body; p.ld = a.faqLd ? [a.faqLd] : []; if (a.meta.description) p.desc = a.meta.description; if (a.meta.title) p.title = a.meta.title; wordReport.push(`${lang}/${key}: ${a.words}`); }
+  else p.ld = [];
+  const A = apps[lang], home = pages.home[lang];
+  const crumbs = [[A.BRAND, home.url]];
+  if (key.startsWith('cat-')) crumbs.push([p.title.split(' | ')[0], p.url]);
+  const t = A.byId[key];
+  if (t) { const c = A.catOf(t.cat); crumbs.push([c.name, A.catUrl(c)], [t.name, p.url]);
+    p.ld.push({ '@context': 'https://schema.org', '@type': 'WebApplication', name: t.name, url: site + p.url, description: p.desc, applicationCategory: 'UtilitiesApplication', operatingSystem: 'Any', browserRequirements: 'Requires JavaScript', inLanguage: lang, isAccessibleForFree: true, offers: { '@type': 'Offer', price: '0', priceCurrency: lang === 'vi' ? 'VND' : 'USD' } }); }
+  if (key === 'home') p.ld.push({ '@context': 'https://schema.org', '@type': 'WebSite', name: A.BRAND, url: site + p.url, inLanguage: lang });
+  if (crumbs.length > 1) p.ld.push({ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: crumbs.map(([n, u], i) => ({ '@type': 'ListItem', position: i + 1, name: n, item: site + u })) });
 }
 
 const render = (lang, p, alts) => {
@@ -65,6 +113,7 @@ ${alts.vi ? `<link rel="alternate" hreflang="x-default" href="${site}${alts.vi.u
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/app.css?v=${v}">
+${(p.ld || []).map(x => `<script type="application/ld+json">${JSON.stringify(x).replace(/</g, '\\u003c')}</script>`).join('\n')}
 </head>
 <body data-page="${p.pageId}">
 ${A.header(p.active, LANGS.map(l => ({ lang: l, label: LANG_NAMES[l], url: (alts[l] || pages.home[l]).url })))}
@@ -83,7 +132,7 @@ for (const key in pages) for (const lang in pages[key]) {
   fs.writeFileSync(path.join(dir, 'index.html'), render(lang, p, pages[key]));
   urls.push([p.url, pages[key]]);
 }
-const nf = { url: '/404', pageId: '404', active: null, title: 'Không tìm thấy trang · Page not found', desc: '',
+const nf = { url: '/404', pageId: '404', active: null, title: 'Không tìm thấy trang | Page not found', desc: '',
   body: `<section class="tool-head" style="--k:#e8452c"><div class="wrap"><h1>Không tìm thấy trang</h1><p>Page not found. <a href="/">Về trang chủ</a> · <a href="/en/">Go home</a></p></div></section>` };
 fs.writeFileSync(path.join(out, '404.html'), render('vi', nf, {}).replace(/<link rel="canonical"[^>]*>\n/, ''));
 
@@ -96,4 +145,5 @@ ${urls.map(([u, alts]) => `  <url><loc>${site}${u}</loc><lastmod>${today}</lastm
 fs.writeFileSync(path.join(out, 'robots.txt'), noindex
   ? `# Tạm thời chặn lập chỉ mục. Đổi "noindex" thành false trong site.config.json để mở.\nUser-agent: *\nDisallow: /\n`
   : `User-agent: *\nAllow: /\nSitemap: ${site}/sitemap.xml\n`);
-console.log(`Đã tạo ${urls.length} trang (${LANGS.join(', ')}) vào public/ · site: ${site} · noindex: ${noindex}`);
+if (process.env.WORDS) console.log(wordReport.join('\n'));
+console.log(`Bài viết: ${wordReport.length} | Đã tạo ${urls.length} trang (${LANGS.join(', ')}) vào public/ · site: ${site} · noindex: ${noindex}`);
