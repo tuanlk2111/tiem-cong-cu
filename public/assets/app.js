@@ -223,6 +223,91 @@ tool('bieu-tuong-cam-xuc','emoji','txt',L('Biểu tượng cảm xúc','Emoji pi
 el=>{const f=el.querySelector('#f');el.addEventListener('click',e=>{const b=e.target.closest('.emo button');if(b){f.value+=b.textContent;copy(b.textContent)}});el.querySelector('#c').onclick=()=>copy(f.value)},
 [L('Bấm một biểu tượng để sao chép ngay.','Click an emoji to copy it.'),L('Biểu tượng cũng được ghép vào ô phía trên để bạn sao chép nhiều cái cùng lúc.','It is also added to the box above so you can copy several at once.')]);
 
+/* ----- special characters & fancy text (kí tự đặc biệt) ----- */
+const FX=(()=>{
+ const cp=String.fromCodePoint,AZ='ABCDEFGHIJKLMNOPQRSTUVWXYZ',az='abcdefghijklmnopqrstuvwxyz';
+ // math alphabets: start code points for A, a, 0, plus letters that live elsewhere in Unicode
+ const math=(A,a,d,ex={})=>{const m={};for(let i=0;i<26;i++){m[AZ[i]]=ex[AZ[i]]||cp(A+i);if(a)m[az[i]]=ex[az[i]]||cp(a+i)}if(d)for(let i=0;i<10;i++)m[i]=cp(d+i);return m};
+ const table=(lo,up,dg)=>{const m={},l=[...lo],u=up?[...up]:l;for(let i=0;i<26;i++){m[az[i]]=l[i];m[AZ[i]]=u[i]}if(dg)[...dg].forEach((c,i)=>m[i]=c);return m};
+ const upOnly=(A,d)=>{const m={};for(let i=0;i<26;i++)m[AZ[i]]=m[az[i]]=cp(A+i);if(d)Object.assign(m,d);return m};
+ const sub=(s,m,strip)=>{let r='';for(const c of(strip?noAccent(s):s.normalize('NFD')))r+=m[c]??c;return strip?r:r.normalize('NFC')};
+ const comb=mk=>s=>[...s.normalize('NFC')].map(c=>/\s/.test(c)?c:c+mk).join('');
+ const between=x=>s=>[...s].filter(c=>c!=' ').join(x);
+ const circ={0:'⓪'};for(let i=1;i<10;i++)circ[i]=cp(0x245F+i);
+ const ncirc={0:'⓿'};for(let i=1;i<10;i++)ncirc[i]=cp(0x2775+i);
+ const S=[
+  [L('Chữ đậm','Bold'),s=>sub(s,math(0x1D400,0x1D41A,0x1D7CE))],
+  [L('Chữ nghiêng','Italic'),s=>sub(s,math(0x1D434,0x1D44E,0,{h:'ℎ'}))],
+  [L('Đậm nghiêng','Bold italic'),s=>sub(s,math(0x1D468,0x1D482))],
+  [L('Chữ viết tay','Script'),s=>sub(s,math(0x1D49C,0x1D4B6,0,{B:'ℬ',E:'ℰ',F:'ℱ',H:'ℋ',I:'ℐ',L:'ℒ',M:'ℳ',R:'ℛ',e:'ℯ',g:'ℊ',o:'ℴ'}))],
+  [L('Viết tay đậm','Bold script'),s=>sub(s,math(0x1D4D0,0x1D4EA))],
+  [L('Chữ cổ (Gothic)','Gothic (Fraktur)'),s=>sub(s,math(0x1D504,0x1D51E,0,{C:'ℭ',H:'ℌ',I:'ℑ',R:'ℜ',Z:'ℨ'}))],
+  [L('Gothic đậm','Bold Gothic'),s=>sub(s,math(0x1D56C,0x1D586))],
+  [L('Chữ viền đôi','Double-struck'),s=>sub(s,math(0x1D538,0x1D552,0x1D7D8,{C:'ℂ',H:'ℍ',N:'ℕ',P:'ℙ',Q:'ℚ',R:'ℝ',Z:'ℤ'}))],
+  [L('Không chân đậm','Sans bold'),s=>sub(s,math(0x1D5D4,0x1D5EE,0x1D7EC))],
+  [L('Không chân nghiêng','Sans italic'),s=>sub(s,math(0x1D608,0x1D622))],
+  [L('Không chân đậm nghiêng','Sans bold italic'),s=>sub(s,math(0x1D63C,0x1D656))],
+  [L('Chữ máy đánh','Monospace'),s=>sub(s,math(0x1D670,0x1D68A,0x1D7F6))],
+  [L('Chữ hoa nhỏ','Small caps'),s=>sub(s,table('ᴀʙᴄᴅᴇꜰɢʜɪᴊᴋʟᴍɴᴏᴘǫʀꜱᴛᴜᴠᴡxʏᴢ'))],
+  [L('Chữ trong vòng tròn','Circled'),s=>sub(s,{...math(0x24B6,0x24D0),...circ},1)],
+  [L('Vòng tròn đen','Black circles'),s=>sub(s,upOnly(0x1F150,ncirc),1)],
+  [L('Chữ trong ô vuông','Squared'),s=>sub(s,upOnly(0x1F130),1)],
+  [L('Ô vuông đen','Black squares'),s=>sub(s,upOnly(0x1F170),1)],
+  [L('Chữ rộng','Wide (full-width)'),s=>[...s].map(c=>c==' '?'\u3000':c>'\x20'&&c<'\x7f'?cp(c.codePointAt(0)+0xFEE0):c).join('')],
+  [L('Chữ nhỏ trên cao','Tiny superscript'),s=>sub(s,table('ᵃᵇᶜᵈᵉᶠᵍʰⁱʲᵏˡᵐⁿᵒᵖᑫʳˢᵗᵘᵛʷˣʸᶻ','ᴬᴮᶜᴰᴱᶠᴳᴴᴵᴶᴷᴸᴹᴺᴼᴾQᴿˢᵀᵁⱽᵂˣʸᶻ','⁰¹²³⁴⁵⁶⁷⁸⁹'),1)],
+  [L('Chữ lộn ngược','Upside down'),s=>[...sub(s,table('ɐqɔpǝɟƃɥᴉɾʞlɯuodbɹsʇnʌʍxʎz','∀ꓭƆᗡƎℲ⅁HIſꓘ˥WNOԀῸᴚS⊥∩ΛMX⅄Z','0ƖᄅƐㄣϛ9ㄥ86'),1)].reverse().join('').replace(/[.?!,]/g,c=>({'.':'˙','?':'¿','!':'¡',',':"'"}[c]))],
+  [L('Kiểu tiền tệ','Currency'),s=>sub(s,table('₳฿₵ĐɆ₣₲ⱧłJ₭Ⱡ₥₦Ø₱QⱤ₴₮ɄV₩ӾɎⱫ'),1)],
+  [L('Kiểu chữ Hán','Asian style'),s=>sub(s,table('卂乃匚ᗪ乇千Ꮆ卄丨ﾌҜㄥ爪几ㄖ卩Ɋ尺丂ㄒㄩᐯ山乂ㄚ乙'),1)],
+  [L('Kiểu chữ Nga','Faux Cyrillic'),s=>sub(s,table('авcdєfghїjкlмиσpqяѕтцvшхуz','ДБCDΞFGHIJҜLMИФPQЯSTЦVЩЖЧZ'),1)],
+  [L('Kiểu Hy Lạp','Faux Greek'),s=>sub(s,table('αвς∂єƒgнιנкℓмησρqяѕтυνωχуz','ΛBᄃDΣFGΉIJKᄂMПӨPQЯƧƬЦVЩXYZ'),1)],
+  [L('Gạch ngang','Strikethrough'),comb('\u0336')],
+  [L('Gạch chân','Underline'),comb('\u0332')],
+  [L('Gạch chân đôi','Double underline'),comb('\u0333')],
+  [L('Gạch chéo','Slashed'),comb('\u0338')],
+  [L('Gợn sóng','Wavy'),comb('\u0334')],
+  [L('Chấm trên đầu','Dotted'),comb('\u0307')],
+  [L('Tim xen giữa','Hearts between'),between('♥')],
+  [L('Sao xen giữa','Stars between'),between('★')],
+  [L('Cách chữ','Spaced'),s=>[...s].join(' ')]];
+ const FR=['꧁ ꧂','꧁༺ ༻꧂','★彡 彡★','亗 亗','『 』','【 】','〖 〗','༺ ༻','𓆩 𓆪','⫷ ⫸','✿ ✿','❀ ❀','♡ ♡','ღ ღ','☆ ☆','✧ ✧','⋆｡ ｡⋆','•´¯`•. .•´¯`•','×͜× ×͜×','ঔৣ☬ ☬ঔৣ','♛ ♛','☠ ☠','⚡ ⚡','▄︻デ ══━一','ᴳᵒᵈ亗 亗','『ᴾᴿᴼ』 ','✞ ✞','⊱ ⊰','◥ ◤','๖ۣۜ ๖ۣۜ','彡 彡','✦ ✦'].map(f=>f.split(' '));
+ return {S,FR};
+})();
+const SYM=[
+ ['Phổ biến','Popular','꧁ ꧂ 亗 ღ ★ ☆ 彡 ✿ ♡ ♥ ❤ ✞ ☬ ༒ ♛ ♚ ✪ ✧ ✦ ⚡ ☠ 『 』 【 】 ツ ᴳᵒᵈ ×͜× ๖ۣۜ ঔৣ ҉ ⁀ ‿ ﹏ ✔ ✘ © ® ™ ⁂'],
+ ['Trái tim','Hearts','♥ ♡ ❤ ❥ ❣ ❦ ❧ ☙ ღ ɞ ʚ ϟ ❤️ 💕 💖 💗 💓 💞 💘 💝 💜 💙 💚 💛 🧡 🖤 🤍 ❣️ ʚ♡ɞ ♥️'],
+ ['Ngôi sao','Stars','★ ☆ ✦ ✧ ✩ ✪ ✫ ✬ ✭ ✮ ✯ ✰ ⋆ ✶ ✷ ✸ ✹ ✺ ✵ ✴ ✳ ✲ ✱ ❂ ❉ ❊ ❋ ❇ ❈ ⁂ ⍟ ⚝ ✡ ☼ ☀ ☾ ☽ ✨ 🌟 ⭐'],
+ ['Hoa lá','Flowers','✿ ❀ ❁ ✾ ❃ ✽ ❋ ⚘ ❦ ❧ ☘ ♣ ♧ ✤ ✥ ❖ 🌸 🌺 🌼 🌷 🌹 🍀 🌿 🍃 🍁'],
+ ['Vương miện','Crowns & badges','♔ ♕ ♖ ♗ ♘ ♙ ♚ ♛ ♜ ♝ ♞ ♟ ☬ ✞ ✟ ✠ ☩ † ‡ ⚜ ☠ ☢ ☣ ⚔ ♆ ☯ ☮ ✡ ☪ ⚓ ⚖ ⚚ ⚛ 👑'],
+ ['Khung & ngoặc','Brackets','『 』 「 」 【 】 〖 〗 〔 〕 《 》 〈 〉 ⟦ ⟧ ⦅ ⦆ ꧁ ꧂ ༺ ༻ ⫷ ⫸ ⊱ ⊰ ❮ ❯ ❰ ❱ « » ‹ › ⦃ ⦄ ⌈ ⌋ ╰ ╯ ╭ ╮'],
+ ['Mũi tên','Arrows','← → ↑ ↓ ↔ ↕ ↖ ↗ ↘ ↙ ⇐ ⇒ ⇑ ⇓ ⇔ ⇄ ⇆ ⇋ ⇌ ➔ ➜ ➝ ➞ ➟ ➠ ➡ ➢ ➣ ➤ ➥ ➦ ↩ ↪ ↺ ↻ ⟵ ⟶ ⟷ ⬅ ⬆ ⬇ ⤴ ⤵ ▶ ◀ ▲ ▼ ➩ ➫ ➬ ➭ ➮ ➯ ➱'],
+ ['Hình khối','Shapes','■ □ ▢ ▣ ▤ ▥ ▦ ▧ ▨ ▩ ▪ ▫ ▬ ▭ ▮ ▯ ▰ ▱ ▲ △ ▴ ▵ ▼ ▽ ◆ ◇ ◈ ○ ◎ ● ◐ ◑ ◒ ◓ ◔ ◕ ◖ ◗ ◢ ◣ ◤ ◥ ◉ ◊ ⬛ ⬜ ⬤ ◯ ⌂'],
+ ['Âm nhạc & thời tiết','Music & weather','♩ ♪ ♫ ♬ ♭ ♮ ♯ 𝄞 𝄢 ☀ ☁ ☂ ☃ ☄ ⛅ ⛈ ❄ ❅ ❆ ☔ ⚡ ☾ ☽ ☼ ♨ ⛄ 🌈'],
+ ['Toán học','Maths','± × ÷ = ≠ ≈ ≡ ≤ ≥ < > ∞ √ ∛ ∑ ∏ ∫ ∂ ∆ ∇ π µ ° ‰ ∈ ∉ ∩ ∪ ⊂ ⊃ ⊆ ⊇ ∀ ∃ ∅ ¬ ∧ ∨ ∴ ∵ ∠ ⊥ ∥ ½ ⅓ ⅔ ¼ ¾ ⅛ ¹ ² ³ ⁴ ⁿ ₀ ₁ ₂ ₃'],
+ ['Tiền tệ','Currency','₫ $ € £ ¥ ¢ ₩ ₹ ₽ ₺ ₿ ฿ ₱ ₴ ₦ ₪ ₭ ₮ ₲ ₵ ₸ ¤'],
+ ['Ký hiệu','Signs','© ® ™ ℠ ℗ § ¶ • · … № ℃ ℉ ✓ ✔ ✗ ✘ ☐ ☑ ☒ ☎ ☏ ✉ ✂ ✎ ✏ ✐ ⌘ ⌚ ⌛ ⏰ ⚠ ♻ ⚐ ⚑ ♀ ♂ ⚢ ⚣ ⚤ ☺ ☻ ☹ ✌ ☝ ✍ ♠ ♤ ♦ ♢ ♣ ♧'],
+ ['Chữ cái lạ','Letters','ä ö ü ß æ œ ø å ç ñ é è ê ë á à â ã ā ă ą ć č ď đ ę ě ğ ı ł ń ň ő ř ś š ş ţ ť ů ű ź ž ż Ω α β γ δ ε θ λ μ σ φ ψ ω ʎ ɐ ǝ ɹ ʇ'],
+ ['Biểu cảm chữ','Kaomoji','(｡♥‿♥｡)|(◕‿◕)|ʕ•ᴥ•ʔ|(╯°□°)╯︵ ┻━┻|¯\\_(ツ)_/¯|(ノ◕ヮ◕)ノ*:･ﾟ✧|( ͡° ͜ʖ ͡°)|(っ◔◡◔)っ ♥|ᕦ(ò_óˇ)ᕤ|(•‿•)|ಠ_ಠ|(¬‿¬)|ヽ(•‿•)ノ|٩(◕‿◕)۶|(✿◠‿◠)|(＾▽＾)|(≧◡≦)|(T_T)|(>_<)|(´｡• ᵕ •｡`)|(˘︶˘).｡*♡|(ง •̀_•́)ง|(=^･ω･^=)|(•_•)|(◠‿◠✿)','|'],
+ ['Đường kẻ','Dividers','━━━━━━━━━━|════════════|─── ⋆⋅☆⋅⋆ ───|✦•┈๑⋅⋯ ⋯⋅๑┈•✦|･ﾟ✧*:･ﾟ✧*:･ﾟ✧|•°•°•°•°•°•|❀•°•═══•°•❀|·˚ ༘ ₊· ͟͟͞͞➳❥|▬▬▬▬▬▬▬▬|◦•●◉✿◉●•◦|╰┈➤|⊹ ࣪ ˖','|']];
+tool('ki-tu-dac-biet','special-characters','txt',L('Kí tự đặc biệt','Special characters & fancy text'),L('Tạo tên kí tự đặc biệt đẹp cho game, Facebook, TikTok với hơn 30 kiểu chữ, khung trang trí và kho kí tự, bấm là sao chép.','Turn your name into 30+ fancy fonts for games, Facebook and TikTok, add decorative frames and copy from a big symbol library.'),'ki tu dac biet ky tu dac biet ten game dep chu kieu font chu dep fancy text special characters symbols lien quan free fire facebook tiktok',
+`<label for="n">${L('Nhập tên hoặc chữ bạn muốn','Type a name or any text')}</label><input id="n" type="text" maxlength="60" value="${L('Tiệm Công Cụ','TiemTool')}" autocomplete="off"><p class="note">${L('Bấm vào một dòng để sao chép. Số bên phải là số kí tự, hữu ích khi game giới hạn độ dài tên.','Click a row to copy it. The number on the right is the character count, handy when a game limits name length.')}</p>
+<div class="tabs" role="tablist"><button class="on" data-t="f" role="tab" aria-selected="true">${L('Chữ kiểu','Fancy fonts')}</button><button data-t="k" role="tab" aria-selected="false">${L('Tên có khung','Decorated names')}</button><button data-t="s" role="tab" aria-selected="false">${L('Kho kí tự','Symbol library')}</button></div>
+<div data-p="f"><div class="fx" id="fo"></div></div>
+<div data-p="k" hidden><div class="row" style="margin-top:14px"><div><label for="fs">${L('Kiểu chữ dùng trong khung','Font inside the frame')}</label><select id="fs"><option value="-1">${L('Ngẫu nhiên','Random')}</option><option value="-2">${L('Giữ nguyên chữ','Plain text')}</option>${FX.S.map((s,i)=>`<option value="${i}">${s[0]}</option>`).join('')}</select></div><button class="pri" id="rd" style="flex:0 0 auto">🎲 ${L('Tạo kiểu khác','Shuffle')}</button></div><div class="fx" id="ko"></div></div>
+<div data-p="s" hidden><label for="j" style="margin-top:14px">${L('Ghép kí tự đã chọn','Your picks')}</label><div class="row"><input id="j" type="text" placeholder="${L('Bấm kí tự để thêm vào đây','Click a symbol to add it here')}"><button class="pri" id="jc" style="flex:0 0 auto">${L('Sao chép','Copy')}</button><button id="iv" style="flex:0 0 auto" title="${L('Kí tự tàng hình U+3164, dùng đặt tên trống trong game','Invisible character U+3164 for blank game names')}">${L('Kí tự tàng hình','Invisible character')}</button></div><div class="chips sc" id="sc">${SYM.map((c,i)=>`<button data-c="${i}" class="${i?'':'on'}">${L(c[0],c[1])}</button>`).join('')}</div><div class="sym" id="so"></div></div>`,
+el=>{const g=i=>el.querySelector(i),n=g('#n');
+ const row=(s,lab)=>`<button class="fxr" data-v="${esc(s)}"><span>${esc(s)}</span><small>${lab?esc(lab)+' | ':''}${[...s].length}</small></button>`;
+ const val=()=>n.value.trim()||L('Tiệm Công Cụ','TiemTool');
+ const fonts=()=>{const v=val();g('#fo').innerHTML=FX.S.map(([lab,f])=>row(f(v),lab)).join('')};
+ const deco=()=>{const v=val(),k=+g('#fs').value,pick=a=>a[Math.random()*a.length|0];const fr=[...FX.FR].sort(()=>Math.random()-.5).slice(0,14);g('#ko').innerHTML=fr.map(([a,b])=>{const st=k==-2?null:k==-1?pick(FX.S):FX.S[k],t=st?st[1](v):v;return row(a+t+(b||''),st?st[0]:'')}).join('')};
+ const syms=i=>{const [,,s,sep]=SYM[i];g('#so').className='sym'+(sep?' wide':'');g('#so').innerHTML=s.split(sep||' ').map(x=>`<button aria-label="${esc(x)}">${esc(x)}</button>`).join('')};
+ n.oninput=()=>{fonts();deco()};g('#fs').onchange=deco;g('#rd').onclick=deco;
+ el.querySelector('.tabs').onclick=e=>{const b=e.target.closest('button');if(!b)return;el.querySelectorAll('.tabs button').forEach(x=>{x.classList.toggle('on',x==b);x.setAttribute('aria-selected',x==b)});el.querySelectorAll('[data-p]').forEach(p=>p.hidden=p.dataset.p!=b.dataset.t)};
+ g('#sc').onclick=e=>{const b=e.target.closest('button');if(!b)return;g('#sc').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x==b));syms(+b.dataset.c)};
+ el.addEventListener('click',e=>{const r=e.target.closest('.fxr');if(r){copy(r.dataset.v);return}const b=e.target.closest('.sym button');if(b){g('#j').value+=b.textContent;copy(b.textContent)}});
+ g('#jc').onclick=()=>copy(g('#j').value);g('#iv').onclick=()=>{g('#j').value+='\u3164';copy('\u3164')};
+ fonts();deco();syms(0)},
+[L('Nhập tên hoặc chữ bạn muốn trang trí, tiếng Việt có dấu vẫn dùng được.','Type the name or text you want to decorate.'),L('Xem hơn 30 kiểu chữ ở thẻ Chữ kiểu, hoặc thẻ Tên có khung để có tên game kèm kí hiệu.','Browse 30+ fonts in Fancy fonts, or Decorated names for names with frames.'),L('Bấm vào một dòng là sao chép ngay, rồi dán vào game, Facebook hay TikTok.','Click a row to copy it, then paste it into your game or profile.'),L('Thẻ Kho kí tự có trái tim, ngôi sao, mũi tên, vương miện… và kí tự tàng hình.','The Symbol library has hearts, stars, arrows, crowns and an invisible character.')]);
+
 /* ----- web & seo ----- */
 tool('xem-truoc-open-graph','open-graph-preview','web',L('Xem trước Open Graph','Open Graph preview'),L('Soạn tiêu đề, mô tả và ảnh chia sẻ, xem trước khi đăng lên mạng xã hội và lấy mã thẻ meta.','Write the title, description and share image, preview the social card and copy the meta tags.'),'open graph og preview meta share social card chia se',
 `<div class="row"><div><label for="ti">${L('Tiêu đề','Title')}</label><input id="ti" type="text" value="${L('Tiệm Công Cụ: công cụ web miễn phí','TiemTool: free web tools')}"></div><div><label for="u">${L('Địa chỉ trang','Page URL')}</label><input id="u" type="url" value="https://example.com/${L('cong-cu','tools')}"></div></div><div style="margin-top:12px"><label for="d">${L('Mô tả','Description')}</label><textarea id="d" style="min-height:80px">${L('Đếm từ, tạo mật khẩu, mã QR và hơn chục công cụ khác, chạy ngay trên trình duyệt.','Word counter, password generator, QR codes and more, right in your browser.')}</textarea></div><div style="margin-top:12px"><label for="im">${L('Ảnh chia sẻ (tỉ lệ khuyến nghị 1200×630)','Share image (1200×630 recommended)')}</label><input id="im" type="file" accept="image/*"></div><div class="og" id="pv"></div><p class="note" id="len"></p><label style="margin-top:16px">${L('Mã thẻ meta','Meta tags')}</label><div class="out" id="o"></div><div class="btns"><button class="pri" id="c">${L('Sao chép mã','Copy code')}</button></div>`,
