@@ -32,7 +32,7 @@ const CATS=[
 {id:'web',slug:L('web-seo','web-seo'),name:'Web & SEO',k:'#3d5afe',desc:L('Kiểm tra thẻ meta, xem trước chia sẻ, mật độ từ khóa','Check meta tags, preview shares, keyword density')},
 {id:'txt',slug:L('van-ban','text'),name:L('Văn bản','Text'),k:'#2ec4b6',desc:L('Đếm từ, đổi kiểu chữ, đọc thành tiếng','Count words, change case, read aloud')},
 {id:'dev',slug:L('lap-trinh','developer'),name:L('Lập trình & bảo mật','Developer & security'),k:'#ffd23f',desc:L('Mã băm, mật khẩu, Base64, JSON','Hashes, passwords, Base64, JSON')},
-{id:'calc',slug:L('tinh-toan','calculators'),name:L('Tính toán & tiện ích','Calculators & utilities'),k:'#c6f432',desc:L('Mã QR, tỉ lệ, phần trăm','QR codes, proportions, percentages')}];
+{id:'calc',slug:L('tinh-toan','calculators'),name:L('Tính toán & tiện ích','Calculators & utilities'),k:'#c6f432',desc:L('Mã QR, kí tự đặc biệt, tỉ lệ, phần trăm','QR codes, special characters, proportions, percentages')}];
 
 /* ---------- tools ---------- */
 const T=[];
@@ -288,7 +288,7 @@ const SYM=[
  ['Chữ cái lạ','Letters','ä ö ü ß æ œ ø å ç ñ é è ê ë á à â ã ā ă ą ć č ď đ ę ě ğ ı ł ń ň ő ř ś š ş ţ ť ů ű ź ž ż Ω α β γ δ ε θ λ μ σ φ ψ ω ʎ ɐ ǝ ɹ ʇ'],
  ['Biểu cảm chữ','Kaomoji','(｡♥‿♥｡)|(◕‿◕)|ʕ•ᴥ•ʔ|(╯°□°)╯︵ ┻━┻|¯\\_(ツ)_/¯|(ノ◕ヮ◕)ノ*:･ﾟ✧|( ͡° ͜ʖ ͡°)|(っ◔◡◔)っ ♥|ᕦ(ò_óˇ)ᕤ|(•‿•)|ಠ_ಠ|(¬‿¬)|ヽ(•‿•)ノ|٩(◕‿◕)۶|(✿◠‿◠)|(＾▽＾)|(≧◡≦)|(T_T)|(>_<)|(´｡• ᵕ •｡`)|(˘︶˘).｡*♡|(ง •̀_•́)ง|(=^･ω･^=)|(•_•)|(◠‿◠✿)','|'],
  ['Đường kẻ','Dividers','━━━━━━━━━━|════════════|─── ⋆⋅☆⋅⋆ ───|✦•┈๑⋅⋯ ⋯⋅๑┈•✦|･ﾟ✧*:･ﾟ✧*:･ﾟ✧|•°•°•°•°•°•|❀•°•═══•°•❀|·˚ ༘ ₊· ͟͟͞͞➳❥|▬▬▬▬▬▬▬▬|◦•●◉✿◉●•◦|╰┈➤|⊹ ࣪ ˖','|']];
-tool('ki-tu-dac-biet','special-characters','txt',L('Kí tự đặc biệt','Special characters & fancy text'),L('Tạo tên kí tự đặc biệt đẹp cho game, Facebook, TikTok với hơn 30 kiểu chữ, khung trang trí và kho kí tự, bấm là sao chép.','Turn your name into 30+ fancy fonts for games, Facebook and TikTok, add decorative frames and copy from a big symbol library.'),'ki tu dac biet ky tu dac biet ten game dep chu kieu font chu dep fancy text special characters symbols lien quan free fire facebook tiktok',
+tool('ki-tu-dac-biet','special-characters','calc',L('Kí tự đặc biệt','Special characters & fancy text'),L('Tạo tên kí tự đặc biệt đẹp cho game, Facebook, TikTok với hơn 30 kiểu chữ, khung trang trí và kho kí tự, bấm là sao chép.','Turn your name into 30+ fancy fonts for games, Facebook and TikTok, add decorative frames and copy from a big symbol library.'),'ki tu dac biet ky tu dac biet ten game dep chu kieu font chu dep fancy text special characters symbols lien quan free fire facebook tiktok',
 `<label for="n">${L('Nhập tên hoặc chữ bạn muốn','Type a name or any text')}</label><input id="n" type="text" maxlength="60" value="${L('Tiệm Công Cụ','TiemTool')}" autocomplete="off"><p class="note">${L('Bấm vào một dòng để sao chép. Số bên phải là số kí tự, hữu ích khi game giới hạn độ dài tên.','Click a row to copy it. The number on the right is the character count, handy when a game limits name length.')}</p>
 <div class="tabs" role="tablist"><button class="on" data-t="f" role="tab" aria-selected="true">${L('Chữ kiểu','Fancy fonts')}</button><button data-t="k" role="tab" aria-selected="false">${L('Tên có khung','Decorated names')}</button><button data-t="s" role="tab" aria-selected="false">${L('Kho kí tự','Symbol library')}</button></div>
 <div data-p="f"><div class="fx" id="fo"></div></div>
