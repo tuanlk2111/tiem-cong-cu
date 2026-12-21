@@ -1,5 +1,5 @@
 ---
-description: About TiemTool: free web tools that run entirely in your browser. How we protect your privacy, the open-source libraries we build on, and what is coming next.
+description: About TiemTool: free web tools that run entirely in your browser. Privacy, our contact email tiemtool2026@gmail.com and how to request a new tool.
 ---
 ## The story behind TiemTool
 
@@ -28,7 +28,7 @@ When you open a tool page, your browser downloads the code for that tool. From t
 ## Privacy
 
 - **No uploads of files or text.** Whatever you enter or choose is processed only on your device.
-- **No accounts**, so we do not have your email, name or password.
+- **No accounts**, so we do not have your email, name or password. If you choose to email us feedback or a tool request, your address is only used to reply to that message.
 - **Recently used tools are remembered locally.** The site keeps a short list of the tools you opened recently in your browser's storage on your device, so you can get back to them quickly. Clear your browser's site data to remove it.
 - **Technical logs at our hosting provider.** Like any website, the servers that deliver our pages may record standard technical request information, such as the page requested and the time, to operate the service and prevent abuse. Those logs never contain the content you process in the tools.
 - **Text to speech voices** are provided by your browser and operating system. Some "online" browser voices may be processed by the browser vendor under its own policy.
@@ -72,4 +72,4 @@ Open your browser's developer tools and watch the Network tab while using a tool
 
 ### How can I suggest a tool or give feedback?
 
-We always want to hear from users. Suggestions that many people need are prioritised in our development plans.
+We always want to hear from users. Email us at **tiemtool2026@gmail.com**, or fill in the [Request a new tool](#request) form near the top of this page: describe what you need and the page opens your email app with everything filled in. Suggestions that many people need are prioritised in our development plans.

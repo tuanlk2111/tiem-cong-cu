@@ -1,5 +1,5 @@
 ---
-description: Giới thiệu Tiệm Công Cụ: bộ công cụ web miễn phí cho người Việt, chạy hoàn toàn trên trình duyệt. Cách chúng tôi bảo vệ quyền riêng tư, thư viện mã nguồn mở và kế hoạch phát triển.
+description: Giới thiệu Tiệm Công Cụ: bộ công cụ web miễn phí cho người Việt, chạy hoàn toàn trên trình duyệt. Quyền riêng tư, email liên hệ tiemtool2026@gmail.com và cách gửi yêu cầu công cụ mới.
 ---
 ## Câu chuyện của Tiệm Công Cụ
 
@@ -28,7 +28,7 @@ Khi bạn mở một trang công cụ, trình duyệt tải về phần mã củ
 ## Quyền riêng tư
 
 - **Không tải tệp và văn bản lên máy chủ.** Nội dung bạn nhập hoặc chọn chỉ được xử lý trên thiết bị của bạn.
-- **Không yêu cầu tài khoản**, nên chúng tôi không có email, tên hay mật khẩu của bạn.
+- **Không yêu cầu tài khoản**, nên chúng tôi không có email, tên hay mật khẩu của bạn. Nếu bạn chủ động viết thư góp ý hay yêu cầu công cụ, địa chỉ email của bạn chỉ được dùng để trả lời thư đó.
 - **Lưu cục bộ danh sách công cụ vừa dùng.** Trang chỉ ghi nhớ những công cụ bạn mở gần đây, ngay trong bộ nhớ trình duyệt trên máy bạn, để bạn mở lại nhanh hơn. Bạn có thể xóa bằng cách xóa dữ liệu trang web trong cài đặt trình duyệt.
 - **Nhật ký kỹ thuật của dịch vụ lưu trữ.** Như mọi trang web, máy chủ phân phối trang có thể ghi lại thông tin kỹ thuật thông thường của yêu cầu truy cập (như địa chỉ trang được mở và thời gian) để vận hành và chống lạm dụng. Những nhật ký này không chứa nội dung bạn xử lý trong công cụ.
 - **Giọng đọc văn bản** do trình duyệt và hệ điều hành của bạn cung cấp. Một số giọng "trực tuyến" của trình duyệt có thể được nhà cung cấp trình duyệt xử lý theo chính sách riêng của họ.
@@ -68,4 +68,4 @@ Bạn có thể tự kiểm tra bằng tab Mạng trong công cụ dành cho nh�
 
 ### Tôi muốn góp ý hoặc đề xuất công cụ mới?
 
-Chúng tôi luôn muốn nghe ý kiến của người dùng. Những đề xuất được nhiều người cần sẽ được ưu tiên đưa vào danh sách phát triển.
+Chúng tôi luôn muốn nghe ý kiến của người dùng. Bạn có thể gửi thư tới **tiemtool2026@gmail.com**, hoặc điền mẫu [Yêu cầu công cụ mới](#request) ở phía trên trang này: mô tả việc bạn cần làm, trang sẽ mở ứng dụng email với nội dung đã điền sẵn. Những đề xuất được nhiều người cần sẽ được ưu tiên đưa vào danh sách phát triển.
