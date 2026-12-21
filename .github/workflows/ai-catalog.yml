@@ -1,0 +1,36 @@
+# Làm mới danh mục skill, plugin, MCP mỗi thứ Hai lúc 8 giờ sáng giờ Việt Nam.
+# Có thay đổi thì commit vào main, Vercel tự triển khai bản mới.
+# Chạy tay: tab Actions > "Cập nhật danh mục AI" > Run workflow.
+name: Cập nhật danh mục AI
+on:
+  schedule:
+    - cron: '0 1 * * 1'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: ai-catalog
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: node scripts/ai-catalog.js
+      - name: Bỏ qua nếu chỉ đổi ngày cập nhật
+        id: diff
+        run: |
+          if git diff --quiet -- src/data/ai-catalog.json; then echo "changed=0" >> "$GITHUB_OUTPUT"; exit 0; fi
+          # Bỏ trường "updated" rồi so sánh: chỉ commit khi danh sách thật sự đổi
+          git show HEAD:src/data/ai-catalog.json | node -e "let s='';process.stdin.on('data',d=>s+=d).on('end',()=>{const a=JSON.parse(s),b=require('./src/data/ai-catalog.json');delete a.updated;delete b.updated;console.log(JSON.stringify(a)===JSON.stringify(b)?'changed=0':'changed=1')})" >> "$GITHUB_OUTPUT"
+      - if: steps.diff.outputs.changed == '1'
+        run: node scripts/build.js
+      - if: steps.diff.outputs.changed == '1'
+        name: Commit và đẩy lên main
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898699+github-actions[bot]@users.noreply.github.com"
+          git add src/data/ai-catalog.json public
+          git commit -m "Cập nhật danh mục skill, plugin, MCP"
+          git push
