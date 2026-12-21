@@ -4,6 +4,7 @@
   "description": "Tiệm Công Cụ: bộ công cụ web miễn phí chạy trên trình duyệt",
   "scripts": {
     "build": "node scripts/build.js",
+    "ai-catalog": "node scripts/ai-catalog.js",
     "dev": "node scripts/build.js && npx --yes serve public"
   }
 }

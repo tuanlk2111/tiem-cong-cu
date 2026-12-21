@@ -26,13 +26,15 @@ web:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
 txt:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h10"/></svg>',
 dev:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/></svg>',
 calc:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 12h2M14 12h2M8 16h2M14 16h2"/></svg>',
+ai:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg>',
 pdf:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2h9l5 5v15H6z"/><path d="M14 2v6h6M9 13h7M9 17h5"/></svg>'};
 const CATS=[
 {id:'pdf',slug:L('pdf','pdf'),name:L('Công cụ PDF','PDF tools'),k:'#ff5a5f',desc:L('Chuyển PDF sang Word, Excel và ngược lại','Convert PDF to Word, Excel and back')},
 {id:'web',slug:L('web-seo','web-seo'),name:'Web & SEO',k:'#3d5afe',desc:L('Kiểm tra thẻ meta, xem trước chia sẻ, mật độ từ khóa','Check meta tags, preview shares, keyword density')},
 {id:'txt',slug:L('van-ban','text'),name:L('Văn bản','Text'),k:'#2ec4b6',desc:L('Đếm từ, đổi kiểu chữ, đọc thành tiếng','Count words, change case, read aloud')},
 {id:'dev',slug:L('lap-trinh','developer'),name:L('Lập trình & bảo mật','Developer & security'),k:'#ffd23f',desc:L('Mã băm, mật khẩu, Base64, JSON','Hashes, passwords, Base64, JSON')},
-{id:'calc',slug:L('tinh-toan','calculators'),name:L('Tính toán & tiện ích','Calculators & utilities'),k:'#c6f432',desc:L('Mã QR, kí tự đặc biệt, tỉ lệ, phần trăm','QR codes, special characters, proportions, percentages')}];
+{id:'calc',slug:L('tinh-toan','calculators'),name:L('Tính toán & tiện ích','Calculators & utilities'),k:'#c6f432',desc:L('Mã QR, kí tự đặc biệt, tỉ lệ, phần trăm','QR codes, special characters, proportions, percentages')},
+{id:'ai',slug:L('cong-cu-ai','ai-tools'),name:L('Công cụ AI','AI tools'),nav:'AI',k:'#8b5cf6',desc:L('Tìm skill, plugin, MCP cho Claude, ChatGPT, Gemini','Find skills, plugins and MCP for Claude, ChatGPT, Gemini')}];
 
 /* ---------- tools ---------- */
 const T=[];
@@ -387,6 +389,99 @@ tool('tinh-phan-tram','percentage-calculator','calc',L('Tính phần trăm','Per
 el=>{const g=i=>+el.querySelector(i).value,n=v=>isFinite(v)?(+v.toFixed(4)).toLocaleString(NUM):'—';const f=()=>{el.querySelector('#r1').textContent=n(g('#a1')*g('#b1')/100);el.querySelector('#r2').textContent=n(g('#a2')/g('#b2')*100)+'%';const d=(g('#b3')-g('#a3'))/g('#a3')*100;el.querySelector('#r3').textContent=(d>0?'+':'')+n(d)+'%'};el.oninput=f;f()},
 [L('Điền vào dòng phép tính bạn cần.','Fill in the row you need.'),L('Kết quả hiện ngay bên phải.','The result shows on the right.')]);
 
+/* ----- AI: skill, plugin, MCP finder ----- */
+// Vietnamese (no accents) task words -> English terms used by the catalog. First English term is sent to the MCP Registry.
+const AI_SYN=[
+['slide|slides|thuyet trinh|trinh chieu|powerpoint|bai giang|pitch deck|ppt|presentation|deck','pptx slides presentation powerpoint deck'],
+['word|van ban|soan thao|tai lieu|docx|bao cao|document|report','docx document word docs report'],
+['excel|bang tinh|sheet|xlsx|csv|spreadsheet','xlsx spreadsheet excel sheets csv'],
+['pdf|hoa don|scan|invoice|invoices','pdf ocr invoice'],
+['email|emails|thu dien tu|gmail|outlook|mail|hop thu|inbox','email gmail outlook inbox'],
+['lich hen|lich lam viec|lich hop|cuoc hop|meeting|meetings|dat lich|bien ban hop|google calendar|calendar','meeting calendar schedule granola zoom'],
+['thiet ke|logo|banner|poster|anh bia|giao dien|ui|ux|design','design canva figma graphics'],
+['hinh|tao anh|chinh anh|sua anh|xoa phong|anh san pham|buc anh|photoshop|hinh anh|image|images|photo','image photo adobe photoshop'],
+['video|dung phim|clip|tiktok|youtube|reels|videos','video remotion'],
+['am thanh|giong noi|doc thanh tieng|podcast|nhac|chep loi|phu de|audio|voice|transcribe','audio voice speech podcast transcription'],
+['tim kiem|tra cuu|nghien cuu|search|tin tuc|research','search research news'],
+['cao du lieu|cao web|crawl|scrape|scraper|scraping|lay du lieu web|thu thap du lieu','scraping crawl scrape extract firecrawl'],
+['trinh duyet|browser|chrome|tu dong hoa web|kiem thu web','browser playwright chrome'],
+['code|lap trinh|viet code|debug|sua loi|review code|ma nguon|python|javascript|coding','code debugging review'],
+['github|git|pull request|commit|gitlab','github git'],
+['website|trang web|landing page|wordpress|wix|lam web','website wordpress wix frontend'],
+['trien khai|deploy|hosting|may chu|ten mien|dns','deploy hosting vercel netlify cloudflare'],
+['database|co so du lieu|sql|postgres|mysql','database sql postgres'],
+['phan tich|thong ke|bieu do|dashboard|so lieu|phan tich du lieu|analytics|analyze|chart','analytics analysis dashboard charts'],
+['seo|tu khoa|xep hang|google search','seo semrush keywords ranking'],
+['viet bai|bai viet|blog|noi dung|content|copywriting|caption|writing|article','writing content blog copywriting'],
+['marketing|quang cao|ads|chien dich|tiep thi','marketing ads campaign'],
+['mang xa hoi|facebook|instagram|dang bai|social|linkedin|fanpage','social posts postiz'],
+['ban hang|crm|khach hang|lead|leads|sales|cham soc khach','crm sales leads hubspot'],
+['shop|cua hang|shopify|thuong mai dien tu|ecommerce|san pham|online store','shopify ecommerce store'],
+['thanh toan|ke toan|tai chinh|stripe|so sach|dau tu|chung khoan|payment|payments|accounting|finance','payments finance accounting quickbooks'],
+['quan ly du an|cong viec|task|tasks|jira|trello|viec can lam|todo|project management','tasks project issues jira linear asana trello'],
+['ghi chu|notion|obsidian|wiki|kien thuc|so tay|notes','notion notes obsidian knowledge wiki'],
+['chat|slack|tin nhan|telegram|discord|teams|zalo|whatsapp|messaging','slack messaging chat telegram discord'],
+['file|tep|thu muc|drive|dropbox|luu tru|dam may|files','drive files storage dropbox'],
+['bao mat|lo hong|security|ma doc|hack|an toan|vulnerability','security vulnerability'],
+['giam sat|log|loi he thong|monitor|su co|monitoring','monitoring logs errors observability'],
+['app di dong|ung dung dien thoai|ios|android|flutter|react native|mobile app','mobile ios android expo flutter'],
+['game|tro choi|unity|games','game unity'],
+['3d|mo hinh 3d|cad|in 3d','3d cad blender'],
+['phap ly|luat|hop dong|van ban phap luat|legal|contract','legal law contract'],
+['hoc tap|khoa hoc truc tuyen|giao duc|on thi|day hoc|bai tap|learning|course','learning course education'],
+['khoa hoc|sinh hoc|hoa hoc|bai bao|y te|y hoc|science|papers','science research biology chemistry literature'],
+['ban do|dia diem|map|maps|vi tri','maps location places'],
+['dich thuat|dich sang|dich van ban|dich tai lieu|phien dich|bien dich|translate|translation','translate translation'],
+['tu dong hoa|workflow|quy trinh|zapier|n8n|ket noi ung dung|automation|automate','automation workflow zapier n8n'],
+['tao skill|tao plugin|tao mcp|xay dung agent|agent|chatbot|build mcp|build agent','skill mcp agent builder'],
+['mo hinh ai|machine learning|huan luyen|hugging face','models huggingface training'],
+['tai lieu ky thuat|api|thu vien|docs|documentation','documentation docs library'],
+['tri nho|ghi nho|nho lau dai|memory','memory remember'],
+['terminal|dong lenh|may tinh|lenh|shell','terminal shell']];
+// Every trigger phrase, longest first, so "dich tai lieu" wins over "tai lieu".
+const AI_PH=AI_SYN.flatMap(([vi],g)=>vi.split('|').map(p=>[p,g])).sort((a,b)=>b[0].length-a[0].length);
+const AI_STOP=new Set('make read send write create build get find manage doc viet tao gui dang xem sua quan cong viec chay tim kiem dung cai nhanh tot nhat hon toi minh muon can lam giup cho mot cac nhung de va voi bang ban hay the nao sao viec cong cu ve tu cua co khong duoc nhu i want need to help me with a an the for of and my can how do using use some tool tools ai'.split(' '));
+const AI_PF={claude:'Claude',chatgpt:'ChatGPT',codex:'Codex',antigravity:'Antigravity',any:L('Mọi AI có MCP','Any MCP client')};
+const AI_CAT={dev:L('Lập trình','Development'),work:L('Công việc','Productivity'),comm:L('Liên lạc','Communication'),data:L('Dữ liệu','Data'),ops:L('Vận hành','Monitoring'),security:L('Bảo mật','Security'),design:L('Thiết kế','Design'),media:L('Âm thanh, video','Media'),web:L('Web','Web'),docs:L('Tài liệu','Documents'),learn:L('Học tập','Learning'),science:L('Khoa học','Science'),finance:L('Tài chính','Finance'),sales:L('Bán hàng','Sales'),marketing:'Marketing',legal:L('Pháp lý','Legal'),other:L('Khác','Other')};
+const AI_EX=EN?['make slides','read PDF invoices','send emails','design a poster','scrape a website','post to Facebook','manage tasks','query a database','edit videos','SEO']:['làm slide thuyết trình','đọc hóa đơn PDF','gửi email','thiết kế poster','cào dữ liệu web','đăng bài Facebook','quản lý công việc','truy vấn database','dựng video','SEO'];
+const aiQuery=raw=>{let s=' '+noAccent(raw.toLowerCase()).replace(/[^a-z0-9.+#]+/g,' ')+' ';const hit=new Set;for(const [p,g] of AI_PH)if(s.includes(' '+p+' ')){hit.add(g);s=s.split(' '+p+' ').join('  ')}const gr=[...hit].sort((a,b)=>a-b).map(g=>AI_SYN[g][1].split(' '));const tk=[...new Set(s.trim().split(/\s+/).filter(w=>w.length>2&&!AI_STOP.has(w)))];return{tk,gr,ex:[...new Set(gr.flat())]}};
+const aiUrl=u=>/^https?:\/\//.test(u||'')?u:'';
+const aiCard=(x,live)=>{const u=aiUrl(x.u),i=x.i||'';return `<div class="aic"><div class="aih"><b>${esc(x.n)}</b>${(x.t||[]).map(t=>`<span class="tg t-${t}">${t=='mcp'?'MCP':t=='skill'?'Skill':'Plugin'}</span>`).join('')}</div><p>${esc(!EN&&x.dv||x.d||'')}</p><div class="aim">${(x.p||[]).map(p=>`<span class="pf">${AI_PF[p]||esc(p)}</span>`).join('')}<span>${esc([x.by,AI_CAT[x.c]].filter(Boolean).join(' · '))}</span>${live?`<span class="warn">${L('Chưa kiểm duyệt','Unvetted')}</span>`:''}</div><div class="aia">${i?`<code title="${esc(/^https?:/.test(i)?L('Địa chỉ máy chủ MCP','MCP server URL'):L('Lệnh cài','Install command'))}">${esc(i)}</code><button data-v="${esc(i)}">${L('Chép','Copy')}</button>`:''}${u?`<a href="${esc(u)}" target="_blank" rel="noopener nofollow">${L('Chi tiết','Details')} ↗</a>`:''}</div></div>`};
+const aiLinks=term=>{const q=encodeURIComponent(term||'');return [['Claude: '+L('Kết nối & plugin','Connectors & plugins'),'https://claude.com/connectors'],['ChatGPT Apps','https://chatgpt.com/apps'],['Antigravity Marketplace','https://antigravity.google/docs/marketplace'],['Gemini CLI Extensions','https://geminicli.com/extensions/'+(q?'?name='+q:'')],['MCP Registry','https://registry.modelcontextprotocol.io/'],['Smithery','https://smithery.ai/'],['Glama MCP','https://glama.ai/mcp/servers'],['PulseMCP','https://www.pulsemcp.com/servers'],['skills.sh','https://skills.sh/'],['GitHub: '+L('skill','skills'),'https://github.com/search?type=repositories&q='+encodeURIComponent((term||'')+' agent skills')],['GitHub: MCP','https://github.com/search?type=repositories&q='+encodeURIComponent((term||'')+' mcp server')]].map(([n,u])=>`<a href="${esc(u)}" target="_blank" rel="noopener nofollow">${esc(n)} ↗</a>`).join('')};
+tool('tim-skill-ai','ai-skill-finder','ai',L('Tìm skill, plugin, MCP cho AI','AI skill, plugin & MCP finder'),L('Gõ việc bạn muốn AI làm, tìm ngay skill, plugin và máy chủ MCP phù hợp cho Claude, ChatGPT, Codex, Google Antigravity và Gemini, kèm lệnh cài.','Describe the job you want AI to do and find matching skills, plugins and MCP servers for Claude, ChatGPT, Codex, Google Antigravity and Gemini, with install commands.'),'tim skill plugin mcp ai claude chatgpt gemini antigravity codex cursor connector ket noi tien ich mo rong extension agent skills marketplace cho plugin may chu mcp server finder directory',
+`<label for="aq">${L('Bạn muốn AI làm việc gì?','What do you want AI to do?')}</label><div class="row"><input id="aq" type="text" autocomplete="off" placeholder="${L('Ví dụ: làm slide thuyết trình, đọc hóa đơn PDF, đăng bài Facebook…','e.g. make slides, read PDF invoices, post to Facebook…')}"><button class="pri" id="ago" style="flex:0 0 auto">${L('Tìm','Search')}</button></div>
+<div class="exs" id="aex">${AI_EX.map(x=>`<button>${x}</button>`).join('')}</div>
+<div class="ai-f"><div><label>${L('Dùng cho','Works with')}</label><div class="tabs" id="apf"><button class="on" data-v="">${L('Tất cả','All')}</button><button data-v="claude">Claude</button><button data-v="chatgpt">ChatGPT</button><button data-v="codex">Codex</button><button data-v="antigravity">Antigravity / Gemini</button></div></div><div><label>${L('Loại','Type')}</label><div class="tabs" id="atf"><button class="on" data-v="">${L('Tất cả','All')}</button><button data-v="skill">Skill</button><button data-v="plugin">Plugin</button><button data-v="mcp">MCP</button></div></div></div>
+<p class="note" id="ast" aria-live="polite">${L('Đang tải danh mục…','Loading the catalog…')}</p><div class="ai-list" id="ao"></div><div class="btns" style="justify-content:center"><button id="amore" hidden>${L('Xem thêm','Show more')}</button></div>
+<h2 class="h3" id="alh" hidden>${L('Thêm từ MCP Registry chính thức','More from the official MCP Registry')}</h2><p class="note" id="aln" hidden>${L('Kết quả trực tiếp, do nhà phát triển tự đăng và chưa được kiểm duyệt. Hãy đọc kỹ trước khi cài: máy chủ MCP có thể đọc dữ liệu và chạy lệnh thay bạn.','Live results, self-published by developers and not vetted. Read before installing: an MCP server can read your data and run actions for you.')}</p><div class="ai-list" id="alive"></div>
+<h2 class="h3">${L('Tìm tiếp ở các kho khác','Keep searching elsewhere')}</h2><div class="alinks" id="alk">${aiLinks('')}</div>`,
+el=>{const g=i=>el.querySelector(i),q=g('#aq');let DB=null,pf='',tf='',shown=24,last='',live={},timer;
+ const src=(document.querySelector('script[src*="/assets/app.js"]')||{}).src||'',ver=(src.split('v=')[1]||'');
+ const prep=x=>{x.h=noAccent([x.n,x.d,x.dv,x.k,x.by,AI_CAT[x.c],(x.t||[]).join(' ')].filter(Boolean).join(' ').toLowerCase());x.nl=noAccent(x.n.toLowerCase());return x};
+ const ok=x=>(!pf||x.p.includes(pf)||x.p.includes('any'))&&(!tf||x.t.includes(tf));
+ const re=w=>new RegExp('(^|[^a-z0-9])'+w.replace(/[.+#]/g,'\\$&')+'(e?s)?($|[^a-z0-9])');
+ const run=()=>{if(!DB)return;const {tk,gr,ex}=aiQuery(q.value),T1=tk.map(re),G=gr.map(a=>a.map(re));
+  let list=DB.items.filter(ok).map((x,i)=>{let s=0,n=0;for(const r of T1){const v=r.test(x.nl)?5:r.test(x.h)?2:0;s+=v;n+=!!v}for(const g of G){let m=0,c=0;g.forEach((r,j)=>{const w=j?1:2,v=r.test(x.nl)?3*w:r.test(x.h)?1.5*w:0;if(v)c++;m=Math.max(m,v)});s+=m+(c>1?(c-1)*.6:0);n+=!!m}return[x,s*n,i]});
+  if(T1.length||G.length)list=list.filter(r=>r[1]>0).sort((a,b)=>b[1]-a[1]||a[2]-b[2]);
+  g('#ao').innerHTML=list.slice(0,shown).map(r=>aiCard(r[0])).join('')||`<p class="note">${L('Chưa thấy mục phù hợp trong danh mục. Thử từ khóa khác, hoặc xem kết quả từ MCP Registry và các kho bên dưới.','Nothing matched in the catalog. Try other words, or see the MCP Registry results and the directories below.')}</p>`;
+  g('#amore').hidden=list.length<=shown;
+  g('#ast').textContent=q.value.trim()?L(`Tìm thấy ${list.length} mục phù hợp.`,`${list.length} matches.`)+(ex.length?' '+L('Đã hiểu thành: ','Also searched for: ')+ex.slice(0,6).join(', ')+'.':''):L(`${DB.count} skill, plugin và máy chủ MCP, cập nhật ${DB.updated}. Gõ việc bạn cần để lọc.`,`${DB.count} skills, plugins and MCP servers, updated ${DB.updated}. Type a task to filter.`);
+  const term=ex[0]||tk.find(w=>/^[a-z0-9]+$/.test(w))||'';g('#alk').innerHTML=aiLinks(term);
+  clearTimeout(timer);if(term&&term!=last&&tf!='skill'&&tf!='plugin')timer=setTimeout(()=>liveSearch(term),500);else if(!term){last='';g('#alive').innerHTML='';g('#alh').hidden=g('#aln').hidden=true}};
+ const liveSearch=async term=>{last=term;g('#alh').hidden=g('#aln').hidden=false;const o=g('#alive');o.innerHTML=`<p class="note">${L('Đang tìm','Searching')} “${esc(term)}”…</p>`;
+  try{live[term]??=await fetch('https://registry.modelcontextprotocol.io/v0/servers?version=latest&limit=12&search='+encodeURIComponent(term)).then(r=>{if(!r.ok)throw 0;return r.json()});if(last!=term)return;
+   const xs=(live[term].servers||[]).map(({server:s})=>{const rm=(s.remotes||[])[0],pk=(s.packages||[])[0];return{n:s.title||s.name,d:s.description,t:['mcp'],p:['any'],by:s.name.split('/')[0],u:s.websiteUrl||(s.repository||{}).url||'',i:rm?rm.url:pk?(pk.registryType=='npm'?'npx -y '+pk.identifier:pk.registryType=='pypi'?'uvx '+pk.identifier:pk.registryType=='oci'?'docker run -i '+pk.identifier:pk.identifier):''}});
+   o.innerHTML=xs.map(x=>aiCard(x,1)).join('')||`<p class="note">${L('MCP Registry không có kết quả cho','No MCP Registry results for')} “${esc(term)}”.</p>`}
+  catch(e){if(last==term){delete live[term];o.innerHTML=`<p class="note">${L('Không kết nối được MCP Registry, thử lại sau.','Could not reach the MCP Registry, try again later.')}</p>`}}};
+ const seg=(id,set)=>g(id).onclick=e=>{const b=e.target.closest('button');if(!b)return;g(id).querySelectorAll('button').forEach(x=>x.classList.toggle('on',x==b));set(b.dataset.v);shown=24;run()};
+ seg('#apf',v=>pf=v);seg('#atf',v=>tf=v);
+ q.oninput=()=>{shown=24;run()};q.onkeydown=e=>{if(e.key=='Enter')run()};g('#ago').onclick=run;
+ g('#aex').onclick=e=>{const b=e.target.closest('button');if(b){q.value=b.textContent;shown=24;run()}};
+ g('#amore').onclick=()=>{shown+=24;run()};
+ el.addEventListener('click',e=>{const b=e.target.closest('.aia button');if(b)copy(b.dataset.v)});
+ fetch('/assets/ai-catalog.json?v='+ver).then(r=>r.json()).then(d=>{d.items.forEach(prep);DB=d;const p=new URLSearchParams(location.search).get('q');if(p)q.value=p;run()}).catch(()=>g('#ast').textContent=L('Không tải được danh mục, hãy tải lại trang.','Could not load the catalog, please reload.'))},
+[L('Gõ việc bạn muốn AI làm, viết tiếng Việt bình thường, ví dụ “làm slide thuyết trình” hay “đọc hóa đơn PDF”.','Type the job you want AI to do in plain words, such as “make slides” or “read PDF invoices”.'),L('Lọc theo AI bạn dùng (Claude, ChatGPT, Codex, Antigravity) và theo loại: skill, plugin hay MCP.','Filter by the AI you use (Claude, ChatGPT, Codex, Antigravity) and by type: skill, plugin or MCP.'),L('Bấm Chép để lấy lệnh cài hoặc địa chỉ máy chủ MCP, bấm Chi tiết để mở trang gốc.','Press Copy for the install command or MCP server URL, or Details to open the source page.'),L('Chưa thấy? Xem kết quả trực tiếp từ MCP Registry và các kho khác ở cuối trang.','Nothing yet? See the live MCP Registry results and other directories at the bottom.')]);
+
 T.sort((a,b)=>(PDF_FIRST.indexOf(a.id)+1||99)-(PDF_FIRST.indexOf(b.id)+1||99));
 /* ---------- views (pure: also used by scripts/build.js) ---------- */
 const byId=Object.fromEntries(T.map(t=>[t.id,t]));
@@ -402,7 +497,7 @@ const GLOBE=`<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="cur
 const header=(active,langs)=>`<header class="top"><div class="wrap bar">
 <a class="logo" href="${P}/">${LOGO}<span>${BRAND}</span></a>
 <div class="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><input id="q" type="text" placeholder="${L('Tìm công cụ…','Search tools…')}" autocomplete="off" aria-label="${L('Tìm công cụ','Search tools')}"><div class="sugg" id="sugg"></div></div>
-<nav class="cats">${CATS.map(c=>`<a href="${catUrl(c)}" class="k-${c.id} ${c.id==active?'on':''}"><i></i>${c.name}</a>`).join('')}</nav>
+<nav class="cats">${CATS.map(c=>`<a href="${catUrl(c)}" class="k-${c.id} ${c.id==active?'on':''}"><i></i>${c.nav||c.name}</a>`).join('')}</nav>
 <details class="lang"><summary aria-label="${L('Đổi ngôn ngữ','Change language')}" title="${L('Ngôn ngữ','Language')}">${GLOBE}<span>${LANG.toUpperCase()}</span></summary><div class="menu">${langs.map(x=>`<a href="${x.url}" hreflang="${x.lang}" lang="${x.lang}" class="${x.lang==LANG?'on':''}"${x.lang==LANG?' aria-current="true"':''}><b>${x.lang.toUpperCase()}</b>${x.label}</a>`).join('')}</div></details>
 </div></header>`;
 const footer=()=>`<footer><div class="wrap">
