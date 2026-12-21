@@ -18,7 +18,10 @@ fs.writeFileSync(path.join(out, 'assets/app.js'), js);
 fs.writeFileSync(path.join(out, 'assets/app.css'), css);
 for (const f of fs.readdirSync(path.join(root, 'src/vendor'))) fs.copyFileSync(path.join(root, 'src/vendor', f), path.join(out, 'assets/vendor', f));
 fs.copyFileSync(path.join(root, 'src/favicon.svg'), path.join(out, 'favicon.svg'));
-const v = crypto.createHash('md5').update(js + css).digest('hex').slice(0, 8);
+// Danh mục cho công cụ Tìm skill, plugin, MCP (cập nhật bằng node scripts/ai-catalog.js)
+const aiCatalog = fs.readFileSync(path.join(root, 'src/data/ai-catalog.json'), 'utf8');
+fs.writeFileSync(path.join(out, 'assets/ai-catalog.json'), aiCatalog);
+const v = crypto.createHash('md5').update(js + css + aiCatalog).digest('hex').slice(0, 8);
 
 // Load src/app.js once per language.
 const appFor = lang => {

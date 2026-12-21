@@ -35,7 +35,13 @@ npm run dev      # cần Node 18+, mở http://localhost:3000
 
 Gọi `tool(id, slugTiengAnh, nhóm, tên, mô tả, từ khóa, html, bind, các bước)` trong `src/app.js`, rồi chạy `npm run build`.
 
-Nhóm: `pdf`, `web`, `txt`, `dev`, `calc`.
+Nhóm: `pdf`, `web`, `txt`, `dev`, `calc`, `ai`.
+
+## Danh mục cho công cụ Tìm skill, plugin, MCP
+
+- `src/data/ai-curated.json`: phần viết tay (máy chủ MCP phổ biến có mô tả tiếng Việt, chợ plugin Google Antigravity).
+- `npm run ai-catalog`: tải chợ plugin Claude Code, kho skill Anthropic, chợ plugin OpenAI, gộp với phần viết tay thành `src/data/ai-catalog.json`. Cần mạng. Chạy lại khi muốn cập nhật, rồi `npm run build` và commit.
+- `npm run build` chép tệp đó sang `public/assets/ai-catalog.json`; trình duyệt tải và lọc tại chỗ, chỉ gửi một từ khóa tiếng Anh tới MCP Registry chính thức để lấy kết quả trực tiếp.
 
 ## Thêm ngôn ngữ mới
 
