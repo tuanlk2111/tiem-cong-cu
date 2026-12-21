@@ -8,6 +8,7 @@ const L=(vi,en)=>EN?en:vi;
 const P=EN?'/en':'';
 const V='/assets/vendor/';
 const BRAND=L('Tiệm Công Cụ','TiemTool');
+const EMAIL='tiemtool2026@gmail.com';
 const NUM=L('vi-VN','en-US');
 
 const $=s=>document.querySelector(s);
@@ -504,7 +505,7 @@ const footer=()=>`<footer><div class="wrap">
 <div class="fbrand"><a class="logo" href="${P}/">${LOGO}<span>${BRAND}</span></a><p>${L('Công cụ web miễn phí, chạy ngay trong trình duyệt của bạn. Tệp và dữ liệu bạn nhập không rời khỏi máy.','Free web tools that run right in your browser. Your files and what you type never leave your device.')}</p></div>
 <div><b>${L('Nhóm công cụ','Categories')}</b>${CATS.map(c=>`<a href="${catUrl(c)}">${c.name}</a>`).join('')}</div>
 <div><b>${L('Dùng nhiều','Popular')}</b>${POPULAR.map(i=>`<a href="${url(byId[i])}">${byId[i].name}</a>`).join('')}</div>
-<div><b>${L('Về trang','About')}</b><a href="${P}/${L('gioi-thieu','about')}/">${L('Giới thiệu','About us')}</a><a href="${P}/${L('gioi-thieu','about')}/#privacy">${L('Quyền riêng tư','Privacy')}</a><a href="${P}/${L('gioi-thieu','about')}/#feedback">${L('Góp ý','Feedback')}</a></div>
+<div><b>${L('Về trang','About')}</b><a href="${P}/${L('gioi-thieu','about')}/">${L('Giới thiệu','About us')}</a><a href="${P}/${L('gioi-thieu','about')}/#privacy">${L('Quyền riêng tư','Privacy')}</a><a href="${P}/${L('gioi-thieu','about')}/#feedback">${L('Liên hệ và góp ý','Contact and feedback')}</a><a href="${P}/${L('gioi-thieu','about')}/#request">${L('Yêu cầu công cụ','Request a tool')}</a><a href="mailto:${EMAIL}">${EMAIL}</a></div>
 </div><div class="wrap fine">© ${BRAND} | ${L('Làm tại Việt Nam','Made in Vietnam')}</div></footer><div class="toast" id="toast" role="status"></div>`;
 const searchBox=()=>`<form class="bigsearch" onsubmit="return false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><input id="q2" type="text" placeholder="${L('Bạn cần làm gì? Ví dụ: PDF sang Word','What do you need? e.g. PDF to Word')}" aria-label="${L('Tìm công cụ','Search tools')}"></form>`;
 const bentoTile=(t,big)=>`<a class="tile k-${t.cat} ${big?'big':''}" href="${url(t)}">${fmt(t)||`<span class="ic">${ICON[t.cat]}</span>`}<b>${t.name}</b>${big?`<span>${t.desc}</span>`:''}<em>${L('Dùng ngay','Open')} →</em></a>`;
@@ -518,7 +519,26 @@ function homeHTML(cat){
  ${list.map(c=>`<section class="sec"><div class="wrap"><div class="sh"><h2><i class="dot k-${c.id}"></i>${cat?L('Tất cả công cụ','All tools'):c.name}</h2>${cat?'':`<a href="${catUrl(c)}">${L('Xem nhóm','View group')} →</a>`}</div><div class="grid">${T.filter(t=>t.cat==c.id).map(card).join('')}</div></div></section>`).join('')}
  ${cat?'':`<section class="why"><div class="wrap"><div><b>${L('Miễn phí','Free')}</b><span>${L('Dùng thoải mái, không giới hạn số lần.','Use as much as you like, no limits.')}</span></div><div><b>${L('Riêng tư','Private')}</b><span>${L('Tệp được xử lý ngay trên máy bạn, không tải lên đâu cả.','Files are processed on your device and never uploaded.')}</span></div><div><b>${L('Không đăng ký','No sign-up')}</b><span>${L('Mở trang là dùng được ngay, cả trên điện thoại.','Open a page and start, on your phone too.')}</span></div></div></section>`}`;
 }
-const aboutHTML=()=>`<section class="hero cat k-txt"><div class="wrap"><div class="crumb"><a href="${P}/">${L('Trang chủ','Home')}</a></div><h1>${L('Giới thiệu','About us')}</h1></div></section><div class="wrap prose-w"><p>${L('Tiệm Công Cụ là bộ công cụ web miễn phí. Mọi công cụ chạy hoàn toàn trên trình duyệt của bạn: văn bản, mật khẩu hay tệp PDF, Word, Excel bạn mở không được gửi lên máy chủ nào.','TiemTool is a free set of web tools. Every tool runs entirely in your browser: the text, passwords and PDF, Word or Excel files you open are never sent to any server.')}</p><h2 id="privacy">${L('Quyền riêng tư','Privacy')}</h2><p>${L('Trang chỉ lưu danh sách công cụ bạn vừa dùng ngay trên máy của bạn để tiện mở lại. Bạn có thể xóa bằng cách xóa dữ liệu trang web trong trình duyệt.','The site only keeps a list of the tools you used recently, on your own device, so you can reopen them. Clear your browser’s site data to remove it.')}</p><h2 id="feedback">${L('Góp ý','Feedback')}</h2><p>${L('Bạn muốn có thêm công cụ nào? Hãy gửi góp ý cho chúng tôi.','Want another tool? Send us your ideas.')}</p></div>`;
+const aboutHTML=()=>`<section class="hero cat k-txt"><div class="wrap"><div class="crumb"><a href="${P}/">${L('Trang chủ','Home')}</a></div><h1>${L('Giới thiệu và liên hệ','About and contact')}</h1></div></section><div class="wrap prose-w"><p>${L('Tiệm Công Cụ là bộ công cụ web miễn phí. Mọi công cụ chạy hoàn toàn trên trình duyệt của bạn: văn bản, mật khẩu hay tệp PDF, Word, Excel bạn mở không được gửi lên máy chủ nào.','TiemTool is a free set of web tools. Every tool runs entirely in your browser: the text, passwords and PDF, Word or Excel files you open are never sent to any server.')}</p><h2 id="privacy">${L('Quyền riêng tư','Privacy')}</h2><p>${L('Trang chỉ lưu danh sách công cụ bạn vừa dùng ngay trên máy của bạn để tiện mở lại. Bạn có thể xóa bằng cách xóa dữ liệu trang web trong trình duyệt.','The site only keeps a list of the tools you used recently, on your own device, so you can reopen them. Clear your browser’s site data to remove it.')}</p><h2 id="feedback">${L('Liên hệ và góp ý','Contact and feedback')}</h2><p>${L('Bạn thấy một bài viết chưa đúng, một công cụ chạy lỗi, hay có ý tưởng để trang tốt hơn? Hãy viết cho chúng tôi, mọi thư đều được đọc và trả lời.','Spotted a mistake in an article, a tool that misbehaves, or an idea to make the site better? Write to us: every message is read and answered.')}</p>
+<div class="contact"><span class="ic">@</span><div><small>${L('Email liên hệ','Contact email')}</small><a href="mailto:${EMAIL}" id="ct-mail">${EMAIL}</a></div><div class="btns"><button id="ct-copy">${L('Sao chép email','Copy email')}</button><a class="btn pri" href="mailto:${EMAIL}?subject=${encodeURIComponent(L('[Góp ý] Tiệm Công Cụ','[Feedback] TiemTool'))}">${L('Gửi góp ý','Send feedback')}</a></div></div>
+<h2 id="request">${L('Yêu cầu công cụ mới','Request a new tool')}</h2><p>${L('Cần một công cụ mà trang chưa có? Mô tả việc bạn muốn làm, chúng tôi sẽ cân nhắc làm nó. Những yêu cầu được nhiều người cần sẽ được ưu tiên.','Need a tool we don’t have yet? Describe what you want to do and we’ll look into building it. Requests that many people need go first.')}</p>
+<form class="panel req" id="req" novalidate><div class="fl"><label for="rq-name">${L('Tên công cụ bạn cần','Tool you need')} *</label><input type="text" id="rq-name" maxlength="120" required placeholder="${L('Ví dụ: Gộp nhiều tệp PDF thành một','e.g. Merge several PDF files into one')}"></div>
+<div class="fl"><label for="rq-desc">${L('Bạn muốn công cụ làm gì?','What should it do?')} *</label><textarea id="rq-desc" maxlength="3000" required placeholder="${L('Bạn đưa vào gì, muốn nhận lại gì, dùng vào việc gì…','What you put in, what you want back, what it’s for…')}"></textarea></div>
+<div class="row"><div><label for="rq-ref">${L('Trang tương tự (nếu có)','Similar site (optional)')}</label><input type="url" id="rq-ref" placeholder="https://"></div><div><label for="rq-mail">${L('Email của bạn (để chúng tôi báo khi xong)','Your email (so we can tell you when it’s ready)')}</label><input type="email" id="rq-mail" autocomplete="email" placeholder="ban@email.com"></div></div>
+<p class="note" id="rq-err" role="alert"></p>
+<div class="btns"><button class="pri" type="submit">${L('Gửi yêu cầu','Send request')}</button><button type="button" id="rq-copy">${L('Sao chép nội dung','Copy request')}</button></div>
+<p class="note">${L(`Nút Gửi mở ứng dụng email của bạn với nội dung đã điền sẵn, gửi tới ${EMAIL}. Nếu máy bạn chưa cài ứng dụng email, hãy bấm Sao chép nội dung rồi dán vào thư gửi tới địa chỉ trên. Email của bạn chỉ dùng để trả lời yêu cầu này.`,`Send opens your email app with everything filled in, addressed to ${EMAIL}. If no email app is set up, use Copy request and paste it into a message to that address. Your email is only used to reply to this request.`)}</p></form></div>`;
+function bindContact(){
+ const g=s=>document.getElementById(s);
+ g('ct-copy').onclick=()=>copy(EMAIL);
+ const f=g('req'),err=g('rq-err');
+ const text=()=>{const n=g('rq-name').value.trim(),d=g('rq-desc').value.trim(),r=g('rq-ref').value.trim(),m=g('rq-mail').value.trim();
+  if(!n||!d){err.textContent=L('Hãy điền tên công cụ và mô tả việc cần làm.','Please fill in the tool name and what it should do.');(n?g('rq-desc'):g('rq-name')).focus();return null}
+  err.textContent='';
+  return{subject:L('[Yêu cầu công cụ] ','[Tool request] ')+n,body:[L('Công cụ: ','Tool: ')+n,L('Mô tả:','Description:')+'\n'+d,r&&L('Trang tương tự: ','Similar site: ')+r,m&&L('Email liên hệ: ','Reply to: ')+m,L('Gửi từ trang: ','Sent from: ')+location.href].filter(Boolean).join('\n\n')}};
+ f.onsubmit=e=>{e.preventDefault();const t=text();if(t)location.href=`mailto:${EMAIL}?subject=${encodeURIComponent(t.subject)}&body=${encodeURIComponent(t.body)}`};
+ g('rq-copy').onclick=()=>{const t=text();if(t)copy(`${L('Gửi tới','To')}: ${EMAIL}\n${L('Tiêu đề','Subject')}: ${t.subject}\n\n${t.body}`)};
+}
 function toolHTML(t){
  const c=catOf(t.cat);
  return `<section class="hero tool k-${t.cat}"><div class="wrap"><div class="crumb"><a href="${P}/">${L('Trang chủ','Home')}</a><span>/</span><a href="${catUrl(c)}">${c.name}</a></div><div class="th"><span class="ic big">${ICON[t.cat]}</span><div><h1>${t.name}</h1><p class="sub">${t.desc}</p></div>${fmt(t)}</div></div></section><div class="wrap"><div class="panel k-${t.cat}" id="tool">${t.html}</div><div class="how"><div class="steps"><h2>${L('Cách dùng','How to use')}</h2><ol>${t.steps.map(s=>`<li>${s}</li>`).join('')}</ol></div><div><h2>${L('Công cụ liên quan','Related tools')}</h2><div class="side">${T.filter(x=>x.cat==t.cat&&x.id!=t.id).slice(0,4).map(card).join('')}</div></div></div></div>`;
@@ -527,6 +547,7 @@ function toolHTML(t){
 /* ---------- browser ---------- */
 if(typeof document!=='undefined'){
  const page=document.body.dataset.page||'';
+ if(page=='about')bindContact();
  if(byId[page]){byId[page].bind($('#tool'));store.set('recent',[page,...store.get('recent',[]).filter(i=>i!=page)].slice(0,8))}
  const rc=$('#recent');if(rc){const rec=store.get('recent',[]).filter(i=>byId[i]);if(rec.length)rc.innerHTML=`<section class="recentw"><div class="wrap"><h2>${L('Bạn vừa dùng','Recently used')}</h2><div class="recent">${rec.map(i=>`<a href="${url(byId[i])}">${byId[i].name}</a>`).join('')}</div></div></section>`}
  const q=$('#q'),sg=$('#sugg');let sel=0,hits=[];
@@ -537,5 +558,5 @@ if(typeof document!=='undefined'){
  document.addEventListener('keydown',e=>{if(e.key=='Escape')document.querySelectorAll('details.lang[open]').forEach(d=>{d.open=false;d.querySelector('summary').focus()})});
  const q2=$('#q2');if(q2)q2.oninput=()=>{q.value=q2.value;q.dispatchEvent(new Event('input'));q.focus()};
 }
-if(typeof module!=='undefined')module.exports={LANG,BRAND,T,CATS,byId,catOf,url,catUrl,header,footer,homeHTML,aboutHTML,toolHTML,esc};
+if(typeof module!=='undefined')module.exports={LANG,BRAND,EMAIL,T,CATS,byId,catOf,url,catUrl,header,footer,homeHTML,aboutHTML,toolHTML,esc};
 }

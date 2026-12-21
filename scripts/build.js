@@ -76,7 +76,7 @@ for (const lang of LANGS) {
     body: A.homeHTML(null) });
   for (const c of A.CATS) put('cat-' + c.id, lang, { url: A.catUrl(c), pageId: 'cat-' + c.id, active: c.id, title: `${c.name} | ${A.BRAND}`, desc: c.desc + '.', body: A.homeHTML(c.id) });
   for (const t of A.T) put(t.id, lang, { url: A.url(t), pageId: t.id, active: t.cat, title: en ? `${t.name} Online Free | ${A.BRAND}` : `${t.name} trực tuyến miễn phí | ${A.BRAND}`, desc: t.desc, body: A.toolHTML(t) });
-  put('about', lang, { url: `${P}/${en ? 'about' : 'gioi-thieu'}/`, pageId: 'about', title: `${en ? 'About' : 'Giới thiệu'} | ${A.BRAND}`, desc: en ? `About ${A.BRAND} and privacy.` : `Về ${A.BRAND} và quyền riêng tư.`, body: A.aboutHTML() });
+  put('about', lang, { url: `${P}/${en ? 'about' : 'gioi-thieu'}/`, pageId: 'about', title: `${en ? 'About and contact' : 'Giới thiệu và liên hệ'} | ${A.BRAND}`, desc: en ? `About ${A.BRAND}, privacy, contact email and tool requests.` : `Về ${A.BRAND}, quyền riêng tư, email liên hệ và gửi yêu cầu công cụ mới.`, body: A.aboutHTML() });
 }
 
 for (const key in pages) for (const lang in pages[key]) {
@@ -89,6 +89,7 @@ for (const key in pages) for (const lang in pages[key]) {
   const t = A.byId[key];
   if (t) { const c = A.catOf(t.cat); crumbs.push([c.name, A.catUrl(c)], [t.name, p.url]);
     p.ld.push({ '@context': 'https://schema.org', '@type': 'WebApplication', name: t.name, url: site + p.url, description: p.desc, applicationCategory: 'UtilitiesApplication', operatingSystem: 'Any', browserRequirements: 'Requires JavaScript', inLanguage: lang, isAccessibleForFree: true, offers: { '@type': 'Offer', price: '0', priceCurrency: lang === 'vi' ? 'VND' : 'USD' } }); }
+  if (key === 'about') p.ld.push({ '@context': 'https://schema.org', '@type': 'Organization', name: A.BRAND, url: site + home.url, email: A.EMAIL, contactPoint: { '@type': 'ContactPoint', contactType: 'customer support', email: A.EMAIL, availableLanguage: ['Vietnamese', 'English'] } });
   if (key === 'home') p.ld.push({ '@context': 'https://schema.org', '@type': 'WebSite', name: A.BRAND, url: site + p.url, inLanguage: lang });
   if (crumbs.length > 1) p.ld.push({ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: crumbs.map(([n, u], i) => ({ '@type': 'ListItem', position: i + 1, name: n, item: site + u })) });
 }
