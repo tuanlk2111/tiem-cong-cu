@@ -30,7 +30,7 @@ Khi bạn mở một trang công cụ, trình duyệt tải về phần mã củ
 - **Không tải tệp và văn bản lên máy chủ.** Nội dung bạn nhập hoặc chọn chỉ được xử lý trên thiết bị của bạn.
 - **Không yêu cầu tài khoản**, nên chúng tôi không có email, tên hay mật khẩu của bạn. Nếu bạn chủ động viết thư góp ý hay yêu cầu công cụ, địa chỉ email của bạn chỉ được dùng để trả lời thư đó.
 - **Lưu cục bộ danh sách công cụ vừa dùng.** Trang chỉ ghi nhớ những công cụ bạn mở gần đây, ngay trong bộ nhớ trình duyệt trên máy bạn, để bạn mở lại nhanh hơn. Bạn có thể xóa bằng cách xóa dữ liệu trang web trong cài đặt trình duyệt.
-- **Thống kê truy cập bằng Google Analytics.** Trang dùng Google Analytics, tải qua Google Tag Manager, để biết trang nào được xem nhiều. Google có thể đặt cookie và nhận thông tin như địa chỉ trang, loại thiết bị, trình duyệt và khu vực gần đúng. Chúng tôi không gửi văn bản, mật khẩu hay tệp bạn xử lý trong công cụ tới dịch vụ này.
+- **Thống kê truy cập bằng Google Analytics.** Trang dùng Google Analytics để biết trang nào được xem nhiều. Google có thể đặt cookie và nhận thông tin như địa chỉ trang, loại thiết bị, trình duyệt và khu vực gần đúng. Chúng tôi không gửi văn bản, mật khẩu hay tệp bạn xử lý trong công cụ tới dịch vụ này.
 - **Nhật ký kỹ thuật của dịch vụ lưu trữ.** Như mọi trang web, máy chủ phân phối trang có thể ghi lại thông tin kỹ thuật thông thường của yêu cầu truy cập (như địa chỉ trang được mở và thời gian) để vận hành và chống lạm dụng. Những nhật ký này không chứa nội dung bạn xử lý trong công cụ.
 - **Giọng đọc văn bản** do trình duyệt và hệ điều hành của bạn cung cấp. Một số giọng "trực tuyến" của trình duyệt có thể được nhà cung cấp trình duyệt xử lý theo chính sách riêng của họ.
 

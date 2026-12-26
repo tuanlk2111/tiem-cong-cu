@@ -31,9 +31,9 @@ npm run dev      # cần Node 18+, mở http://localhost:3000
 Đang **mở** cho Google lập chỉ mục từ 2026-12-18 (`"noindex": false`). Muốn chặn lại: đặt `"noindex": true` (tạo `robots.txt` Disallow và thẻ `noindex`), có thể thêm header `X-Robots-Tag: noindex, nofollow` trong `vercel.json`.
 
 
-## Google Tag Manager / Analytics
+## Google Analytics
 
-Mã container nằm ở `gtmId` trong `site.config.json`; `scripts/build.js` chèn vào `<head>` của mọi trang. Để trống (`""`) thì không chèn. Thẻ Google Analytics 4 (`G-...`) cấu hình và xuất bản trong Tag Manager, không nằm trong mã nguồn.
+Mã Google Analytics 4 (`G-...`) nằm ở `googleTagId` trong `site.config.json`; `scripts/build.js` chèn vào `<head>` của mọi trang. Để trống (`""`) thì không chèn.
 
 ## Thêm công cụ mới
 
