@@ -4,6 +4,15 @@ const root = path.join(__dirname, '..');
 const cfg = JSON.parse(fs.readFileSync(path.join(root, 'site.config.json'), 'utf8'));
 const site = (process.env.SITE_URL || cfg.siteUrl).replace(/\/$/, '');
 const noindex = process.env.NOINDEX ? process.env.NOINDEX === '1' : !!cfg.noindex;
+// Google Analytics: đổi mã ở "googleTagId" trong site.config.json, để trống thì không chèn.
+const tagId = cfg.googleTagId || '';
+if (tagId && !/^(G|GTM)-[A-Z0-9]+$/.test(tagId)) throw new Error(`googleTagId không hợp lệ: ${tagId}`);
+const tagHead = tagId ? `<script async src="https://www.googletagmanager.com/gtm.js?id=${tagId}"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>\n` : '';
 const LANGS = ['vi', 'en'];
 // Tên hiển thị của từng ngôn ngữ trong trình đơn (thêm ngôn ngữ mới ở đây và trong src/app.js)
 const LANG_NAMES = { vi: 'Tiếng Việt', en: 'English' };
@@ -101,7 +110,7 @@ const render = (lang, p, alts) => {
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>${e(p.title)}</title>
+${tagHead}<title>${e(p.title)}</title>
 <meta name="description" content="${e(p.desc)}">
 <meta name="robots" content="${noindex ? 'noindex, nofollow' : 'index, follow, max-image-preview:large, max-snippet:-1'}">\n<link rel="canonical" href="${site}${p.url}">
 ${Object.entries(alts).map(([l, a]) => `<link rel="alternate" hreflang="${l}" href="${site}${a.url}">`).join('\n')}

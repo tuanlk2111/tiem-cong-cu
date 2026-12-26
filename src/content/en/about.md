@@ -30,6 +30,7 @@ When you open a tool page, your browser downloads the code for that tool. From t
 - **No uploads of files or text.** Whatever you enter or choose is processed only on your device.
 - **No accounts**, so we do not have your email, name or password. If you choose to email us feedback or a tool request, your address is only used to reply to that message.
 - **Recently used tools are remembered locally.** The site keeps a short list of the tools you opened recently in your browser's storage on your device, so you can get back to them quickly. Clear your browser's site data to remove it.
+- **Visit statistics with Google Analytics.** The site uses Google Analytics to see which pages are popular. Google may set cookies and receive information such as the page address, device type, browser and approximate location. We do not send the text, passwords or files you process in the tools to this service.
 - **Technical logs at our hosting provider.** Like any website, the servers that deliver our pages may record standard technical request information, such as the page requested and the time, to operate the service and prevent abuse. Those logs never contain the content you process in the tools.
 - **Text to speech voices** are provided by your browser and operating system. Some "online" browser voices may be processed by the browser vendor under its own policy.
 
