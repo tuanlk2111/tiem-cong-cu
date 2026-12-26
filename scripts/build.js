@@ -25,12 +25,14 @@ const js = fs.readFileSync(path.join(root, 'src/app.js'), 'utf8');
 const css = fs.readFileSync(path.join(root, 'src/app.css'), 'utf8');
 fs.writeFileSync(path.join(out, 'assets/app.js'), js);
 fs.writeFileSync(path.join(out, 'assets/app.css'), css);
+const worker = fs.readFileSync(path.join(root, 'src/ai-worker.js'), 'utf8');
+fs.writeFileSync(path.join(out, 'assets/ai-worker.js'), worker);
 for (const f of fs.readdirSync(path.join(root, 'src/vendor'))) fs.copyFileSync(path.join(root, 'src/vendor', f), path.join(out, 'assets/vendor', f));
 fs.copyFileSync(path.join(root, 'src/favicon.svg'), path.join(out, 'favicon.svg'));
 // Danh mục cho công cụ Tìm skill, plugin, MCP (cập nhật bằng node scripts/ai-catalog.js)
 const aiCatalog = fs.readFileSync(path.join(root, 'src/data/ai-catalog.json'), 'utf8');
 fs.writeFileSync(path.join(out, 'assets/ai-catalog.json'), aiCatalog);
-const v = crypto.createHash('md5').update(js + css + aiCatalog).digest('hex').slice(0, 8);
+const v = crypto.createHash('md5').update(js + css + worker + aiCatalog).digest('hex').slice(0, 8);
 
 // Load src/app.js once per language.
 const appFor = lang => {

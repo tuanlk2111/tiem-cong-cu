@@ -32,6 +32,10 @@ Trợ thủ cho lập trình viên và người quan tâm bảo mật: [tạo m�
 
 Những phép tính và tiện ích đời thường: [tạo mã QR](/tao-ma-qr/), [tính tỉ lệ](/tinh-ti-le/) và [tính phần trăm](/tinh-phan-tram/).
 
+### Công cụ AI
+
+AI chạy ngay trên máy bạn, không cần tài khoản: [xóa nền ảnh](/xoa-nen-anh/), [làm nét, phóng to ảnh](/lam-net-anh/), [chuyển giọng nói thành chữ](/giong-noi-thanh-chu/) và [tìm skill, plugin, MCP cho AI](/tim-skill-ai/).
+
 ## Vì sao nên dùng Tiệm Công Cụ?
 
 **Riêng tư theo thiết kế.** Nhiều trang chuyển đổi tệp trực tuyến yêu cầu bạn tải tài liệu lên máy chủ của họ. Với giấy tờ cá nhân, hợp đồng hay số liệu kinh doanh, đó là rủi ro không đáng có. Ở Tiệm Công Cụ, tài liệu của bạn ở lại trên máy bạn.

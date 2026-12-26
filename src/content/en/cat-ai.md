@@ -1,13 +1,25 @@
 ---
-description: Free AI tools from TiemTool: find skills, plugins and MCP servers for Claude, ChatGPT, Codex, Google Antigravity and Gemini by the task you need done.
+description: Free AI tools from TiemTool: remove backgrounds, upscale images, turn speech into text, and find skills, plugins and MCP servers for Claude and ChatGPT.
 ---
 ## Tools that help you get more out of AI
 
 AI has become an everyday assistant for writing email, drafting posts, building slides, analysing numbers and writing code. Yet most people use only a small part of what it can do. Out of the box, an assistant can only chat. To have it read your inbox, edit an Excel file, post to social media or run a project board, you need to add **skills**, **plugins** or **MCP servers**.
 
-The **AI tools** group at TiemTool exists to make that easier. Instead of digging through several English-only marketplaces, you describe the job, and the tools point you to the right extension and how to install it. Like everything on the site, they are free, run in your browser and need no sign-up.
+The **AI tools** group at TiemTool has two parts. The first is a set of ready-to-use AI tools for images and audio that run on your own device. The second helps you extend the assistant you already use: instead of digging through several English-only marketplaces, you describe the job, and the tools point you to the right extension and how to install it. Like everything on the site, they are free, run in your browser and need no sign-up.
 
 ## Tools in this group
+
+### Background remover
+
+The [background remover](/en/remove-background/) cuts people, products and pets out of a photo, then lets you save a transparent PNG or switch to white, ID photo blue or any colour.
+
+### AI image upscaler
+
+The [AI image upscaler](/en/image-upscaler/) sharpens blurry or compressed images and enlarges them 2x or 4x, with a slider to compare before and after.
+
+### Speech to text
+
+[Speech to text](/en/speech-to-text/) transcribes recordings, meetings and lectures in 13 languages, with a dedicated model for Vietnamese.
 
 ### AI skill, plugin and MCP finder
 
@@ -43,7 +55,7 @@ Put simply: a skill is **know-how**, MCP is the **hands** that reach into your a
 
 ## Privacy
 
-Like every TiemTool tool, the AI tools run in your browser. The finder sends a single short English keyword to the official MCP Registry to fetch the newest results. Your full sentence is never sent, and the site keeps no search history.
+Like every TiemTool tool, the AI tools run in your browser. The image and speech tools download their AI model from Hugging Face the first time, but your images and audio are never sent anywhere. The finder sends a single short English keyword to the official MCP Registry to fetch the newest results. Your full sentence is never sent, and the site keeps no search history.
 
 ## Frequently asked questions
 
