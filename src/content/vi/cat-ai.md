@@ -1,13 +1,25 @@
 ---
-description: Công cụ AI miễn phí của Tiệm Công Cụ: tìm skill, plugin và máy chủ MCP cho Claude, ChatGPT, Codex, Google Antigravity, Gemini theo việc bạn cần làm.
+description: Công cụ AI miễn phí của Tiệm Công Cụ: xóa nền ảnh, làm nét và phóng to ảnh, chuyển giọng nói thành chữ, tìm skill, plugin, MCP cho Claude và ChatGPT.
 ---
 ## Công cụ giúp bạn dùng AI hiệu quả hơn
 
 Trí tuệ nhân tạo đã trở thành trợ lý hằng ngày của rất nhiều người: soạn email, viết bài, làm slide, phân tích số liệu, viết mã. Nhưng phần lớn người dùng mới chỉ khai thác một phần nhỏ khả năng của AI. Lý do là AI "trần" chỉ trò chuyện được, còn muốn nó đọc hộp thư, sửa tệp Excel, đăng bài lên mạng xã hội hay quản lý dự án, bạn cần cài thêm **skill**, **plugin** hoặc **máy chủ MCP**.
 
-Nhóm **Công cụ AI** của Tiệm Công Cụ ra đời để giải bài toán đó. Thay vì lục lọi từng chợ tiện ích bằng tiếng Anh, bạn mô tả việc mình cần, công cụ chỉ ra thứ phù hợp và cách cài. Mọi công cụ trong nhóm đều miễn phí, chạy trên trình duyệt và không cần đăng ký.
+Nhóm **Công cụ AI** của Tiệm Công Cụ có hai phần. Phần thứ nhất là các công cụ AI dùng ngay cho ảnh và âm thanh, chạy trên chính máy bạn. Phần thứ hai giúp bạn tìm tiện ích cho trợ lý AI đang dùng: thay vì lục lọi từng chợ tiện ích bằng tiếng Anh, bạn mô tả việc mình cần, công cụ chỉ ra thứ phù hợp và cách cài. Mọi công cụ trong nhóm đều miễn phí, chạy trên trình duyệt và không cần đăng ký.
 
 ## Các công cụ trong nhóm
+
+### Xóa nền ảnh
+
+[Xóa nền ảnh](/xoa-nen-anh/) tách người, sản phẩm, con vật khỏi nền rồi cho bạn tải PNG trong suốt hoặc đổi sang nền trắng, xanh ảnh thẻ, màu bất kỳ.
+
+### Làm nét, phóng to ảnh
+
+[Làm nét, phóng to ảnh](/lam-net-anh/) làm rõ ảnh mờ, ảnh vỡ do nén và phóng to gấp 2 hoặc gấp 4, có thanh trượt so sánh trước và sau.
+
+### Chuyển giọng nói thành chữ
+
+[Chuyển giọng nói thành chữ](/giong-noi-thanh-chu/) gỡ băng ghi âm, cuộc họp, bài giảng. Tiếng Việt dùng mô hình PhoWhisper được huấn luyện riêng.
 
 ### Tìm skill, plugin, MCP cho AI
 
@@ -43,7 +55,7 @@ Hình dung đơn giản: skill là **kỹ năng**, MCP là **đôi tay** chạm 
 
 ## Quyền riêng tư
 
-Như mọi công cụ khác của Tiệm Công Cụ, các công cụ AI chạy ngay trên trình duyệt. Riêng công cụ tìm kiếm gửi một từ khóa tiếng Anh ngắn đến MCP Registry chính thức để lấy thêm kết quả mới nhất. Câu bạn gõ đầy đủ không được gửi đi, và trang không lưu lịch sử tìm kiếm của bạn.
+Như mọi công cụ khác của Tiệm Công Cụ, các công cụ AI chạy ngay trên trình duyệt. Công cụ ảnh và giọng nói tải mô hình AI từ Hugging Face về máy bạn ở lần đầu, còn ảnh và âm thanh của bạn không được gửi đi. Riêng công cụ tìm kiếm gửi một từ khóa tiếng Anh ngắn đến MCP Registry chính thức để lấy thêm kết quả mới nhất. Câu bạn gõ đầy đủ không được gửi đi, và trang không lưu lịch sử tìm kiếm của bạn.
 
 ## Câu hỏi thường gặp
 

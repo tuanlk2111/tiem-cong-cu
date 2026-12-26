@@ -47,6 +47,14 @@ Nhóm: `pdf`, `web`, `txt`, `dev`, `calc`, `ai`.
 - `npm run ai-catalog`: tải chợ plugin Claude Code, kho skill Anthropic, chợ plugin OpenAI, gộp với phần viết tay thành `src/data/ai-catalog.json`. Cần mạng. GitHub Actions (`.github/workflows/ai-catalog.yml`) tự chạy mỗi thứ Hai 8 giờ sáng giờ Việt Nam và commit vào `main` khi danh sách có thay đổi; cũng chạy tay được ở tab Actions.
 - `npm run build` chép tệp đó sang `public/assets/ai-catalog.json`; trình duyệt tải và lọc tại chỗ, chỉ gửi một từ khóa tiếng Anh tới MCP Registry chính thức để lấy kết quả trực tiếp.
 
+## Công cụ AI chạy trên trình duyệt
+
+Xóa nền ảnh, Làm nét ảnh và Chuyển giọng nói thành chữ chạy mô hình trong `src/ai-worker.js`, không cần máy chủ hay khóa API.
+
+- Mô hình lớn tải từ Hugging Face lúc chạy, khóa theo commit; mô hình làm nét ảnh (5 MB) nằm trong `src/vendor/`. Giấy phép: `src/vendor/LICENSES.md`.
+- `vercel.json` đặt header COOP/COEP cho các trang này để chạy đa luồng. Thêm công cụ AI mới thì thêm slug vào đó; thiếu header vẫn chạy nhưng chậm hơn.
+- `src/vendor/ai.min.mjs` là gói esbuild từ `export { pipeline, env } from '@huggingface/transformers'; export * as ort from 'onnxruntime-web/webgpu';` với `--bundle --format=esm --minify --conditions=onnxruntime-web-use-extern-wasm`. Nâng cấp thì chép cả hai cặp tệp `ort-wasm-simd-threaded` cùng phiên bản.
+
 ## Thêm ngôn ngữ mới
 
 1. Thêm mã ngôn ngữ vào `LANGS` và tên hiển thị vào `LANG_NAMES` trong `scripts/build.js`.

@@ -34,6 +34,10 @@ Helpers for developers and anyone who cares about security: [MD5 and SHA hash ge
 
 Everyday calculations and handy utilities: [QR code generator](/en/qr-code-generator/), [proportion calculator](/en/proportion-calculator/) and [percentage calculator](/en/percentage-calculator/).
 
+### AI tools
+
+AI that runs on your own device, with no account: [background remover](/en/remove-background/), [image upscaler](/en/image-upscaler/), [speech to text](/en/speech-to-text/) and the [AI skill, plugin and MCP finder](/en/ai-skill-finder/).
+
 ## Why use TiemTool?
 
 **Private by design.** Many online file converters ask you to upload your documents to their servers. With personal paperwork, contracts or business figures, that is a risk you do not need to take. With TiemTool, your documents stay on your device.

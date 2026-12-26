@@ -35,7 +35,7 @@ const CATS=[
 {id:'txt',slug:L('van-ban','text'),name:L('Văn bản','Text'),k:'#2ec4b6',desc:L('Đếm từ, đổi kiểu chữ, đọc thành tiếng','Count words, change case, read aloud')},
 {id:'dev',slug:L('lap-trinh','developer'),name:L('Lập trình & bảo mật','Developer & security'),k:'#ffd23f',desc:L('Mã băm, mật khẩu, Base64, JSON','Hashes, passwords, Base64, JSON')},
 {id:'calc',slug:L('tinh-toan','calculators'),name:L('Tính toán & tiện ích','Calculators & utilities'),k:'#c6f432',desc:L('Mã QR, kí tự đặc biệt, tỉ lệ, phần trăm','QR codes, special characters, proportions, percentages')},
-{id:'ai',slug:L('cong-cu-ai','ai-tools'),name:L('Công cụ AI','AI tools'),nav:'AI',k:'#8b5cf6',desc:L('Tìm skill, plugin, MCP cho Claude, ChatGPT, Gemini','Find skills, plugins and MCP for Claude, ChatGPT, Gemini')}];
+{id:'ai',slug:L('cong-cu-ai','ai-tools'),name:L('Công cụ AI','AI tools'),nav:'AI',k:'#8b5cf6',desc:L('Xóa nền ảnh, làm nét ảnh, giọng nói thành chữ, tìm skill cho AI','Remove backgrounds, upscale images, transcribe speech, find AI skills')}];
 
 /* ---------- tools ---------- */
 const T=[];
@@ -399,6 +399,116 @@ el=>{const g=i=>+el.querySelector(i).value,n=v=>isFinite(v)?(+v.toFixed(4)).toLo
 
 /* ----- AI: skill, plugin, MCP finder ----- */
 // Vietnamese (no accents) task words -> English terms used by the catalog. First English term is sent to the MCP Registry.
+/* ----- AI trên trình duyệt: mô hình chạy trong src/ai-worker.js ----- */
+let aiW=null;
+const aiStop=()=>{if(aiW){aiW.terminate();aiW=null}};
+// Gửi một việc cho worker. on(m) nhận từng tin; m.type 'error' là kết thúc do lỗi.
+const aiRun=(msg,transfer,on)=>{if(!aiW){const src=(document.querySelector('script[src*="/assets/app.js"]')||{}).src||'';aiW=new Worker('/assets/ai-worker.js?v='+(src.split('v=')[1]||''),{type:'module'})}
+ aiW.onmessage=e=>on(e.data);aiW.onerror=e=>{aiStop();on({type:'error',message:e.message||'worker'})};aiW.postMessage(msg,transfer||[])};
+const mb=n=>(n/1048576).toLocaleString(NUM,{maximumFractionDigits:0});
+const aiBar=`<div class="aibar" id="abw" hidden><progress id="ab" max="1"></progress><button id="ax">${L('Hủy','Cancel')}</button></div>`;
+const aiProg=(el,v)=>{const w=el.querySelector('#abw'),b=el.querySelector('#ab');w.hidden=v===null;if(v>=0&&v!==null)b.value=v;else b.removeAttribute('value')};
+const aiLoad=(el,m)=>{aiProg(el,m.total?m.got/m.total:-1);status(el,L(`Đang tải mô hình AI ${mb(m.got)}${m.total?'/'+mb(m.total):''} MB, chỉ tải ở lần đầu…`,`Downloading the AI model ${mb(m.got)}${m.total?'/'+mb(m.total):''} MB, first time only…`))};
+const aiErr=(el,m)=>{aiStop();aiProg(el,null);console.error(m);status(el,/fetch|network|HTTP|Load failed/i.test(m)?L('Không tải được mô hình AI. Hãy kiểm tra mạng rồi thử lại.','Could not download the AI model. Check your connection and try again.'):L('Máy không chạy được mô hình, có thể do thiếu bộ nhớ. Hãy đóng bớt tab hoặc thử tệp nhỏ hơn.','The model could not run, possibly for lack of memory. Close some tabs or try a smaller file.'),1)};
+const aiImage=async f=>{try{return await createImageBitmap(f)}catch(e){throw new Error(L('Không mở được ảnh này. Hãy dùng JPG, PNG hoặc WebP.','Could not open this image. Please use JPG, PNG or WebP.'))}};
+const cnv=(w,h)=>{const c=document.createElement('canvas');c.width=w;c.height=h;return c};
+// iPhone, iPad không vẽ được canvas quá 16 triệu điểm ảnh
+const maxPx=()=>/iP(hone|ad|od)/.test(navigator.userAgent)||(/Mac/.test(navigator.platform)&&navigator.maxTouchPoints>1)?16.7e6:50e6;
+const pngOut=(c,name)=>c.toBlob(b=>b?dl(b,name):toast(L('Ảnh quá lớn để lưu','The image is too large to save')),'image/png');
+const IMG_ACC='image/png,image/jpeg,image/webp,image/avif,image/bmp,image/gif';
+
+tool('xoa-nen-anh','remove-background','ai',L('Xóa nền ảnh','Background remover'),L('Tách người, sản phẩm, con vật khỏi nền bằng AI, tải ảnh PNG nền trong suốt hoặc đổi màu nền. Ảnh không rời khỏi máy bạn.','Cut people, products and pets out of their background with AI, then save a transparent PNG or pick a new colour. Your photo never leaves your device.'),'xoa nen anh tach nen xoa phong remove background bg removal trong suot transparent png anh the san pham cutout',
+drop('f',IMG_ACC,L('ảnh JPG, PNG, WebP','JPG, PNG or WebP image'))+`<p class="note" id="st" aria-live="polite">${L('Lần đầu cần tải mô hình AI khoảng 90 MB, các lần sau dùng lại ngay. Ảnh được xử lý trên máy bạn.','The first run downloads an AI model of about 90 MB, then it is reused. Your image is processed on your device.')}</p>${aiBar}
+<div id="res" hidden><div class="tabs" id="bgc"><button class="on" data-v="">${L('Trong suốt','Transparent')}</button><button data-v="#ffffff">${L('Trắng','White')}</button><button data-v="#111318">${L('Đen','Black')}</button><button data-v="#1f6fd6">${L('Xanh ảnh thẻ','ID photo blue')}</button><label class="pick"><input type="color" id="col" value="#c6f432">${L('Màu khác','Other colour')}</label></div><div class="stage checker"><canvas id="cv"></canvas></div><div class="btns"><button class="pri" id="d">${L('Tải PNG','Download PNG')}</button><button id="o">${L('Xem ảnh gốc','Show original')}</button></div></div>`,
+el=>{const g=i=>el.querySelector(i),cv=g('#cv');let src=null,cut=null,name='anh',color='',orig=false,job=0;
+ const draw=()=>{if(!cut)return;const x=cv.getContext('2d');cv.width=cut.width;cv.height=cut.height;if(orig)return x.drawImage(src,0,0);if(color){x.fillStyle=color;x.fillRect(0,0,cv.width,cv.height)}x.drawImage(cut,0,0)};
+ const orgBtn=()=>g('#o').textContent=orig?L('Xem ảnh đã xóa nền','Show result'):L('Xem ảnh gốc','Show original');
+ bindDrop(el,'f',async f=>{const id=++job;aiStop();g('#res').hidden=true;cut=null;let b;
+  try{b=await aiImage(f)}catch(e){aiProg(el,null);return status(el,e.message,1)}
+  if(id!=job)return;name=baseName(f);
+  const k=Math.min(1,Math.sqrt(16e6/(b.width*b.height)));src=cnv(Math.round(b.width*k),Math.round(b.height*k));src.getContext('2d').drawImage(b,0,0,src.width,src.height);b.close();
+  const s=cnv(1024,1024),sx=s.getContext('2d',{willReadFrequently:true});sx.imageSmoothingQuality='high';sx.fillStyle='#fff';sx.fillRect(0,0,1024,1024);sx.drawImage(src,0,0,1024,1024);
+  const data=sx.getImageData(0,0,1024,1024).data;aiProg(el,-1);status(el,L('Đang chuẩn bị mô hình…','Preparing the model…'));
+  aiRun({cmd:'bg',data},[data.buffer],m=>{
+   if(m.type=='load')aiLoad(el,m);
+   else if(m.type=='run'){aiProg(el,-1);status(el,L('Đang tách nền, thường mất vài giây…','Removing the background, usually a few seconds…'))}
+   else if(m.type=='error')aiErr(el,m.message);
+   else if(m.type=='mask'){const im=new ImageData(1024,1024);for(let i=0;i<m.mask.length;i++)im.data[i*4+3]=m.mask[i];sx.putImageData(im,0,0);
+    cut=cnv(src.width,src.height);const x=cut.getContext('2d');x.imageSmoothingQuality='high';x.drawImage(src,0,0);x.globalCompositeOperation='destination-in';x.drawImage(s,0,0,cut.width,cut.height);
+    orig=false;orgBtn();draw();aiProg(el,null);g('#res').hidden=false;status(el,L(`Xong: ${cut.width} x ${cut.height} điểm ảnh.`,`Done: ${cut.width} x ${cut.height} pixels.`)+(k<1?' '+L('Ảnh gốc quá lớn nên đã thu nhỏ bớt.','The original was very large, so it was scaled down.'):''))}})});
+ const setCol=(v,b)=>{color=v;orig=false;orgBtn();g('#bgc').querySelectorAll('button,.pick').forEach(x=>x.classList.toggle('on',x==b));draw()};
+ g('#bgc').onclick=e=>{const b=e.target.closest('button');if(b)setCol(b.dataset.v,b)};g('#col').oninput=e=>setCol(e.target.value,g('.pick'));
+ g('#o').onclick=()=>{orig=!orig;orgBtn();draw()};
+ g('#ax').onclick=()=>{job++;aiStop();aiProg(el,null);status(el,L('Đã hủy.','Cancelled.'))};
+ g('#d').onclick=()=>{if(orig){orig=false;orgBtn();draw()}pngOut(cv,name+L('-xoa-nen','-no-bg')+'.png')}},
+[L('Chọn hoặc kéo thả một tấm ảnh.','Choose or drop an image.'),L('Lần đầu, chờ trang tải mô hình AI khoảng 90 MB.','The first time, wait for the 90 MB AI model to download.'),L('Giữ nền trong suốt hoặc chọn nền trắng, xanh ảnh thẻ, màu bất kỳ.','Keep it transparent, or pick white, ID photo blue or any colour.'),L('Bấm Tải PNG để lưu ảnh đúng kích thước gốc.','Press Download PNG to save it at the original size.')]);
+
+tool('lam-net-anh','image-upscaler','ai',L('Làm nét, phóng to ảnh','AI image upscaler'),L('Làm nét ảnh mờ, ảnh vỡ và phóng to gấp 2 hoặc gấp 4 lần bằng AI, xem trước và sau ngay trên trình duyệt.','Sharpen blurry or blocky images and enlarge them 2x or 4x with AI, with a before and after view, right in your browser.'),'lam net anh phong to anh tang do phan giai upscale enhance sharpen image enlarger anh mo vo hd 4k real esrgan',
+drop('f',IMG_ACC,L('ảnh JPG, PNG, WebP','JPG, PNG or WebP image'))+`<label>${L('Kích thước ảnh ra','Output size')}</label><div class="tabs" id="sc"><button data-v="1">${L('Chỉ làm nét','Sharpen only')}</button><button class="on" data-v="2">${L('Gấp 2','2x')}</button><button data-v="4">${L('Gấp 4','4x')}</button></div>
+<p class="note" id="st" aria-live="polite">${L('Hợp nhất với ảnh nhỏ, ảnh tải từ mạng, ảnh bị nén. Ảnh được xử lý trên máy bạn.','Works best on small, downloaded or compressed images. Your image is processed on your device.')}</p>${aiBar}
+<div id="res" hidden><div class="stage cmp" id="cmp"><canvas id="cv"></canvas><canvas id="cb"></canvas><i></i><span>${L('Trước','Before')}</span><span>${L('Sau','After')}</span><input type="range" id="rg" min="0" max="100" value="50" aria-label="${L('So sánh trước và sau','Compare before and after')}"></div><div class="btns"><button class="pri" id="d" disabled>${L('Tải PNG','Download PNG')}</button><button id="j" disabled>${L('Tải JPG','Download JPG')}</button></div></div>`,
+el=>{const g=i=>el.querySelector(i),cv=g('#cv'),cb=g('#cb');let bmp=null,name='anh',scale=2,job=0,noGpu=false,wd;
+ const LIM=4e6;
+ const cmp=()=>g('#cmp').style.setProperty('--p',g('#rg').value+'%');g('#rg').oninput=cmp;cmp();
+ const ready=v=>{g('#d').disabled=g('#j').disabled=!v};
+ const stop=()=>{job++;clearTimeout(wd);aiStop();aiProg(el,null)};
+ const run=()=>{if(!bmp)return;stop();const id=job;let k=Math.min(1,Math.sqrt(Math.min(LIM,maxPx()/scale/scale)/(bmp.width*bmp.height)));
+  const w=Math.max(1,Math.floor(bmp.width*k)),h=Math.max(1,Math.floor(bmp.height*k)),s=cnv(w,h),sx=s.getContext('2d',{willReadFrequently:true});sx.imageSmoothingQuality='high';sx.drawImage(bmp,0,0,w,h);
+  const im=sx.getImageData(0,0,w,h),data=im.data;let alpha=false;for(let i=3;i<data.length;i+=4)if(data[i]<255){alpha=true;break}
+  const W=w*scale,H=h*scale;
+  for(const c of [cv,cb]){c.width=W;c.height=H;const x=c.getContext('2d');x.imageSmoothingQuality='high';x.drawImage(s,0,0,W,H)}
+  g('#res').hidden=false;ready(false);aiProg(el,-1);status(el,L('Đang chuẩn bị mô hình…','Preparing the model…'));
+  const size=`${W} x ${H}`,small=k<1?' '+L('Ảnh gốc lớn nên đã thu nhỏ trước khi xử lý.','The original is large, so it was scaled down first.'):'';let t0=0;
+  aiRun({cmd:'up',data,w,h,scale,gpu:!noGpu},[data.buffer],m=>{if(id!=job)return;
+   if(m.type=='load')aiLoad(el,m);
+   else if(m.type=='run'){t0=performance.now();aiProg(el,0);status(el,L('Đang làm nét…','Enhancing…'));clearTimeout(wd);if(m.gpu)wd=setTimeout(()=>{noGpu=true;run()},45000)}
+   else if(m.type=='tile'){clearTimeout(wd);cv.getContext('2d').putImageData(new ImageData(m.data,m.w,m.h),m.x,m.y);aiProg(el,m.i/m.n);const left=Math.round((performance.now()-t0)/m.i*(m.n-m.i)/1000);status(el,L(`Đang làm nét ${m.i}/${m.n} phần, còn khoảng ${left} giây…`,`Enhancing part ${m.i} of ${m.n}, about ${left} seconds left…`))}
+   else if(m.type=='error'){clearTimeout(wd);aiErr(el,m.message)}
+   else if(m.type=='done'){if(alpha){const x=cv.getContext('2d');x.globalCompositeOperation='destination-in';x.drawImage(s,0,0,W,H);x.globalCompositeOperation='source-over'}aiProg(el,null);ready(true);status(el,L(`Xong: ${size} điểm ảnh. Kéo thanh trượt trên ảnh để so sánh.`,`Done: ${size} pixels. Drag the slider on the image to compare.`)+small)}})};
+ bindDrop(el,'f',async f=>{stop();const id=job;let b;try{b=await aiImage(f)}catch(e){return status(el,e.message,1)}if(id!=job)return;if(bmp)bmp.close();bmp=b;name=baseName(f);run()});
+ g('#sc').onclick=e=>{const b=e.target.closest('button');if(!b)return;g('#sc').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x==b));scale=+b.dataset.v;run()};
+ g('#ax').onclick=()=>{stop();status(el,L('Đã hủy.','Cancelled.'))};
+ const nm=()=>name+(scale>1?`-x${scale}`:L('-lam-net','-sharp'));
+ g('#d').onclick=()=>pngOut(cv,nm()+'.png');
+ g('#j').onclick=()=>{const c=cnv(cv.width,cv.height),x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(cv,0,0);c.toBlob(b=>b?dl(b,nm()+'.jpg'):toast(L('Ảnh quá lớn để lưu','The image is too large to save')),'image/jpeg',.92)}},
+[L('Chọn hoặc kéo thả tấm ảnh mờ, nhỏ hoặc bị vỡ.','Choose or drop a small, blurry or blocky image.'),L('Chọn chỉ làm nét, phóng to gấp 2 hoặc gấp 4.','Pick sharpen only, 2x or 4x.'),L('Chờ AI xử lý từng phần, kéo thanh trượt để so sánh trước và sau.','Wait while the AI works part by part, then drag the slider to compare.'),L('Tải về dạng PNG hoặc JPG.','Download as PNG or JPG.')]);
+
+const ASR_LANG=[['vi','Tiếng Việt','Vietnamese'],['en','Tiếng Anh','English'],['zh','Tiếng Trung','Chinese'],['ja','Tiếng Nhật','Japanese'],['ko','Tiếng Hàn','Korean'],['fr','Tiếng Pháp','French'],['de','Tiếng Đức','German'],['es','Tiếng Tây Ban Nha','Spanish'],['pt','Tiếng Bồ Đào Nha','Portuguese'],['it','Tiếng Ý','Italian'],['ru','Tiếng Nga','Russian'],['id','Tiếng Indonesia','Indonesian'],['th','Tiếng Thái','Thai']];
+const clock=s=>{s=Math.floor(s);const h=Math.floor(s/3600),p=n=>String(n).padStart(2,'0');return (h?h+':':'')+p(Math.floor(s/60)%60)+':'+p(s%60)};
+tool('giong-noi-thanh-chu','speech-to-text','ai',L('Chuyển giọng nói thành chữ','Speech to text'),L('Gỡ băng ghi âm, cuộc họp, bài giảng thành văn bản bằng AI chuyên tiếng Việt. Chọn tệp hoặc ghi âm trực tiếp, âm thanh không rời khỏi máy bạn.','Turn recordings, meetings and lectures into text with AI. Pick a file or record on the spot. The audio never leaves your device.'),'giong noi thanh chu go bang ghi am speech to text transcribe audio voice whisper phowhisper mp3 m4a wav chuyen am thanh thanh van ban',
+drop('f','audio/*,video/*,.mp3,.m4a,.wav,.ogg,.opus,.webm,.mp4,.aac,.flac',L('MP3, M4A, WAV, MP4…','MP3, M4A, WAV, MP4…'))+`<div class="btns"><button id="rec">● ${L('Ghi âm trực tiếp','Record now')}</button></div>
+<div class="row"><div><label for="lg">${L('Ngôn ngữ nói','Spoken language')}</label><select id="lg">${ASR_LANG.map(([v,a,b])=>`<option value="${v}"${v==L('vi','en')?' selected':''}>${L(a,b)}</option>`).join('')}</select></div><div><label for="md">${L('Mô hình','Model')}</label><select id="md"><option value="fast">${L('Nhanh (tải 80 MB)','Fast (80 MB download)')}</option><option value="best">${L('Kỹ hơn, chậm hơn (tải 250 MB)','More careful, slower (250 MB download)')}</option></select></div></div>
+<p class="note" id="st" aria-live="polite">${L('Mô hình AI chỉ tải ở lần đầu. Âm thanh được xử lý trên máy bạn, không tải lên đâu cả.','The AI model is downloaded once. Your audio is processed on your device and never uploaded.')}</p>${aiBar}
+<div class="btns"><button class="pri" id="go" disabled>${L('Chuyển thành chữ','Transcribe')}</button></div>
+<div class="check"><label><input type="checkbox" id="ts"> ${L('Ghi mốc thời gian','Show timestamps')}</label></div><textarea id="o" placeholder="${L('Văn bản sẽ hiện dần ở đây','The text will appear here as it goes')}"></textarea><div class="btns"><button id="c">${L('Sao chép','Copy')}</button><button id="d">${L('Tải .txt','Download .txt')}</button></div>`,
+el=>{const g=i=>el.querySelector(i),o=g('#o');let audio=null,name='ghi-am',seg=[],busy=false,job=0,mr=null,tick;
+ const render=()=>{o.value=g('#ts').checked?seg.map(s=>`[${clock(s.start)}] ${s.text}`).join('\n'):seg.map(s=>s.text).join(' ')};
+ const lang=()=>{const vi=g('#lg').value=='vi';g('#md').disabled=!vi;if(!vi)g('#md').value='fast'};lang();g('#lg').onchange=lang;
+ const setBusy=v=>{busy=v;g('#go').disabled=v||!audio;g('#rec').disabled=v};
+ const stop=()=>{job++;if(busy)aiStop();aiProg(el,null);setBusy(false)};
+ const open=async(blob,nm)=>{stop();const id=job;audio=null;setBusy(false);name=nm;status(el,L('Đang đọc âm thanh…','Reading the audio…'));
+  try{const c=new OfflineAudioContext(1,1,16000),b=await c.decodeAudioData(await blob.arrayBuffer());if(id!=job)return;const n=b.numberOfChannels,a=new Float32Array(b.length);for(let ch=0;ch<n;ch++){const x=b.getChannelData(ch);for(let i=0;i<a.length;i++)a[i]+=x[i]/n}
+   if(a.length<3200)throw 0;audio=a;setBusy(false);status(el,L(`Đã mở, dài ${clock(a.length/16000)}. Bấm Chuyển thành chữ để bắt đầu.`,`Ready, ${clock(a.length/16000)} long. Press Transcribe to start.`))}
+  catch(e){if(id==job)status(el,L('Không đọc được âm thanh trong tệp này. Hãy thử MP3, M4A hoặc WAV.','Could not read any audio from this file. Try MP3, M4A or WAV.'),1)}};
+ bindDrop(el,'f',f=>open(f,baseName(f)));
+ g('#rec').onclick=async()=>{if(mr){mr.stop();return}
+  let st;try{st=await navigator.mediaDevices.getUserMedia({audio:true})}catch(e){return status(el,L('Chưa dùng được micro. Hãy cho phép trang dùng micro trong trình duyệt.','The microphone is not available. Allow microphone access in your browser.'),1)}
+  stop();const parts=[],t0=Date.now();mr=new MediaRecorder(st);mr.ondataavailable=e=>e.data.size&&parts.push(e.data);
+  const show=()=>status(el,L('Đang ghi âm ','Recording ')+clock((Date.now()-t0)/1000));
+  mr.onstop=()=>{clearInterval(tick);st.getTracks().forEach(t=>t.stop());const type=mr.mimeType;mr=null;g('#rec').textContent='● '+L('Ghi âm trực tiếp','Record now');g('#f-n').textContent='';open(new Blob(parts,{type}),L('ghi-am','recording'))};
+  audio=null;g('#go').disabled=true;mr.start();g('#rec').textContent='■ '+L('Dừng ghi','Stop');show();tick=setInterval(show,500)};
+ g('#go').onclick=()=>{if(!audio||busy)return;const id=++job,l=g('#lg').value,a=audio.slice();seg=[];o.value='';setBusy(true);aiProg(el,-1);status(el,L('Đang chuẩn bị mô hình…','Preparing the model…'));let t0=0;
+  aiRun({cmd:'asr',audio:a,model:l=='vi'?g('#md').value:'multi',lang:l},[a.buffer],m=>{if(id!=job)return;
+   if(m.type=='load')aiLoad(el,m);
+   else if(m.type=='run'){t0=performance.now();aiProg(el,m.n>1?0:-1);status(el,L('Đang nghe và chép lại…','Listening and writing…'))}
+   else if(m.type=='text'){if(m.text)seg.push(m);render();aiProg(el,m.i/m.n);const left=(performance.now()-t0)/m.i*(m.n-m.i)/1000;status(el,L(`Đã chép ${m.i}/${m.n} đoạn, còn khoảng ${clock(left)}.`,`${m.i} of ${m.n} parts done, about ${clock(left)} left.`))}
+   else if(m.type=='error'){setBusy(false);aiErr(el,m.message)}
+   else if(m.type=='done'){aiProg(el,null);setBusy(false);status(el,seg.length?L(`Xong: ${words(o.value).length.toLocaleString(NUM)} từ. Hãy nghe lại và sửa tên riêng, con số.`,`Done: ${words(o.value).length.toLocaleString(NUM)} words. Check names and numbers against the audio.`):L('Không nghe thấy tiếng nói trong tệp này.','No speech was found in this file.'),!seg.length)}})};
+ g('#ts').onchange=()=>{if(seg.length)render()};
+ g('#ax').onclick=()=>{stop();status(el,L('Đã hủy. Phần đã chép vẫn còn bên dưới.','Cancelled. What was transcribed so far is kept below.'))};
+ g('#c').onclick=()=>copy(o.value);g('#d').onclick=()=>dl(new Blob(['\ufeff'+o.value],{type:'text/plain;charset=utf-8'}),name+'.txt')},
+[L('Chọn tệp ghi âm, video, hoặc bấm Ghi âm trực tiếp.','Choose an audio or video file, or press Record now.'),L('Chọn ngôn ngữ nói. Tiếng Việt dùng mô hình riêng nên chính xác hơn.','Pick the spoken language. Vietnamese has its own dedicated model.'),L('Bấm Chuyển thành chữ, văn bản hiện dần theo từng đoạn.','Press Transcribe and the text appears part by part.'),L('Đọc lại, sửa trực tiếp trong ô rồi sao chép hoặc tải .txt.','Review and edit it in the box, then copy or download a .txt file.')]);
+
 const AI_SYN=[
 ['slide|slides|thuyet trinh|trinh chieu|powerpoint|bai giang|pitch deck|ppt|presentation|deck','pptx slides presentation powerpoint deck'],
 ['word|van ban|soan thao|tai lieu|docx|bao cao|document|report','docx document word docs report'],
@@ -526,7 +636,7 @@ function homeHTML(cat){
  ${list.map(c=>`<section class="sec"><div class="wrap"><div class="sh"><h2><i class="dot k-${c.id}"></i>${cat?L('Tất cả công cụ','All tools'):c.name}</h2>${cat?'':`<a href="${catUrl(c)}">${L('Xem nhóm','View group')} →</a>`}</div><div class="grid">${T.filter(t=>t.cat==c.id).map(card).join('')}</div></div></section>`).join('')}
  ${cat?'':`<section class="why"><div class="wrap"><div><b>${L('Miễn phí','Free')}</b><span>${L('Dùng thoải mái, không giới hạn số lần.','Use as much as you like, no limits.')}</span></div><div><b>${L('Riêng tư','Private')}</b><span>${L('Tệp được xử lý ngay trên máy bạn, không tải lên đâu cả.','Files are processed on your device and never uploaded.')}</span></div><div><b>${L('Không đăng ký','No sign-up')}</b><span>${L('Mở trang là dùng được ngay, cả trên điện thoại.','Open a page and start, on your phone too.')}</span></div></div></section>`}`;
 }
-const aboutHTML=()=>`<section class="hero cat k-txt"><div class="wrap"><div class="crumb"><a href="${P}/">${L('Trang chủ','Home')}</a></div><h1>${L('Giới thiệu và liên hệ','About and contact')}</h1></div></section><div class="wrap prose-w"><p>${L('Tiệm Công Cụ là bộ công cụ web miễn phí. Mọi công cụ chạy hoàn toàn trên trình duyệt của bạn: văn bản, mật khẩu hay tệp PDF, Word, Excel bạn mở không được gửi lên máy chủ nào.','TiemTool is a free set of web tools. Every tool runs entirely in your browser: the text, passwords and PDF, Word or Excel files you open are never sent to any server.')}</p><h2 id="privacy">${L('Quyền riêng tư','Privacy')}</h2><p>${L('Trang lưu danh sách công cụ bạn vừa dùng ngay trên máy của bạn để tiện mở lại, và dùng Google Analytics để thống kê lượt truy cập. Bạn có thể xóa danh sách và cookie bằng cách xóa dữ liệu trang web trong trình duyệt.','The site keeps a list of the tools you used recently on your own device, so you can reopen them, and uses Google Analytics to measure visits. Clear your browser’s site data to remove the list and cookies.')}</p><h2 id="feedback">${L('Liên hệ và góp ý','Contact and feedback')}</h2><p>${L('Bạn thấy một bài viết chưa đúng, một công cụ chạy lỗi, hay có ý tưởng để trang tốt hơn? Hãy viết cho chúng tôi, mọi thư đều được đọc và trả lời.','Spotted a mistake in an article, a tool that misbehaves, or an idea to make the site better? Write to us: every message is read and answered.')}</p>
+const aboutHTML=()=>`<section class="hero cat k-txt"><div class="wrap"><div class="crumb"><a href="${P}/">${L('Trang chủ','Home')}</a></div><h1>${L('Giới thiệu và liên hệ','About and contact')}</h1></div></section><div class="wrap prose-w"><p>${L('Tiệm Công Cụ là bộ công cụ web miễn phí. Mọi công cụ chạy hoàn toàn trên trình duyệt của bạn: văn bản, mật khẩu hay tệp PDF, Word, Excel bạn mở không được gửi lên máy chủ nào.','TiemTool is a free set of web tools. Every tool runs entirely in your browser: the text, passwords and PDF, Word or Excel files you open are never sent to any server.')}</p><h2 id="privacy">${L('Quyền riêng tư','Privacy')}</h2><p>${L('Trang lưu danh sách công cụ bạn vừa dùng ngay trên máy của bạn để tiện mở lại, và dùng Google Analytics để thống kê lượt truy cập. Các công cụ AI tải mô hình từ Hugging Face về máy bạn rồi chạy tại chỗ, ảnh và âm thanh của bạn không được gửi đi. Bạn có thể xóa danh sách và cookie bằng cách xóa dữ liệu trang web trong trình duyệt.','The site keeps a list of the tools you used recently on your own device, so you can reopen them, and uses Google Analytics to measure visits. The AI tools download their models from Hugging Face and run them on your device, so your images and audio are not sent anywhere. Clear your browser’s site data to remove the list and cookies.')}</p><h2 id="feedback">${L('Liên hệ và góp ý','Contact and feedback')}</h2><p>${L('Bạn thấy một bài viết chưa đúng, một công cụ chạy lỗi, hay có ý tưởng để trang tốt hơn? Hãy viết cho chúng tôi, mọi thư đều được đọc và trả lời.','Spotted a mistake in an article, a tool that misbehaves, or an idea to make the site better? Write to us: every message is read and answered.')}</p>
 <div class="contact"><span class="ic">@</span><div><small>${L('Email liên hệ','Contact email')}</small><a href="mailto:${EMAIL}" id="ct-mail">${EMAIL}</a></div><div class="btns"><button id="ct-copy">${L('Sao chép email','Copy email')}</button><a class="btn pri" href="mailto:${EMAIL}?subject=${encodeURIComponent(L('[Góp ý] Tiệm Công Cụ','[Feedback] TiemTool'))}">${L('Gửi góp ý','Send feedback')}</a></div></div>
 <h2 id="request">${L('Yêu cầu công cụ mới','Request a new tool')}</h2><p>${L('Cần một công cụ mà trang chưa có? Mô tả việc bạn muốn làm, chúng tôi sẽ cân nhắc làm nó. Những yêu cầu được nhiều người cần sẽ được ưu tiên.','Need a tool we don’t have yet? Describe what you want to do and we’ll look into building it. Requests that many people need go first.')}</p>
 <form class="panel req" id="req" novalidate><div class="fl"><label for="rq-name">${L('Tên công cụ bạn cần','Tool you need')} *</label><input type="text" id="rq-name" maxlength="120" required placeholder="${L('Ví dụ: Gộp nhiều tệp PDF thành một','e.g. Merge several PDF files into one')}"></div>
