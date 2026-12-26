@@ -1,5 +1,5 @@
 ---
-description: Tạo kí tự đặc biệt, tên game đẹp cho Liên Quân, Free Fire, PUBG, Facebook, TikTok: hơn 30 kiểu chữ, khung trang trí ꧁ ꧂, kho kí hiệu và kí tự tàng hình, bấm là sao chép.
+description: Tạo kí tự đặc biệt, tên game đẹp cho Liên Quân, Free Fire, PUBG, Facebook, TikTok: hơn 35 kiểu chữ, khung trang trí ꧁ ꧂, kho kí hiệu, tải ảnh PNG nền trong suốt, bấm là sao chép.
 ---
 ## Tạo tên kí tự đặc biệt chỉ trong vài giây
 
@@ -14,6 +14,8 @@ Công cụ **kí tự đặc biệt** của Tiệm Công Cụ làm việc đó t
 3. Thẻ **Tên có khung** ghép tên của bạn với các khung trang trí như ꧁ ꧂, ★彡 彡★, 亗 亗, 『 』. Bấm **Tạo kiểu khác** để đổi bộ gợi ý, hoặc chọn một kiểu chữ cố định trong danh sách.
 4. **Bấm vào một dòng** để sao chép, rồi dán (Ctrl + V hoặc giữ ngón tay và chọn Dán) vào nơi bạn cần.
 5. Thẻ **Kho kí tự** có trái tim, ngôi sao, vương miện, mũi tên, khung ngoặc, biểu cảm chữ (kaomoji), đường kẻ trang trí… Bấm từng kí tự để ghép thành chuỗi rồi sao chép một lần.
+
+Bên phải mỗi dòng còn có hai nút. Nút **☆** lưu kiểu đó vào mục **Kiểu yêu thích**, luôn nằm trên cùng ở lần sau bạn mở trang. Nút **PNG** tải chữ thành **ảnh PNG nền trong suốt**, bạn chọn màu chữ và cỡ chữ ở thanh phía trên danh sách. Những dòng bạn vừa sao chép hiện ở mục **Vừa sao chép** để lấy lại nhanh.
 
 Con số nhỏ ở cuối mỗi dòng là **số kí tự** của kết quả. Nhiều game giới hạn độ dài tên, nên bạn có thể nhìn con số này để chọn kiểu vừa đủ ngắn.
 
@@ -31,6 +33,11 @@ Những "phông chữ đẹp" mà bạn thấy trên tên game thực ra **khôn
 - **Chữ "giả" ngôn ngữ khác**: kiểu tiền tệ (₮ɄⱤ₦), kiểu chữ Hán (卂乃匚), kiểu Nga, kiểu Hy Lạp, mượn các kí tự có hình dáng giống chữ Latin.
 - **Chữ có dấu kết hợp**: gạch ngang, gạch chân, gạch chân đôi, gạch chéo, gợn sóng và chấm trên đầu.
 - **Chữ xen kí hiệu**: tim xen giữa, sao xen giữa và kiểu cách chữ.
+- **Chữ nhỏ dưới thấp và chữ ma quái (Zalgo)**: kiểu Zalgo chồng nhiều dấu lên trên và dưới mỗi chữ, tạo hiệu ứng "nhiễu" rất hợp với tên game kinh dị hoặc bài đăng Halloween.
+
+## Tải chữ thành ảnh PNG nền trong suốt
+
+Có những nơi không nhận kí tự đặc biệt, hoặc bạn muốn chèn chữ kiểu lên ảnh đại diện, thumbnail YouTube, ảnh bìa hay video. Khi đó hãy bấm nút **PNG** ở dòng kiểu chữ bạn thích. Công cụ vẽ chữ lên một tấm ảnh **nền trong suốt** rồi tải về máy, bạn chỉ việc kéo vào Canva, CapCut hay Photoshop. Chọn **màu chữ** cho hợp với ảnh nền và **cỡ chữ** 48, 72 hoặc 120 px tùy độ nét bạn cần. Ảnh được tạo ngay trên trình duyệt, nên hình dáng chữ phụ thuộc vào phông có sẵn trên máy bạn.
 
 ## Tên game đẹp cho Liên Quân, Free Fire, PUBG
 

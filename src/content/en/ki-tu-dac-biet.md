@@ -1,5 +1,5 @@
 ---
-description: Free fancy text generator and special characters: 30+ font styles, decorated game names with ꧁ ꧂ frames, a symbol library and an invisible character. Click to copy.
+description: Free fancy text generator and special characters: 35+ font styles, decorated names with ꧁ ꧂ frames, a symbol library and transparent PNG export. Click to copy.
 ---
 ## Fancy names and special characters in seconds
 
@@ -14,6 +14,8 @@ The TiemTool **special characters** tool does the hunting for you. Type a name a
 3. The **Decorated names** tab wraps your text in frames such as ꧁ ꧂, ★彡 彡★, 亗 亗 or 『 』. Press **Shuffle** for new ideas, or lock one font from the list.
 4. **Click a row** to copy it, then paste it wherever you need.
 5. The **Symbol library** tab holds hearts, stars, crowns, arrows, brackets, kaomoji, dividers and more. Click symbols to build a string, then copy it in one go.
+
+Each row also has two buttons. **☆** saves that style to **Favourites**, which stay at the top next time you open the page. **PNG** downloads the text as a **transparent PNG image**; pick the colour and size in the bar above the list. Rows you copied recently appear under **Recently copied** so you can grab them again.
 
 The small number at the end of each row is the **character count**. Many games limit name length, so use it to pick a style that fits.
 
@@ -31,6 +33,11 @@ The "fonts" you see in fancy game names are **not fonts at all**. They are separ
 - **Look-alike styles**: currency (₮ɄⱤ₦), Asian style (卂乃匚), faux Cyrillic and faux Greek, which borrow characters shaped like Latin letters.
 - **Combining marks**: strikethrough, underline, double underline, slashed, wavy and dotted text.
 - **Symbols between letters**: hearts between, stars between and spaced-out text.
+- **Tiny subscript and glitch (Zalgo) text**: Zalgo stacks marks above and below each letter for a creepy, glitchy look that suits horror game names and Halloween posts.
+
+## Download text as a transparent PNG
+
+Some places do not accept special characters, or you may want fancy text on a profile picture, YouTube thumbnail, cover image or video. Press **PNG** on the style you like and the tool draws the text on a **transparent background** and downloads it, ready to drop into Canva, CapCut or Photoshop. Choose a **colour** that suits your background and a **size** of 48, 72 or 120 px. The image is made in your browser, so the letter shapes depend on the fonts installed on your device.
 
 ## Cool names for mobile and PC games
 
