@@ -19,7 +19,7 @@ The **calculators and utilities** on TiemTool are the most practical tools for d
 
 ### Percentage calculator
 
-[Percentage calculator](/en/percentage-calculator/) covers the three most common calculations: X% of Y, X as a percentage of Y, and the percentage change from A to B. Use it for discounts, pay rises, interest, grades and revenue.
+[Percentage calculator](/en/percentage-calculator/) answers typed questions like "30% of $3300" and has six ready-made sums, including price after a discount, percentage change and original price. Use it for discounts, pay rises, interest, grades and revenue.
 
 ## For shops, cafés and small businesses
 
