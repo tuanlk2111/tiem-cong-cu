@@ -392,10 +392,84 @@ tool('tinh-ti-le','proportion-calculator','calc',L('Tính tỉ lệ','Proportion
 el=>{const g=i=>el.querySelector(i);const gcd=(a,b)=>b?gcd(b,a%b):a;const f=()=>{const a=+g('#a').value,b=+g('#b').value,c=+g('#c').value;g('#x').textContent=a?(+(c*b/a).toFixed(6)).toLocaleString(NUM):'—';const k=Number.isInteger(a)&&Number.isInteger(b)&&a&&b?gcd(Math.abs(a),Math.abs(b)):0;g('#r').textContent=k?`${a/k} : ${b/k}`:'—'};el.oninput=f;f()},
 [L('Nhập ba giá trị A, B, C.','Enter A, B and C.'),L('Kết quả X hiện ngay.','X appears instantly.')]);
 
-tool('tinh-phan-tram','percentage-calculator','calc',L('Tính phần trăm','Percentage calculator'),L('Ba phép tính phần trăm hay dùng: X% của Y, X là bao nhiêu % của Y, và mức tăng giảm.','Three everyday percentage sums: X% of Y, X as a percent of Y, and percent change.'),'percent percentage calculator phan tram tang giam discount',
-`<div class="row"><div><label for="a1">${L('Bao nhiêu là','What is')}</label><input id="a1" type="number" value="15"></div><div><label for="b1">${L('% của','% of')}</label><input id="b1" type="number" value="200000"></div><div><label>${L('Kết quả','Result')}</label><div class="out" id="r1" style="margin:0"></div></div></div><div class="row" style="margin-top:14px"><div><label for="a2">${L('Số','Number')}</label><input id="a2" type="number" value="30"></div><div><label for="b2">${L('là bao nhiêu % của','is what % of')}</label><input id="b2" type="number" value="120"></div><div><label>${L('Kết quả','Result')}</label><div class="out" id="r2" style="margin:0"></div></div></div><div class="row" style="margin-top:14px"><div><label for="a3">${L('Từ','From')}</label><input id="a3" type="number" value="80000"></div><div><label for="b3">${L('tăng hoặc giảm đến','to')}</label><input id="b3" type="number" value="100000"></div><div><label>${L('Thay đổi','Change')}</label><div class="out" id="r3" style="margin:0"></div></div></div>`,
-el=>{const g=i=>+el.querySelector(i).value,n=v=>isFinite(v)?(+v.toFixed(4)).toLocaleString(NUM):'—';const f=()=>{el.querySelector('#r1').textContent=n(g('#a1')*g('#b1')/100);el.querySelector('#r2').textContent=n(g('#a2')/g('#b2')*100)+'%';const d=(g('#b3')-g('#a3'))/g('#a3')*100;el.querySelector('#r3').textContent=(d>0?'+':'')+n(d)+'%'};el.oninput=f;f()},
-[L('Điền vào dòng phép tính bạn cần.','Fill in the row you need.'),L('Kết quả hiện ngay bên phải.','The result shows on the right.')]);
+/* ----- percentages: typed questions ("30% của 8 triệu"), number words, worked steps ----- */
+const PCT=(()=>{
+ const U={k:1e3,nghin:1e3,ngan:1e3,thousand:1e3,tr:1e6,trieu:1e6,m:1e6,mil:1e6,million:1e6,ty:1e9,ti:1e9,b:1e9,bn:1e9,billion:1e9};
+ const UN='nghin|ngan|thousand|trieu|tr|million|mil|billion|bn|ty|ti|k|m|b';
+ const clean=s=>noAccent(String(s)).toLowerCase().replace(/[−–]/g,'-').replace(/\s+/g,' ').trim();
+ // "200.000", "200,000", "1.5", "1,5": the page language decides the unclear cases
+ const plain=t=>{const d=t.split('.').length-1,c=t.split(',').length-1,grp=EN?',':'.',dec=EN?'.':',';let g='';
+  if(d&&c){g=t.lastIndexOf('.')>t.lastIndexOf(',')?',':'.';if(t.split(g==='.'?',':'.').length>2)return NaN}
+  else if(d>1||c>1)g=d?'.':',';
+  else if(t.includes(grp)&&/^[1-9]\d{0,2}[.,]\d{3}$/.test(t))g=grp;
+  else if(!EN&&t.includes(dec)&&/^[1-9]\d{0,2},000$/.test(t))g=dec;
+  if(g){const w=t.split(/[.,]/),n=t.split(g).length;if(!w.slice(1,n).every(x=>x.length===3)||!w[0]||w[0].length>3)return NaN;t=t.split(g).join('')}
+  return /^(\d+([.,]\d*)?|[.,]\d+)$/.test(t)?parseFloat(t.replace(',','.')):NaN};
+ // "8 triệu", "1,5tr", "8tr5", "8 triệu 500 nghìn", "2 tỷ rưỡi", "$3,300"
+ const num=s=>{let t=clean(s).replace(/(\d|(?:k|nghin|ngan|tr|trieu|ty|ti|ruoi)) ?(?:vnd|dong|usd|dollars?|d)$/,'$1').replace(/[$₫€£%]/g,'').trim(),neg=false;
+  if(/^[-+]/.test(t)){neg=t[0]==='-';t=t.slice(1).trim()}
+  if(!t)return NaN;
+  let v=0,last=Infinity,m;
+  if(!new RegExp(`[a-z]`).test(t)){v=plain(t.replace(/ (?=\d{3}(\D|$))/g,''));return neg?-v:v}
+  while(t){
+   if(last<Infinity&&(m=t.match(/^ruoi$/))){v+=last/2;break}
+   if(last<Infinity&&(m=t.match(/^(\d|\d{3})$/))){v+=+m[1]*last/(m[1].length===1?10:1000);break}
+   m=t.match(new RegExp(`^([\\d.,]+) ?(${UN})(?![a-z]) ?`));if(!m)return NaN;
+   const u=U[m[2]],x=plain(m[1]);if(!(u<last)||isNaN(x))return NaN;
+   v+=x*u;last=u;t=t.slice(m[0].length)}
+  return neg?-v:v};
+ const fmt=v=>{if(!isFinite(v))return'—';let r=+v.toFixed(4);if(v&&Math.abs(v)<.001)r=+v.toPrecision(3);return(r||0).toLocaleString(NUM,{maximumFractionDigits:12})};
+ const near=v=>Math.abs(+fmtRaw(v)-v)>1e-9*Math.max(1,Math.abs(v))?'≈':'=';
+ const fmtRaw=v=>v&&Math.abs(v)<.001?v.toPrecision(3):v.toFixed(4);
+ const br=v=>v<0?`(${fmt(v)})`:fmt(v);
+ const eq=(t,v,u='')=>`${t} ${near(v)} ${fmt(v)}${u}`;
+ const R={
+  of:(a,b)=>({v:a*b/100,s:eq(`${br(a)} × ${br(b)} ÷ 100`,a*b/100)}),
+  is:(a,b)=>({v:a/b*100,u:'%',s:eq(`${br(a)} ÷ ${br(b)} × 100`,a/b*100,'%')}),
+  chg:(a,b)=>{const v=(b-a)/Math.abs(a)*100;return{v,u:'%',sg:1,s:eq(`(${fmt(b)} − ${br(a)}) ÷ ${fmt(Math.abs(a))} × 100`,v,'%')}},
+  off:(a,b)=>({v:a-a*b/100,s:eq(`${br(a)} × (100 − ${br(b)}) ÷ 100`,a-a*b/100),x:L('Số tiền giảm: ','You save: ')+fmt(a*b/100)}),
+  add:(a,b)=>({v:a+a*b/100,s:eq(`${br(a)} × (100 + ${br(b)}) ÷ 100`,a+a*b/100),x:L('Phần cộng thêm: ','Amount added: ')+fmt(a*b/100)}),
+  orig:(a,b)=>({v:a/(100-b)*100,s:eq(`${br(a)} ÷ (100 − ${br(b)}) × 100`,a/(100-b)*100),x:L('Đã giảm: ','Discount was: ')+fmt(a/(100-b)*100-a)}),
+  pre:(a,b)=>({v:a/(100+b)*100,s:eq(`${br(a)} ÷ (100 + ${br(b)}) × 100`,a/(100+b)*100),x:L('Phần đã cộng: ','Amount added was: ')+fmt(a-a/(100+b)*100)})};
+ const run=(k,a,b)=>{const r=R[k](a,b);if(!isFinite(r.v))return null;r.t=(r.sg&&r.v>0?'+':'')+fmt(r.v)+(r.u||'');return r};
+ const N=`([-+]?[$₫€£]?\\d[\\d.,]*(?: ?(?:${UN})(?![a-z])(?: ?\\d[\\d.,]*(?: ?(?:${UN})(?![a-z])| ?(?!\\d|[.,]| ?%| ?percent| ?phan)))?(?: ruoi)?)?(?: ?(?:vnd|dong|usd|dollars?|d)(?![a-z]))?)`,C='(?:%|phan tram|percent|pct)';
+ const Q=[
+  [`${N} (?:la gia )?(?:sau khi|sau|after)(?: da)? (?:giam|a)? ?${N} ?${C}(?: off| discount)?`,'orig'],
+  [`${N} (?:la gia )?(?:sau khi|sau|after)(?: da)? (?:tang|cong|adding)(?: them)? ?${N} ?${C}`,'pre'],
+  [`${N} ?(?:duoc )?(?:giam(?: gia)?|tru|off|minus|less|-) ?${N} ?${C}(?: off)?`,'off'],
+  [`${N} ?${C} (?:off|discount on)(?: of)? ${N}`,'off',1],
+  [`giam(?: gia)? ${N} ?${C}(?: cua| cho| tu)? ${N}`,'off',1],
+  [`${N} ?(?:tang|cong|plus|increased by|\\+)(?: them)? ?${N} ?${C}`,'add'],
+  [`(?:tang|cong|add)(?: them)? ${N} ?${C}(?: cua| cho| to)? ${N}`,'add',1],
+  [`${N} ?${C} ?(?:cua|of|tren|x|\\*|×)? ?${N}`,'of'],
+  [`${N} (?:la |bang |chiem |is )?(?:bao nhieu|may|what) ?(?:%|phan tram|percentage|percent)(?: cua| of| so voi| tren)? ${N}`,'is'],
+  [`(?:what )?(?:%|percentage|percent) of ${N} is ${N}`,'is',1],
+  [`(?:what )?(?:%|percentage|percent) is ${N}(?: out)? of ${N}`,'is'],
+  [`${N} (?:out of|tren tong|tren) ${N}`,'is'],
+  [`(?:tang |giam |change |increase |decrease )?(?:tu |from )?${N} ?(?:(?:tang|giam|len|xuong|den|toi|con|to|->|→) ?)+${N}`,'chg']].map(([r,k,f])=>[new RegExp('^'+r+'$'),k,f]);
+ const ask=s=>{let t=clean(s).replace(/[?=]+/g,' ').replace(/\s+/g,' ').trim().replace(/^(?:what is|what's|whats|how much is|calculate|tinh|hoi)(?! ?(?:%|percent)) /,'').replace(/ (?:la|bang|thi con|con|is)? ?(?:bao nhieu(?: tien)?|may|how much|what)$/,'').trim();
+  for(const[r,k,f]of Q){const m=t.match(r);if(!m)continue;let a=num(m[1]),b=num(m[2]);if(isNaN(a)||isNaN(b))continue;if(f)[a,b]=[b,a];return run(k,a,b)}
+  return null};
+ return{num,ask,run}})();
+const PCR=[
+['of',L('X% của Y là bao nhiêu?','What is X% of Y?'),L('Phần trăm (%)','Percent (%)'),'15',L('Của số','Of'),L('200.000','200'),L('Kết quả','Result')],
+['is',L('X là bao nhiêu % của Y?','X is what percent of Y?'),L('Số','Number'),'30',L('So với tổng','Out of'),'120',L('Tỉ lệ','Percentage')],
+['chg',L('Từ A đến B tăng hay giảm bao nhiêu %?','Percentage change from A to B'),L('Từ','From'),L('80.000','80'),L('Đến','To'),L('100.000','100'),L('Thay đổi','Change')],
+['off',L('Giá sau khi giảm','Price after a discount'),L('Giá gốc','Original price'),L('450.000','120'),L('Giảm (%)','Discount (%)'),'30',L('Còn phải trả','You pay')],
+['add',L('Cộng thêm phần trăm','Add a percentage'),L('Số ban đầu','Starting number'),L('12 triệu','3,000'),L('Cộng thêm (%)','Add (%)'),L('8','10'),L('Sau khi cộng','New total')],
+['orig',L('Tính ngược giá gốc','Find the original price'),L('Giá sau khi giảm','Price after discount'),L('300.000','300'),L('Đã giảm (%)','Discount (%)'),'25',L('Giá gốc','Original price')]];
+const PCX=L(['30% của 8 triệu','450k giảm 30%','42 trên 50','từ 80.000 lên 100.000','12 triệu tăng 8%'],['30% of $3300','20% off 85','42 out of 50','from 80 to 100','what percent of 120 is 30']);
+tool('tinh-phan-tram','percentage-calculator','calc',L('Tính phần trăm','Percentage calculator'),L('Gõ câu hỏi như “30% của 8 triệu” để có đáp án ngay, hoặc dùng 6 phép tính có sẵn: giảm giá, tăng giảm, tính ngược giá gốc.','Type a question like “30% of 3300” for an instant answer, or use six ready-made sums: discounts, percent change, original price.'),'percent percentage calculator phan tram tang giam giam gia discount gia goc',
+`<label for="pq">${L('Gõ câu hỏi của bạn','Type your question')}</label><input id="pq" type="text" class="pq" autocomplete="off" enterkeyhint="done" value="${PCX[0]}"><div class="exs" id="pe">${PCX.map(x=>`<button type="button">${x}</button>`).join('')}</div><div class="pa" id="pa" aria-live="polite"><b></b><span></span></div>
+<h2 class="h3">${L('Hoặc chọn phép tính','Or pick a calculation')}</h2><div class="pcs">${PCR.map(([k,t,a,av,b,bv,r],i)=>`<section class="pc" data-k="${k}"><h3><i>${i+1}</i>${t}</h3><div class="pci"><div><label for="p${i}a">${a}</label><input id="p${i}a" type="text" inputmode="decimal" autocomplete="off" value="${av}"></div><div><label for="p${i}b">${b}</label><input id="p${i}b" type="text" inputmode="decimal" autocomplete="off" value="${bv}"></div></div><div class="pcr"><span>${r}</span><output for="p${i}a p${i}b"></output><button type="button" class="ic-b">${L('Sao chép','Copy')}</button></div><p class="note"></p></section>`).join('')}</div>`,
+el=>{const q=el.querySelector('#pq'),pa=el.querySelector('#pa');
+ const line=r=>r.s+(r.x?' | '+r.x:'');
+ const ans=()=>{const r=PCT.ask(q.value),e=!q.value.trim();pa.classList.toggle('no',!r);pa.firstChild.textContent=r?r.t:'—';pa.lastChild.textContent=r?line(r):e?L('Đáp án sẽ hiện ở đây.','Your answer will appear here.'):L('Chưa hiểu câu này. Hãy thử viết như các ví dụ ở trên.','Could not read that one. Try wording it like the examples above.')};
+ const row=c=>{const[a,b]=[...c.querySelectorAll('input')].map(i=>{const v=PCT.num(i.value);i.toggleAttribute('aria-invalid',!!i.value.trim()&&isNaN(v));if(i.hasAttribute('aria-invalid'))i.setAttribute('aria-invalid','true');return v});const r=isNaN(a)||isNaN(b)?null:PCT.run(c.dataset.k,a,b);c.querySelector('output').textContent=r?r.t:'—';c.querySelector('button').disabled=!r;c.querySelector('.note').textContent=r?line(r):''};
+ el.oninput=e=>e.target===q?ans():row(e.target.closest('.pc'));
+ el.onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.closest('#pe')){q.value=b.textContent;ans()}else copy(b.closest('.pc').querySelector('output').textContent)};
+ ans();el.querySelectorAll('.pc').forEach(row)},
+[L('Gõ câu hỏi vào ô đầu tiên, ví dụ “30% của 8 triệu”, hoặc bấm một ví dụ.','Type a question in the first box, such as “30% of 3300”, or tap an example.'),L('Hoặc điền hai số vào phép tính bạn cần. Có thể viết 8 triệu, 1,5tr, 200k.','Or fill in the two numbers for the sum you need. 1.5k and 2 million work too.'),L('Đáp án và cách tính hiện ngay khi bạn gõ.','The answer and the working appear as you type.')]);
 
 /* ----- AI: skill, plugin, MCP finder ----- */
 // Vietnamese (no accents) task words -> English terms used by the catalog. First English term is sent to the MCP Registry.

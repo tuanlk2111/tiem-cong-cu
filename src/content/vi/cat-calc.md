@@ -19,7 +19,7 @@ Nhóm **tính toán và tiện ích** của Tiệm Công Cụ gồm các công c
 
 ### Tính phần trăm
 
-[Tính phần trăm](/tinh-phan-tram/) gom ba phép tính phổ biến: X% của Y, X là bao nhiêu phần trăm của Y, và mức tăng giảm phần trăm từ A đến B. Dùng cho giảm giá, tăng lương, lãi suất, điểm số, doanh thu.
+[Tính phần trăm](/tinh-phan-tram/) trả lời ngay câu hỏi như "30% của 8 triệu" và có sẵn sáu phép tính, gồm giá sau khi giảm, mức tăng giảm phần trăm và tính ngược giá gốc. Dùng cho giảm giá, tăng lương, lãi suất, điểm số, doanh thu.
 
 ## Ứng dụng cho cửa hàng và kinh doanh nhỏ
 

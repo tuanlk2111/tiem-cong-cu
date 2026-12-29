@@ -1,13 +1,26 @@
 ---
-description: Free percentage calculator: work out X% of Y, what percent X is of Y, and the percentage increase or decrease between two numbers. Great for discounts, raises, interest and grades.
+description: Percentage calculator that answers typed questions like “30% of $3300” and shows the working. Also discounts, percent change, percent of a total and original price.
 ---
 ## Quick percentages without remembering formulas
 
 Percentages are everywhere: 30% off in a sale, an 8% pay rise, 5% annual interest, 20% sales tax, how much revenue grew or fell since last month. The formulas are not hard, but when you need an answer fast it is easy to mix up "divide by" and "multiply by".
 
-The **percentage calculator** on TiemTool puts the **three most common percentage calculations** on one page. Just enter the numbers and the answer appears immediately; there is no button to press.
+With the **percentage calculator** on TiemTool you can type the question itself, such as "30% of $3300", and get the answer with the working shown. Below it are **six common calculations** where you just fill in the numbers; there is no button to press.
 
-## The three calculations
+## Type the question the way you would say it
+
+The first box understands everyday wording:
+
+- **What is 30% of $3300** gives 990.
+- **20% off 85** gives 68, and shows that you save 17.
+- **42 out of 50** gives 84%.
+- **from 80 to 100** gives +25%.
+- **3000 plus 10%** gives 3,300.
+- **300 after 25% off** gives the original price, 400.
+
+Large numbers can be written short: 1.5k, 2 million, 3bn.
+
+## The six calculations
 
 **1. What is X% of Y?**
 
@@ -27,29 +40,47 @@ Example: a price rising from 80,000 to 100,000 is an increase of how much? The a
 
 Formula: change = (B − A) ÷ A × 100.
 
+**4. What is the price after a discount?**
+
+Example: a $120 jacket at 30% off costs $84, so you save $36.
+
+Formula: sale price = original price × (100 − discount) ÷ 100.
+
+**5. What is a number after adding a percentage?**
+
+Example: a $3,000 salary with a 10% raise becomes $3,300. The same sum adds tax or a tip.
+
+Formula: result = starting number × (100 + percentage) ÷ 100.
+
+**6. What was the original price before a discount?**
+
+Example: an item costs $300 after 25% off, so it was $400.
+
+Formula: original price = discounted price ÷ (100 − discount) × 100.
+
 ## How to use it
 
-1. Pick the row that matches your question.
-2. Enter the two numbers in that row.
-3. Read the result on the right. It updates as you type.
+1. Type your question in the first box, or pick one of the six calculations below it.
+2. For a calculation, enter the two numbers.
+3. Read the result and the working underneath. They update as you type.
 
 Results are rounded to at most four decimal places and formatted with thousands separators for readability.
 
 ## Worked examples
 
-**Sale price.** A jacket costs $120 with 30% off. Row 1: 30% of 120 is 36, so you pay $84.
+**Sale price.** A jacket costs $120 with 30% off. Calculation 4: you pay $84 and save $36.
 
-**Stacked discounts.** "20% off, then an extra 10% off" is not 30% off. A $100 item at 20% off costs $80; another 10% off $80 is $8, leaving $72, a total discount of 28%. Check it with row 3: from 100 to 72 is −28%.
+**Stacked discounts.** "20% off, then an extra 10% off" is not 30% off. A $100 item at 20% off costs $80; another 10% off $80 is $8, leaving $72, a total discount of 28%. Check it with calculation 3: from 100 to 72 is −28%.
 
-**Pay rise.** Old salary $3,000 a month, new salary $3,300. Row 3: a 10% increase.
+**Pay rise.** Old salary $3,000 a month, new salary $3,300. Calculation 3: a 10% increase.
 
-**Test scores.** 42 out of 50 points. Row 2: 84%.
+**Test scores.** 42 out of 50 points. Calculation 2: 84%.
 
-**Tips and service charges.** A $85 bill with an 18% tip. Row 1: $15.30.
+**Tips and service charges.** A $85 bill with an 18% tip. Calculation 5: the tip is $15.30, for a total of $100.30.
 
-**Sales tax.** A $200 price before 8% tax. Row 1: $16 tax, $216 in total.
+**Sales tax.** A $200 price before 8% tax. Calculation 5: $16 tax, $216 in total.
 
-**Business performance.** Revenue was $150,000 last month and $135,000 this month. Row 3: down 10%.
+**Business performance.** Revenue was $150,000 last month and $135,000 this month. Calculation 3: down 10%.
 
 ## Common percentage pitfalls
 
@@ -59,7 +90,7 @@ Results are rounded to at most four decimal places and formatted with thousands 
 
 **Pick the right baseline.** Change is always divided by the **starting** value (A). Swap A and B and you get a different answer: 80 to 100 is +25%, but 100 to 80 is −20%.
 
-**Working back to the original price.** If an item costs $300 after 25% off, the original price is not $300 plus 25%. It is $300 ÷ 0.75 = $400. Check it with row 2: 300 is 75% of 400.
+**Working back to the original price.** If an item costs $300 after 25% off, the original price is not $300 plus 25%. It is $300 ÷ 0.75 = $400. Calculation 6 does this for you.
 
 ## Mental maths shortcuts
 
@@ -73,25 +104,29 @@ For proportion problems that are not percentages, such as scaling recipes or ima
 
 ## Percentages in personal finance
 
-Understanding percentages leads to better money decisions. When comparing loans, check whether the rate is annual or monthly, and whether interest is charged on the original amount or on the declining balance, because the same percentage can produce very different total interest. With savings, 4% a year on $10,000 earns about $400 in a year if you leave it untouched. When budgeting, many people use a simple split such as 50% for needs, 30% for wants and 20% for savings; row 1 makes each share of your monthly income easy to calculate.
+Understanding percentages leads to better money decisions. When comparing loans, check whether the rate is annual or monthly, and whether interest is charged on the original amount or on the declining balance, because the same percentage can produce very different total interest. With savings, 4% a year on $10,000 earns about $400 in a year if you leave it untouched. When budgeting, many people use a simple split such as 50% for needs, 30% for wants and 20% for savings; calculation 1 makes each share of your monthly income easy to calculate.
 
 ## Margin versus markup
 
-Business owners often mix up these two percentages. **Markup** is profit divided by cost: buying at $50 and selling at $75 is a 50% markup. **Margin** is profit divided by selling price: the same sale has a margin of 33.3%. Use row 3 to find markup (from cost 50 to price 75 is +50%), and row 2 to find margin (25 profit is 33.3% of 75). Knowing which one you are talking about avoids pricing mistakes.
+Business owners often mix up these two percentages. **Markup** is profit divided by cost: buying at $50 and selling at $75 is a 50% markup. **Margin** is profit divided by selling price: the same sale has a margin of 33.3%. Use calculation 3 to find markup (from cost 50 to price 75 is +50%), and calculation 2 to find margin (25 profit is 33.3% of 75). Knowing which one you are talking about avoids pricing mistakes.
 
 ## Percentages in grades and statistics
 
-Teachers convert raw scores into percentages to compare tests with different numbers of questions, and the same idea helps anyone compare results fairly. If one class scored 18 out of 25 and another 33 out of 45, row 2 shows 72% and 73.3%, a much clearer comparison than the raw numbers.
+Teachers convert raw scores into percentages to compare tests with different numbers of questions, and the same idea helps anyone compare results fairly. If one class scored 18 out of 25 and another 33 out of 45, calculation 2 shows 72% and 73.3%, a much clearer comparison than the raw numbers.
 
 ## Frequently asked questions
 
 ### How do I calculate a price after a discount?
 
-Use row 1 to find the discount amount, then subtract it from the original price. Or in one step: sale price = original price × (100 − discount) ÷ 100.
+Use calculation 4: enter the original price and the discount to see what you pay and what you save. The formula is: sale price = original price × (100 − discount) ÷ 100.
 
 ### Why does the result show a dash?
 
-When a calculation would divide by zero, for example a starting value of 0 in row 3, the result is undefined and the tool shows a dash.
+When a calculation would divide by zero, for example a starting value of 0 in calculation 3, the result is undefined and the tool shows a dash. You also see a dash when a box is empty or a number is not readable.
+
+### What is 30% of $3300?
+
+It is $990. The working is 30 × 3,300 ÷ 100.
 
 ### Does it work with negative numbers?
 
