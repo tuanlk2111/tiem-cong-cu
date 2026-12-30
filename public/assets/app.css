@@ -236,6 +236,11 @@ footer .fine{display:block;margin-top:32px;padding-top:20px;border-top:1px solid
 .seo article strong{font-weight:700}
 @media(max-width:900px){.seo-grid{grid-template-columns:minmax(0,1fr)}.toc{position:static}}
 @media(max-width:700px){.bar{gap:10px}.lang{order:2;margin-left:auto}.search{order:3;flex:1 1 100%}.lang .menu{max-width:calc(100vw - 32px)}}
+/* bảng kí tự bấm để sao chép trong bài viết */
+.cp{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 18px}
+.cp button{min-width:48px;min-height:48px;padding:6px 10px;font-size:20px;font-weight:400;line-height:1.4;background:var(--soft);border:1.5px solid transparent;border-radius:12px;overflow-wrap:anywhere;font-family:system-ui,"Segoe UI Symbol","Noto Sans Symbols 2","Noto Sans Math",sans-serif}
+.cp.wide button{font-size:17px;padding:8px 14px;text-align:left}
+.cp button:hover{border-color:var(--ink)}
 /* special characters */
 .tabs{display:flex;gap:6px;flex-wrap:wrap;margin-top:16px;padding:5px;background:var(--soft);border-radius:24px;width:fit-content;max-width:100%}
 .tabs button{border:0;background:transparent;min-height:40px;padding:8px 16px}

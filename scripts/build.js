@@ -46,6 +46,11 @@ const apps = Object.fromEntries(LANGS.map(l => [l, appFor(l)]));
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const inline = s => esc(s).replace(/`([^`]+)`/g, '<code>$1</code>').replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>').replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, '<a href="$2">$1</a>');
 const slugify = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd').replace(/Đ/g, 'D').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+// Dòng ":: a b c" hoặc ":: a | b" thành các nút bấm để sao chép. "Nhãn=>U+3164" sao chép kí tự đứng sau =>.
+const copyRow = s => {
+  const wide = s.includes(' | ');
+  return `<div class="cp${wide ? ' wide' : ''}">${s.split(wide ? ' | ' : /\s+/).map(x => { const [lab, val = lab] = x.trim().split('=>'); return `<button type="button" data-copy="${esc(val.replace(/^U\+([0-9A-F]{4,6})$/, (_, h) => `&#x${h};`)).replace(/&amp;#x/g, '&#x')}">${esc(lab)}</button>`; }).join('')}</div>`;
+};
 const FAQ_RE = /^(câu hỏi thường gặp|frequently asked questions|faq)/i;
 function article(lang, key) {
   const f = path.join(root, 'src/content', lang, key + '.md');
@@ -60,14 +65,15 @@ function article(lang, key) {
     const l = raw.trim();
     if (!l) { close(); continue; }
     let m;
-    if ((m = l.match(/^## (.+)/))) { close(); const id = slugify(m[1]); toc.push([id, m[1]]); inFaq = FAQ_RE.test(m[1]); q = null; html.push(`<h2 id="${id}">${inline(m[1])}</h2>`); }
+    if ((m = l.match(/^:: (.+)/))) { close(); html.push(copyRow(m[1])); }
+    else if ((m = l.match(/^## (.+)/))) { close(); const id = slugify(m[1]); toc.push([id, m[1]]); inFaq = FAQ_RE.test(m[1]); q = null; html.push(`<h2 id="${id}">${inline(m[1])}</h2>`); }
     else if ((m = l.match(/^### (.+)/))) { close(); if (inFaq) { q = { q: m[1], a: [] }; faq.push(q); } html.push(`<h3>${inline(m[1])}</h3>`); }
     else if ((m = l.match(/^- (.+)/))) { if (list !== 'ul') { close(); html.push('<ul>'); list = 'ul'; } html.push(`<li>${inline(m[1])}</li>`); if (q) q.a.push(m[1]); }
     else if ((m = l.match(/^(\d+)\. (.+)/))) { m = [m[0], m[2], m[1]]; if (list !== 'ol') { close(); html.push(m[2] === '1' ? '<ol>' : `<ol start="${m[2]}">`); list = 'ol'; } html.push(`<li>${inline(m[1])}</li>`); if (q) q.a.push(m[1]); }
     else { close(); html.push(`<p>${inline(l)}</p>`); if (q) q.a.push(l); }
   }
   close();
-  const plain = src.replace(/[#*\-\[\]()]/g, ' ');
+  const plain = src.replace(/^:: .*$/gm, '').replace(/[#*\-\[\]()]/g, ' ');
   const words = (plain.match(/\S+/g) || []).length;
   const tocTitle = lang === 'vi' ? 'Nội dung bài viết' : 'In this article';
   const body = `<section class="seo"><div class="wrap"><div class="seo-grid"><nav class="toc" aria-label="${tocTitle}"><b>${tocTitle}</b>${toc.map(([id, t]) => `<a href="#${id}">${esc(t)}</a>`).join('')}</nav><article>${html.join('\n')}</article></div></div></section>`;
