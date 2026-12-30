@@ -282,6 +282,7 @@ const SYM=[
  ['Trái tim','Hearts','♥ ♡ ❤ ❥ ❣ ❦ ❧ ☙ ღ ɞ ʚ ϟ ❤️ 💕 💖 💗 💓 💞 💘 💝 💜 💙 💚 💛 🧡 🖤 🤍 ❣️ ʚ♡ɞ ♥️'],
  ['Ngôi sao','Stars','★ ☆ ✦ ✧ ✩ ✪ ✫ ✬ ✭ ✮ ✯ ✰ ⋆ ✶ ✷ ✸ ✹ ✺ ✵ ✴ ✳ ✲ ✱ ❂ ❉ ❊ ❋ ❇ ❈ ⁂ ⍟ ⚝ ✡ ☼ ☀ ☾ ☽ ✨ 🌟 ⭐'],
  ['Hoa lá','Flowers','✿ ❀ ❁ ✾ ❃ ✽ ❋ ⚘ ❦ ❧ ☘ ♣ ♧ ✤ ✥ ❖ 🌸 🌺 🌼 🌷 🌹 🍀 🌿 🍃 🍁'],
+ ['Nơ & dễ thương','Bows & cute','🎀 ୨୧ ୨♡୧ ୨ৎ ⋈ ʚɞ ʚ♡ɞ 𓆩♡𓆪 ꒰♡꒱ ꒰ঌ ໒꒱ ᰔ ⑅ ₊˚⊹ ˚ʚ♡ɞ˚ ૮₍˶•⤙•˶₎ა 𓆩 𓆪 🐰 🐻 🍓 ☁'],
  ['Vương miện','Crowns & badges','♔ ♕ ♖ ♗ ♘ ♙ ♚ ♛ ♜ ♝ ♞ ♟ ☬ ✞ ✟ ✠ ☩ † ‡ ⚜ ☠ ☢ ☣ ⚔ ♆ ☯ ☮ ✡ ☪ ⚓ ⚖ ⚚ ⚛ 👑'],
  ['Khung & ngoặc','Brackets','『 』 「 」 【 】 〖 〗 〔 〕 《 》 〈 〉 ⟦ ⟧ ⦅ ⦆ ꧁ ꧂ ༺ ༻ ⫷ ⫸ ⊱ ⊰ ❮ ❯ ❰ ❱ « » ‹ › ⦃ ⦄ ⌈ ⌋ ╰ ╯ ╭ ╮'],
  ['Mũi tên','Arrows','← → ↑ ↓ ↔ ↕ ↖ ↗ ↘ ↙ ⇐ ⇒ ⇑ ⇓ ⇔ ⇄ ⇆ ⇋ ⇌ ➔ ➜ ➝ ➞ ➟ ➠ ➡ ➢ ➣ ➤ ➥ ➦ ↩ ↪ ↺ ↻ ⟵ ⟶ ⟷ ⬅ ⬆ ⬇ ⤴ ⤵ ▶ ◀ ▲ ▼ ➩ ➫ ➬ ➭ ➮ ➯ ➱'],
@@ -293,7 +294,7 @@ const SYM=[
  ['Chữ cái lạ','Letters','ä ö ü ß æ œ ø å ç ñ é è ê ë á à â ã ā ă ą ć č ď đ ę ě ğ ı ł ń ň ő ř ś š ş ţ ť ů ű ź ž ż Ω α β γ δ ε θ λ μ σ φ ψ ω ʎ ɐ ǝ ɹ ʇ'],
  ['Biểu cảm chữ','Kaomoji','(｡♥‿♥｡)|(◕‿◕)|ʕ•ᴥ•ʔ|(╯°□°)╯︵ ┻━┻|¯\\_(ツ)_/¯|(ノ◕ヮ◕)ノ*:･ﾟ✧|( ͡° ͜ʖ ͡°)|(っ◔◡◔)っ ♥|ᕦ(ò_óˇ)ᕤ|(•‿•)|ಠ_ಠ|(¬‿¬)|ヽ(•‿•)ノ|٩(◕‿◕)۶|(✿◠‿◠)|(＾▽＾)|(≧◡≦)|(T_T)|(>_<)|(´｡• ᵕ •｡`)|(˘︶˘).｡*♡|(ง •̀_•́)ง|(=^･ω･^=)|(•_•)|(◠‿◠✿)','|'],
  ['Đường kẻ','Dividers','━━━━━━━━━━|════════════|─── ⋆⋅☆⋅⋆ ───|✦•┈๑⋅⋯ ⋯⋅๑┈•✦|･ﾟ✧*:･ﾟ✧*:･ﾟ✧|•°•°•°•°•°•|❀•°•═══•°•❀|·˚ ༘ ₊· ͟͟͞͞➳❥|▬▬▬▬▬▬▬▬|◦•●◉✿◉●•◦|╰┈➤|⊹ ࣪ ˖','|']];
-tool('ki-tu-dac-biet','special-characters','calc',L('Kí tự đặc biệt','Special characters & fancy text'),L('Tạo tên kí tự đặc biệt đẹp cho game, Facebook, TikTok với hơn 30 kiểu chữ, khung trang trí, kho kí tự và tải ảnh PNG, bấm là sao chép.','Turn your name into 30+ fancy fonts for games, Facebook and TikTok, add decorative frames and copy from a big symbol library.'),'ki tu dac biet ky tu dac biet font chu instagram tao font zalgo chu lon nguoc ten game dep chu kieu font chu dep fancy text special characters symbols lien quan free fire facebook tiktok',
+tool('ki-tu-dac-biet','special-characters','calc',L('Kí tự đặc biệt','Special characters & fancy text'),L('Tạo tên kí tự đặc biệt đẹp cho FF, Play Together, TikTok, Facebook: 35 kiểu chữ, chữ nhỏ, kí tự ẩn, trái tim, cái nơ. Bấm là sao chép.','Turn your name into 30+ fancy fonts for games, Facebook and TikTok, add decorative frames and copy from a big symbol library.'),'ki tu dac biet ky tu dac biet font chu instagram tao font zalgo chu lon nguoc ten game dep chu kieu font chu dep fancy text special characters symbols lien quan free fire ff play together facebook tiktok chu nho ki tu an tang hinh trai tim cai no',
 `<label for="n">${L('Nhập tên hoặc chữ bạn muốn','Type a name or any text')}</label><input id="n" type="text" maxlength="60" value="${L('Tiệm Công Cụ','TiemTool')}" autocomplete="off"><p class="note">${L('Bấm vào một dòng để sao chép, ☆ để lưu kiểu yêu thích, PNG để tải chữ thành ảnh. Số bên phải là số kí tự, hữu ích khi game giới hạn độ dài tên.','Click a row to copy it, ☆ to save a favourite, PNG to download it as an image. The number on the right is the character count, handy when a game limits name length.')}</p>
 <div class="recent-c" id="rc"></div>
 <div class="tabs" role="tablist"><button class="on" data-t="f" role="tab" aria-selected="true">${L('Chữ kiểu','Fancy fonts')}</button><button data-t="k" role="tab" aria-selected="false">${L('Tên có khung','Decorated names')}</button><button data-t="s" role="tab" aria-selected="false">${L('Kho kí tự','Symbol library')}</button></div>
@@ -739,6 +740,7 @@ function toolHTML(t){
 if(typeof document!=='undefined'){
  const page=document.body.dataset.page||'';
  if(page=='about')bindContact();
+ document.addEventListener('click',e=>{const b=e.target.closest('[data-copy]');if(b)copy(b.dataset.copy)});
  if(byId[page]){byId[page].bind($('#tool'));store.set('recent',[page,...store.get('recent',[]).filter(i=>i!=page)].slice(0,8))}
  const rc=$('#recent');if(rc){const rec=store.get('recent',[]).filter(i=>byId[i]);if(rec.length)rc.innerHTML=`<section class="recentw"><div class="wrap"><h2>${L('Bạn vừa dùng','Recently used')}</h2><div class="recent">${rec.map(i=>`<a href="${url(byId[i])}">${byId[i].name}</a>`).join('')}</div></div></section>`}
  const q=$('#q'),sg=$('#sugg');let sel=0,hits=[];
